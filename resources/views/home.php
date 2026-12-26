@@ -966,39 +966,52 @@ if (stage && rooms.length) {
                         }
                     }
 
-                    // Exterior side staircase connecting floor fIdx-1 -> fIdx
+                    // Exterior side staircase climbing BACK -> FRONT into the upper front balcony
                     if (fIdx > 0) {
-                        const stairX = centerX + bldgW / 2 + 0.46;
+                        const stairW = 0.82;
+                        const stairX = centerX + bldgW / 2 + stairW / 2;
                         const prevY = 0.22 + (fIdx - 1) * (roomH + slabH);
                         const rise = roomH + slabH;
                         const steps = 8;
-                        const zStart = centerZ + 1.2;
-                        const zEnd = centerZ - 0.9;
-                        const run = zStart - zEnd;
+                        const zStart = centerZ - bldgD / 2 + 0.35;
+                        const landingD = 0.82;
+                        const zEnd = centerZ + bldgD / 2 - landingD;
+                        const run = Math.max(1.2, zEnd - zStart);
                         const stepD = run / steps;
                         const stepH = rise / steps;
+
+                        // Solid base pad under stairs resting on the site concrete
+                        fg.add(box(stairW + 0.12, slabH, bldgD, mat.concreteDark, stairX, prevY - slabH / 2, centerZ, true, true));
+
                         for (let i = 0; i < steps; i++) {
                             const h = stepH * (i + 1);
-                            const sz = zStart - stepD * (i + 0.5);
-                            // Solid stepped concrete block resting on previous floor slab (no floating gap)
-                            fg.add(box(0.84, h, stepD + 0.02, mat.concreteDark, stairX, prevY + h / 2, sz));
+                            const sz = zStart + stepD * (i + 0.5);
+                            fg.add(box(stairW, h, stepD + 0.02, mat.concreteDark, stairX, prevY + h / 2, sz));
                         }
-                        // Exact landing pad flush with upper floor slab edge
-                        fg.add(box(0.92, slabH, 0.72, mat.concrete, stairX, yBase - slabH / 2, zEnd - 0.36));
 
-                        // Handrail aligned accurately from bottom post to top post
-                        const railX = stairX + 0.38;
-                        const p1 = new THREE.Vector3(railX, prevY + 0.62, zStart);
-                        const p2 = new THREE.Vector3(railX, yBase + 0.62, zEnd);
+                        // Top landing pad flush with upper floor front balcony corridor
+                        const landZ = zEnd + landingD / 2;
+                        fg.add(box(stairW, slabH, landingD, mat.concrete, stairX, yBase - slabH / 2, landZ));
+                        // Corner support column under outer front edge of landing pad
+                        fg.add(box(0.1, rise - slabH, 0.1, mat.steel, stairX + stairW / 2 - 0.08, prevY + (rise - slabH) / 2, landZ + landingD / 2 - 0.08));
+
+                        // Outer handrail from bottom post (back) to top post (front landing)
+                        const railX = stairX + stairW / 2 - 0.05;
+                        const p1 = new THREE.Vector3(railX, prevY + 0.6, zStart);
+                        const p2 = new THREE.Vector3(railX, yBase + 0.6, zEnd);
                         const dir = new THREE.Vector3().subVectors(p2, p1);
-                        const railLen = dir.length();
-                        const railMesh = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, railLen), mat.steel);
+                        const railMesh = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, dir.length()), mat.steel);
                         railMesh.position.copy(p1).addScaledVector(dir, 0.5);
                         railMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir.clone().normalize());
                         railMesh.castShadow = true;
                         fg.add(railMesh);
-                        fg.add(box(0.05, 0.62, 0.05, mat.steel, railX, prevY + 0.31, zStart));
-                        fg.add(box(0.05, 0.62, 0.05, mat.steel, railX, yBase + 0.31, zEnd));
+
+                        // Vertical posts + landing outer guard rail
+                        fg.add(box(0.05, 0.6, 0.05, mat.steel, railX, prevY + 0.3, zStart));
+                        fg.add(box(0.05, 0.6, 0.05, mat.steel, railX, yBase + 0.3, zEnd));
+                        fg.add(box(0.05, 0.6, 0.05, mat.steel, railX, yBase + 0.3, zEnd + landingD - 0.04));
+                        fg.add(box(0.05, 0.05, landingD, mat.steel, railX, yBase + 0.58, landZ));
+                        fg.add(box(stairW, 0.05, 0.05, mat.steel, stairX, yBase + 0.58, zEnd + landingD - 0.04));
                     }
                 });
 

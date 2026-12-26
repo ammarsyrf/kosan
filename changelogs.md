@@ -4,22 +4,27 @@
 
 ---
 
-## Status Terakhir (2026-12-26 19:50)
+## Status Terakhir (2026-12-26 19:52)
 
-- **Branch / Last Commit:** fix error Three.js fallback akibat `modulepreload` sebelum `importmap` segera di-commit & push (setelah `e3fa9ce`).
+- **Branch / Last Commit:** fix arah tangga & landing pad balkon 3D segera di-commit & push (setelah `3990978`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
 - **Verifikasi Terakhir:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000` untuk pastikan 3D kembali tampil normal.
-2. Jika masih muncul fallback, cek pesan error di Console DevTools (`Three.js init failed:`).
-3. Tunggu konfirmasi eksplisit user sebelum deploy.
+1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000` dan putar 3D ke sisi kanan untuk verifikasi arah tangga & landing pad menyambung rata ke balkon depan Lantai 2.
+2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 19:52 — Fix arah tangga 3D & sambungan landing pad ke balkon depan
+- **Perubahan:** Membalik arah tangga samping dari belakang ke depan (`zStart` belakang → `zEnd` depan) sehingga landing pad atas menyambung rata ke koridor balkon depan Lantai 2 (bukan di sudut belakang). Menambahkan base slab di bawah tangga, kolom penyangga sudut landing, dan guard rail luar pada landing pad.
+- **File:** `resources/views/home.php`
+- **Verifikasi:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` **55 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 19:50 — Fix 3D gagal load akibat `<link rel="modulepreload">` sebelum `<script type="importmap">`
 - **Perubahan:** Menghapus 2 tag `<link rel="modulepreload">` yang diletakkan sebelum `<script type="importmap">` di `resources/views/home.php`. Di browser Chromium, `modulepreload` sebelum `importmap` memicu fetch modul sebelum importmap terdaftar sehingga `import('three')` gagal dan memunculkan fallback. `Promise.all(...)` tetap dipertahankan setelah importmap terdaftar.
