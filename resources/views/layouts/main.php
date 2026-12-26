@@ -127,6 +127,14 @@
             0% { background-position: -200% 0; }
             100% { background-position: 200% 0; }
         }
+        @media (min-width: 1024px) {
+            body.sidebar-collapsed #app-sidebar {
+                transform: translateX(-100%) !important;
+            }
+            body.sidebar-collapsed #app-shell {
+                padding-left: 0 !important;
+            }
+        }
     </style>
 </head>
 <body class="min-h-full flex flex-col text-slate-900 antialiased bg-slate-50 selection:bg-brand-primary selection:text-white">
@@ -326,10 +334,10 @@
             </div>
         </aside>
 
-        <div class="flex-1 lg:pl-64 flex flex-col min-h-screen min-w-0">
+        <div id="app-shell" class="flex-1 lg:pl-64 flex flex-col min-h-screen min-w-0 transition-[padding] duration-200 ease-out">
             <header class="h-14 lg:h-16 bg-white border-b border-slate-200 sticky top-0 z-30 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2 min-w-0">
-                    <button id="open-sidebar-btn" type="button" aria-controls="app-sidebar" aria-expanded="false" class="lg:hidden min-w-[44px] min-h-[44px] rounded-xl text-slate-700 hover:bg-slate-100 flex items-center justify-center shrink-0" aria-label="Buka menu navigasi">
+                    <button id="open-sidebar-btn" type="button" aria-controls="app-sidebar" aria-expanded="false" class="min-w-[44px] min-h-[44px] rounded-xl text-slate-700 hover:bg-slate-100 flex items-center justify-center shrink-0 transition-colors" aria-label="Tampilkan atau sembunyikan menu navigasi">
                         <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
                     </button>
                     <div class="flex items-center gap-1.5 text-sm min-w-0">
@@ -481,6 +489,19 @@
             const backdrop = document.getElementById('sidebar-backdrop');
             let lastTrigger = null;
 
+            // Restore desktop sidebar collapse preference across all pages & roles
+            try {
+                if (localStorage.getItem('kz_sidebar_collapsed') === '1') {
+                    document.body.classList.add('sidebar-collapsed');
+                }
+            } catch (e) {}
+
+            function syncDesktopBurgerAria() {
+                if (!openBtn || window.innerWidth < 1024) return;
+                openBtn.setAttribute('aria-expanded', document.body.classList.contains('sidebar-collapsed') ? 'false' : 'true');
+            }
+            syncDesktopBurgerAria();
+
             function toggleSidebar(open, trigger) {
                 if (!sidebar || !backdrop) return;
                 if (open) lastTrigger = trigger || lastTrigger;
@@ -491,7 +512,15 @@
                 if (!open && lastTrigger) { lastTrigger.focus(); lastTrigger = null; }
             }
 
-            if (openBtn) openBtn.addEventListener('click', () => toggleSidebar(true, openBtn));
+            if (openBtn) openBtn.addEventListener('click', () => {
+                if (window.innerWidth >= 1024) {
+                    const collapsed = document.body.classList.toggle('sidebar-collapsed');
+                    try { localStorage.setItem('kz_sidebar_collapsed', collapsed ? '1' : '0'); } catch (e) {}
+                    syncDesktopBurgerAria();
+                } else {
+                    toggleSidebar(true, openBtn);
+                }
+            });
             if (bottomMenuBtn) bottomMenuBtn.addEventListener('click', () => toggleSidebar(true, bottomMenuBtn));
             if (closeBtn) closeBtn.addEventListener('click', () => toggleSidebar(false));
             if (backdrop) backdrop.addEventListener('click', () => toggleSidebar(false));
