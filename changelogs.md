@@ -4,21 +4,29 @@
 
 ---
 
-## Status Terakhir (2026-12-26 19:54)
+## Status Terakhir (2026-12-26 19:57)
 
-- **Branch / Last Commit:** fix railing balkon & landing pad tangga 3D segera di-commit & push (setelah `6c0e818`).
+- **Branch / Last Commit:** fix orientasi koridor face-to-face inward & tangga tengah segera di-commit & push (setelah `dbb775e`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
 - **Verifikasi Terakhir:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000` untuk cek sambungan railing kaca balkon ke landing tangga.
+1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000` dengan preset **Koridor 2 Sisi** untuk cek kamar sudah saling berhadapan ke koridor tengah & tangga menyambung rata ke koridor tengah.
 2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 19:57 — Ubah preset `corridor` jadi face-to-face inward & sesuaikan tangga
+- **Perubahan:**
+  - Preset `corridor` dibalik dari hadap luar (punggung ketemu punggung) menjadi **saling berhadapan ke koridor tengah** (`hallHalf = 0.92`, baris belakang `rotY = 0`, baris depan `rotY = Math.PI`).
+  - Pada mode `corridor`, landing pad tangga samping otomatis sejajar ke **koridor tengah** (`z = centerZ`, `landingD = 1.84`) plus railing pengaman kaca di ujung kiri koridor.
+- **File:** `resources/views/home.php`
+- **Verifikasi:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` **55 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 19:54 — Rapikan & satukan railing balkon L2 dengan landing pad tangga 3D
 - **Perubahan:** Memperlebar railing kaca balkon depan Lantai 2 ke lebar penuh (`bldgW`), menyamakan garis `railZ` antara balkon dan landing pad tangga, dan menambahkan panel kaca + top rail baja menerus di sisi luar & depan landing pad supaya tidak nanggung/terputus.

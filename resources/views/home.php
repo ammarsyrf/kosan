@@ -846,14 +846,17 @@ if (stage && rooms.length) {
             function computeSlots(count, layout) {
                 const slots = [];
                 if (layout === 'corridor') {
-                    const frontCount = Math.ceil(count / 2);
-                    const backCount = count - frontCount;
-                    const halfSpan = ((Math.max(frontCount, backCount) - 1) * stepX) / 2;
-                    for (let i = 0; i < frontCount; i++) {
-                        slots.push({ x: -halfSpan + i * stepX, z: 1.48, rotY: 0 });
-                    }
+                    // Face-to-face inward across a central hallway corridor
+                    const hallHalf = 0.92;
+                    const offsetZ = hallHalf + roomD / 2;
+                    const backCount = Math.ceil(count / 2);
+                    const frontCount = count - backCount;
+                    const halfSpan = ((Math.max(backCount, frontCount) - 1) * stepX) / 2;
                     for (let i = 0; i < backCount; i++) {
-                        slots.push({ x: -halfSpan + i * stepX, z: -1.48, rotY: Math.PI });
+                        slots.push({ x: -halfSpan + i * stepX, z: -offsetZ, rotY: 0 });
+                    }
+                    for (let i = 0; i < frontCount; i++) {
+                        slots.push({ x: -halfSpan + i * stepX, z: offsetZ, rotY: Math.PI });
                     }
                 } else if (layout === 'l_shape') {
                     const mainCount = Math.max(1, Math.ceil(count * 0.62));
@@ -966,16 +969,17 @@ if (stage && rooms.length) {
                         }
                     }
 
-                    // Exterior side staircase climbing BACK -> FRONT into the upper front balcony
+                    // Exterior side staircase: for 'corridor' align top landing to center hallway; otherwise flush to front balcony
                     if (fIdx > 0) {
-                        const stairW = 0.82;
+                        const stairW = 0.86;
                         const stairX = centerX + bldgW / 2 + stairW / 2;
                         const prevY = 0.22 + (fIdx - 1) * (roomH + slabH);
                         const rise = roomH + slabH;
                         const steps = 8;
-                        const zStart = centerZ - bldgD / 2 + 0.35;
-                        const landingD = 0.82;
-                        const zEnd = centerZ + bldgD / 2 - landingD;
+                        const isCorridor = cfg.layout === 'corridor';
+                        const landingD = isCorridor ? 1.84 : 0.82;
+                        const zStart = isCorridor ? (centerZ - bldgD / 2 + 0.3) : (centerZ - bldgD / 2 + 0.35);
+                        const zEnd = isCorridor ? (centerZ - landingD / 2) : (centerZ + bldgD / 2 - landingD);
                         const run = Math.max(1.2, zEnd - zStart);
                         const stepD = run / steps;
                         const stepH = rise / steps;
@@ -989,14 +993,13 @@ if (stage && rooms.length) {
                             fg.add(box(stairW, h, stepD + 0.02, mat.concreteDark, stairX, prevY + h / 2, sz));
                         }
 
-                        // Top landing pad flush with upper floor front balcony corridor
+                        // Top landing pad flush with upper floor slab (center hallway for corridor, front edge otherwise)
                         const landZ = zEnd + landingD / 2;
                         fg.add(box(stairW, slabH, landingD, mat.concrete, stairX, yBase - slabH / 2, landZ));
-                        // Corner support column under outer front edge of landing pad
                         fg.add(box(0.1, rise - slabH, 0.1, mat.steel, stairX + stairW / 2 - 0.08, prevY + (rise - slabH) / 2, landZ + landingD / 2 - 0.08));
 
-                        // Outer handrail from bottom post (back) to top post (front landing), flush with L2 balcony rail
-                        const railZ = centerZ + bldgD / 2 - 0.08;
+                        // Outer handrail from bottom post (back) to top post (landing entry)
+                        const railZ = isCorridor ? (landZ + landingD / 2 - 0.05) : (centerZ + bldgD / 2 - 0.08);
                         const railX = stairX + stairW / 2 - 0.05;
                         const p1 = new THREE.Vector3(railX, prevY + 0.58, zStart);
                         const p2 = new THREE.Vector3(railX, yBase + 0.58, zEnd);
@@ -1016,6 +1019,13 @@ if (stage && rooms.length) {
                         fg.add(box(0.06, 0.06, sideLen + 0.04, mat.steel, railX, yBase + 0.58, zEnd + sideLen / 2));
                         fg.add(box(stairW, 0.56, 0.04, mat.glassRail, stairX, yBase + 0.28, railZ, false, false));
                         fg.add(box(stairW + 0.04, 0.06, 0.08, mat.steel, stairX, yBase + 0.58, railZ));
+
+                        // Corridor left-end balcony safety rail
+                        if (isCorridor) {
+                            const leftX = centerX - bldgW / 2 + 0.08;
+                            fg.add(box(0.04, 0.56, landingD, mat.glassRail, leftX, yBase + 0.28, centerZ, false, false));
+                            fg.add(box(0.06, 0.06, landingD + 0.04, mat.steel, leftX, yBase + 0.58, centerZ));
+                        }
                     }
                 });
 
