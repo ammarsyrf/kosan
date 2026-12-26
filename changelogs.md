@@ -4,21 +4,31 @@
 
 ---
 
-## Status Terakhir (2026-12-26 20:26)
+## Status Terakhir (2026-12-26 20:28)
 
-- **Branch / Last Commit:** rapikan layout & breakpoint `/owner/dashboard` segera di-commit & push (setelah `1cdb708`).
+- **Branch / Last Commit:** halaman Syarat & Ketentuan (`/syarat-ketentuan`) + Kebijakan Privasi (`/kebijakan-privasi`) + link footer segera di-commit & push (setelah `42f7d4b`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
-- **Verifikasi Terakhir:** `php -l resources/views/admin/dashboard/owner.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
+- **Verifikasi Terakhir:** `php -l` bersih di 6 file; `php tests/test_all_routes.php` -> **57 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Cek `/owner/dashboard` di setengah layar desktop & mobile (KPI 2×2 lega, `Okupansi` & `Perlu Tindakan` tidak sempit, kartu kosong tidak melar).
+1. Review isi hukum/operasional di `/syarat-ketentuan` dan `/kebijakan-privasi` bila owner ingin menyesuaikan pasal (misal kebijakan deposit/refund spesifik).
 2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 20:28 — Tambah halaman Syarat & Ketentuan dan Kebijakan Privasi + link footer
+- **Perubahan:**
+  - Tambah route & method `HomeController::terms()` (`/syarat-ketentuan`) dan `HomeController::privacy()` (`/kebijakan-privasi`).
+  - Buat view `resources/views/terms.php` dan `resources/views/privacy.php` berbahasa Indonesia, gaya Swiss-minimal senada `/aturan`, terhubung dinamis ke `setting('business_name')`, `business_address`, `business_phone`, dan `booking_duration_hours`.
+  - Tambah link **Syarat & Ketentuan** dan **Kebijakan Privasi** di footer publik (`resources/views/layouts/main.php`).
+  - Tambah kedua route ke `tests/test_all_routes.php`.
+- **File:** `app/Controllers/HomeController.php`, `public/index.php`, `resources/views/terms.php`, `resources/views/privacy.php`, `resources/views/layouts/main.php`, `tests/test_all_routes.php`
+- **Verifikasi:** `php -l` bersih di keenam file; `php tests/test_all_routes.php` **57 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 20:26 — Rapikan spacing & breakpoint `/owner/dashboard` di setengah layar
 - **Perubahan:** Memperbaiki grid KPI `xs:grid-cols-2 lg:grid-cols-4` → `grid-cols-2 xl:grid-cols-4`, header & `Okupansi + Perlu Tindakan` naik ke breakpoint `xl`, tambah `whitespace-nowrap` pada tombol aksi header, dan tambah `items-start` pada baris panel bawah supaya kartu kosong (seperti `Aktivitas Terakhir` / `Pengeluaran per Kategori`) tidak melar kosong.

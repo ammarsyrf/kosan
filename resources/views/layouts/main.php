@@ -458,6 +458,8 @@
             <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium">
                 <a href="<?= url('katalog') ?>" class="hover:text-white transition-colors">Katalog Kamar</a>
                 <a href="<?= url('aturan') ?>" class="hover:text-white transition-colors">Tata Tertib</a>
+                <a href="<?= url('syarat-ketentuan') ?>" class="hover:text-white transition-colors">Syarat & Ketentuan</a>
+                <a href="<?= url('kebijakan-privasi') ?>" class="hover:text-white transition-colors">Kebijakan Privasi</a>
                 <a href="<?= url('activate') ?>" class="hover:text-white transition-colors">Aktivasi Akun</a>
                 <a href="<?= url('login') ?>" class="hover:text-white transition-colors">Masuk Portal</a>
             </div>

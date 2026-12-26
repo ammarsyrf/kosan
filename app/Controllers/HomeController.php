@@ -150,6 +150,24 @@ class HomeController extends Controller
         ]);
     }
 
+    public function terms(): Response
+    {
+        return $this->render('terms', [
+            'title' => 'Syarat & Ketentuan | ' . setting('business_name', 'Kost Zenerie'),
+            'user' => Session::get('user'),
+            'is_landing' => true,
+        ]);
+    }
+
+    public function privacy(): Response
+    {
+        return $this->render('privacy', [
+            'title' => 'Kebijakan Privasi | ' . setting('business_name', 'Kost Zenerie'),
+            'user' => Session::get('user'),
+            'is_landing' => true,
+        ]);
+    }
+
     public function ownerDashboard(): Response
     {
         return $this->render('home', [

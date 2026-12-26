@@ -29,6 +29,8 @@ Router::get('/', [HomeController::class, 'index'], [], 'home');
 Router::get('/katalog', [HomeController::class, 'catalog'], [], 'catalog');
 Router::get('/katalog/{id}', [HomeController::class, 'roomDetail'], [], 'catalog.detail');
 Router::get('/aturan', [HomeController::class, 'rules'], [], 'rules');
+Router::get('/syarat-ketentuan', [HomeController::class, 'terms'], [], 'terms');
+Router::get('/kebijakan-privasi', [HomeController::class, 'privacy'], [], 'privacy');
 Router::get('/login', [AuthController::class, 'showLogin'], [], 'login');
 Router::get('/activate', [TenantController::class, 'showActivationForm'], [], 'tenant.activate');
 
@@ -151,6 +153,8 @@ $routesToTest = [
     ['uri' => '/katalog', 'role' => null, 'user' => null, 'expected' => 200],
     ['uri' => '/katalog/1', 'role' => null, 'user' => null, 'expected' => 200],
     ['uri' => '/aturan', 'role' => null, 'user' => null, 'expected' => 200],
+    ['uri' => '/syarat-ketentuan', 'role' => null, 'user' => null, 'expected' => 200],
+    ['uri' => '/kebijakan-privasi', 'role' => null, 'user' => null, 'expected' => 200],
     ['uri' => '/login', 'role' => null, 'user' => null, 'expected' => 200],
     ['uri' => '/activate', 'role' => null, 'user' => null, 'expected' => 200],
     
