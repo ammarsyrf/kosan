@@ -4,22 +4,33 @@
 
 ---
 
-## Status Terakhir (2026-12-26 19:44)
+## Status Terakhir (2026-12-26 19:45)
 
-- **Branch / Last Commit:** optimasi loading Three.js segera di-commit & push (setelah `40d4895`).
+- **Branch / Last Commit:** penambahan skeleton & lazy loading semua halaman publik segera di-commit & push (setelah `35523bc`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
-- **Verifikasi Terakhir:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
+- **Verifikasi Terakhir:** `php -l` bersih di 5 file view; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Cek kecepatan load 3D & indikator `Memuat model 3D...` di `http://localhost:8000` (hard refresh `Ctrl+Shift+R`).
-2. Jika masih terasa lambat karena CDN `jsdelivr`, opsi berikutnya: self-host `three.module.js` di `public/js/three/` agar 0 ketergantungan CDN & instan di lokal.
-3. Tunggu konfirmasi eksplisit user sebelum deploy.
+1. Uji visual shimmer skeleton & fade-in lazy loading di `/`, `/katalog`, `/katalog/1`, dan modal detail kamar (throttle Network `Slow 3G` di DevTools bila perlu).
+2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 19:45 — Tambah skeleton loading & lazy loading di semua halaman publik
+- **Perubahan:**
+  - `layouts/main.php`: handler global skeleton diperluas ke `.skeleton img, img[loading="lazy"]` + event `error` agar gambar gagal muat tidak terjebak shimmer selamanya.
+  - `home.php`: skeleton + `opacity-0` + `decoding="async"` pada foto hero (mode 3D OFF) dan foto highlight (`loading="lazy"`), serta `decoding="async"` pada kartu kamar.
+  - `catalog.php`: tambah `decoding="async"` & `onerror` pada gambar kartu katalog.
+  - `room_detail.php`: skeleton + `opacity-0` + `decoding="async"` pada foto utama, serta skeleton + `loading="lazy"` pada thumbnail galeri multi-sudut & kartu rekomendasi kamar.
+  - `partials/room_detail_modal.php`: skeleton + `loading="lazy"` + `decoding="async"` + `onload`/`onerror` pada foto modal.
+  - Catatan: `rules.php` (`/aturan`) tidak memiliki elemen `<img>`.
+- **File:** `resources/views/layouts/main.php`, `resources/views/home.php`, `resources/views/catalog.php`, `resources/views/room_detail.php`, `resources/views/partials/room_detail_modal.php`
+- **Verifikasi:** `php -l` bersih di kelima file; `php tests/test_all_routes.php` **55 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 19:44 — Optimasi kecepatan load Three.js & indikator loading
 - **Perubahan:**

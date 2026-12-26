@@ -203,7 +203,9 @@
                     <img src="<?= e($photoUrl) ?>" 
                          alt="Kamar <?= e($rNum) ?> - <?= e($typeName) ?>" 
                          loading="lazy"
+                         decoding="async"
                          onload="this.classList.remove('opacity-0'); this.closest('.skeleton')?.classList.remove('skeleton')"
+                         onerror="this.classList.remove('opacity-0'); this.closest('.skeleton')?.classList.remove('skeleton')"
                          class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-108 opacity-0">
 
                     <!-- Hover Quick Preview Overlay -->

@@ -59,11 +59,14 @@ $targetAttr = auth_check() && in_array(strtolower(auth_user()['role'] ?? ''), ['
         <!-- Left: Image Showcase & Deep Details (8 cols) -->
         <div class="lg:col-span-8 space-y-4 sm:space-y-6">
             <!-- Big Hero Image with Badges -->
-            <div class="relative rounded-3xl overflow-hidden bg-slate-900 shadow-xl aspect-[16/10] sm:aspect-[16/9] w-full border border-slate-200/80">
+            <div class="relative rounded-3xl overflow-hidden bg-slate-200 shadow-xl aspect-[16/10] sm:aspect-[16/9] w-full border border-slate-200/80 skeleton">
                 <img id="main-detail-photo"
                      src="<?= e($photoUrl) ?>" 
                      alt="Kamar <?= e($rNum) ?> - <?= e($typeName) ?>" 
-                     class="w-full h-full object-cover object-center transition-opacity duration-300">
+                     decoding="async"
+                     onload="this.classList.remove('opacity-0'); this.closest('.skeleton')?.classList.remove('skeleton')"
+                     onerror="this.classList.remove('opacity-0'); this.closest('.skeleton')?.classList.remove('skeleton')"
+                     class="w-full h-full object-cover object-center opacity-0 transition-opacity duration-300">
 
                 <!-- Gradients -->
                 <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-slate-950/80 to-transparent pointer-events-none"></div>
@@ -121,8 +124,8 @@ $targetAttr = auth_check() && in_array(strtolower(auth_user()['role'] ?? ''), ['
                     <?php foreach ($galleryPhotos as $gIndex => $gPhoto): ?>
                         <button type="button" 
                                 onclick="switchDetailPagePhoto('<?= e($gPhoto['url']) ?>', '<?= e($gPhoto['title']) ?>', this)" 
-                                class="detail-gallery-thumb group relative rounded-2xl overflow-hidden border-2 <?= $gIndex === 0 ? 'border-blue-600 ring-2 ring-blue-500/30' : 'border-slate-200 hover:border-blue-400' ?> transition aspect-[16/10] bg-slate-900 text-left cursor-pointer">
-                            <img src="<?= e($gPhoto['url']) ?>" alt="<?= e($gPhoto['title']) ?>" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                class="detail-gallery-thumb group relative rounded-2xl overflow-hidden border-2 <?= $gIndex === 0 ? 'border-blue-600 ring-2 ring-blue-500/30' : 'border-slate-200 hover:border-blue-400' ?> transition aspect-[16/10] bg-slate-200 skeleton text-left cursor-pointer">
+                            <img src="<?= e($gPhoto['url']) ?>" alt="<?= e($gPhoto['title']) ?>" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 opacity-0 transition duration-300">
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
                             <div class="absolute bottom-2 left-2 right-2 text-[11px] font-bold text-white truncate flex items-center gap-1">
                                 <i data-lucide="<?= e($gPhoto['icon'] ?? 'camera') ?>" class="w-3 h-3 text-teal-300 shrink-0"></i>
@@ -389,8 +392,8 @@ $targetAttr = auth_check() && in_array(strtolower(auth_user()['role'] ?? ''), ['
                                 : 'https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=600&q=80');
                     ?>
                     <a href="<?= url('katalog/' . $rec->id) ?>" class="group bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-blue-400 transition-all duration-300 overflow-hidden flex flex-col justify-between">
-                        <div class="relative aspect-[16/10] overflow-hidden bg-slate-100">
-                            <img src="<?= e($recPhoto) ?>" alt="Kamar <?= e($recNum) ?>" class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500">
+                        <div class="relative aspect-[16/10] overflow-hidden bg-slate-100 skeleton">
+                            <img src="<?= e($recPhoto) ?>" alt="Kamar <?= e($recNum) ?>" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-108 opacity-0 transition-all duration-500">
                             <div class="absolute top-2.5 left-2.5 bg-slate-950/75 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full">
                                 KAMAR <?= e($recNum) ?>
                             </div>

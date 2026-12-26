@@ -4,8 +4,11 @@
 
     <div class="relative bg-white rounded-t-2xl sm:rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[90dvh] sm:max-h-[86vh] flex flex-col overflow-hidden z-10 shadow-2xl" id="room-detail-modal-box">
         <!-- Photo Carousel -->
-        <div class="relative shrink-0 w-full aspect-[16/10] max-h-60 bg-slate-900 overflow-hidden select-none" id="modal-carousel-container">
-            <img id="modal-room-photo" src="" alt="Foto kamar" width="800" height="500" class="w-full h-full object-cover transition-opacity duration-200">
+        <div class="relative shrink-0 w-full aspect-[16/10] max-h-60 bg-slate-200 skeleton overflow-hidden select-none" id="modal-carousel-container">
+            <img id="modal-room-photo" src="" alt="Foto kamar" width="800" height="500" loading="lazy" decoding="async"
+                 onload="this.classList.remove('opacity-0'); this.closest('.skeleton')?.classList.remove('skeleton')"
+                 onerror="this.classList.remove('opacity-0'); this.closest('.skeleton')?.classList.remove('skeleton')"
+                 class="w-full h-full object-cover transition-opacity duration-200">
             <div class="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-slate-950/75 to-transparent pointer-events-none"></div>
             <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/85 to-transparent pointer-events-none"></div>
 

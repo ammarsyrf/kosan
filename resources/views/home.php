@@ -222,11 +222,12 @@ if (empty($floorNumbers)) {
                         </div>
                     <?php else: ?>
                         <div class="bg-slate-950 border border-slate-700 rounded-2xl overflow-hidden">
-                            <div class="relative aspect-[16/10] sm:aspect-[16/9] w-full bg-slate-800">
+                            <div class="relative aspect-[16/10] sm:aspect-[16/9] w-full bg-slate-800 skeleton">
                                 <img src="<?= e($heroPhotoUrl) ?>"
                                      alt="Suasana kamar siap huni <?= e($bizName) ?>"
                                      width="960" height="540"
-                                     class="w-full h-full object-cover object-center">
+                                     decoding="async"
+                                     class="w-full h-full object-cover object-center opacity-0 transition-opacity duration-300">
                                 <div class="absolute bottom-3 left-3 px-3 py-1.5 rounded-lg bg-slate-900/85 text-white text-xs font-semibold border border-white/15">
                                     Foto asli kamar <?= e($defaultPreviewData['room_number'] ?? '') ?>
                                 </div>
@@ -256,12 +257,13 @@ if (empty($floorNumbers)) {
         <!-- Real Hero Photo Strip / Quick Highlight (guarantees fast LCP image in HTML) -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div class="lg:col-span-5">
-                <div class="aspect-[16/10] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+                <div class="aspect-[16/10] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 skeleton">
                     <img src="<?= e($heroPhotoUrl) ?>"
                          alt="Suasana kamar siap huni <?= e($bizName) ?>"
                          width="800" height="500"
-                         fetchpriority="high"
-                         class="w-full h-full object-cover object-center">
+                         loading="lazy"
+                         decoding="async"
+                         class="w-full h-full object-cover object-center opacity-0 transition-opacity duration-300">
                 </div>
             </div>
             <div class="lg:col-span-7 space-y-4">
@@ -348,6 +350,7 @@ if (empty($floorNumbers)) {
                                          alt="Kamar <?= e($rm['room_number']) ?> <?= e($rm['name']) ?>"
                                          width="640" height="400"
                                          loading="lazy"
+                                         decoding="async"
                                          class="w-full h-full object-cover object-center opacity-0 transition-opacity duration-300">
                                     <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg text-[11px] font-bold <?= $rm['is_available'] ? 'bg-emerald-700 text-white' : 'bg-slate-900 text-slate-100' ?>">
                                         <?= $rm['is_available'] ? 'Tersedia' : 'Terisi' ?>

@@ -542,14 +542,17 @@
                 revealElements.forEach(el => el.classList.add('is-revealed'));
             }
 
-            document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+            document.querySelectorAll('.skeleton img, img[loading="lazy"]').forEach(img => {
                 const wrap = img.closest('.skeleton');
                 const done = () => {
                     if (wrap) wrap.classList.remove('skeleton');
                     img.classList.remove('opacity-0');
                 };
-                if (img.complete && img.naturalHeight !== 0) done();
-                else img.addEventListener('load', done, { once: true });
+                if (img.complete) done();
+                else {
+                    img.addEventListener('load', done, { once: true });
+                    img.addEventListener('error', done, { once: true });
+                }
             });
 
             const progressBar = document.getElementById('top-progress-bar');
