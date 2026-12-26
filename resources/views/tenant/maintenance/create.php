@@ -1,4 +1,4 @@
-<div class="max-w-2xl mx-auto px-4 sm:px-0 py-4 animate-in fade-in duration-300">
+<div class="max-w-2xl mx-auto space-y-5">
     <!-- Breadcrumb & Top Bar -->
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
@@ -38,8 +38,8 @@
     </div>
 
     <!-- Main Maintenance Form Card -->
-    <div class="bg-white rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-200/80 overflow-hidden">
-        <div class="p-6 sm:p-8">
+    <div class="app-surface overflow-hidden">
+        <div class="p-4 sm:p-6">
             <form method="POST" action="<?= url('tenant/maintenance') ?>" enctype="multipart/form-data" class="space-y-6" id="form-maintenance">
                 <?= csrf_field() ?>
 

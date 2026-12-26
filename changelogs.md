@@ -4,22 +4,30 @@
 
 ---
 
-## Status Terakhir (2026-12-26 21:05)
+## Status Terakhir (2026-12-26 21:11)
 
-- **Branch / Last Commit:** fitur auto-hapus pengumuman (`expires_at`) & WA Blast queue segera di-commit & push (setelah `df16629`).
+- **Branch / Last Commit:** optimasi mobile-first 5 halaman portal penghuni segera di-commit & push (setelah `707c2ca`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
-- **Verifikasi Terakhir:** `php -l` bersih di 3 file PHP; `ALTER TABLE announcements` lokal OK; `php tests/test_all_routes.php` -> **57 Passed, 0 Failed**.
+- **Verifikasi Terakhir:** `php -l` bersih di 5 file tenant view; `php tests/test_all_routes.php` -> **57 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user (**PENTING saat deploy:** jalankan `database/migrations/2026_12_26_add_expires_at_to_announcements.sql` di DB produksi).
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Uji buat pengumuman baru dengan `expires_at` dan centang **WA Blast** di `/admin/announcements`, cek masuk ke antrean `/admin/notifications`.
-2. Saat deploy ke produksi nanti, jalankan migrasi `database/migrations/2026_12_26_add_expires_at_to_announcements.sql`.
+1. Cek visual semua halaman portal penghuni (`/tenant/dashboard`, `/tenant/payment`, `/tenant/maintenance`, `/tenant/maintenance/create`, `/tenant/extension`, `/tenant/early-checkout`) di HP (375px) & setengah layar desktop.
+2. Saat deploy produksi, jalankan migrasi `database/migrations/2026_12_26_add_expires_at_to_announcements.sql`.
 3. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 21:11 — Optimasi mobile-first 5 halaman portal penghuni
+- **Perubahan:**
+  - `tenant/maintenance/index.php`: redesign penuh dengan kartu mobile/half-screen (`grid-cols-1 sm:grid-cols-2 xl:hidden`) + tabel desktop (`hidden xl:block`), `app-surface`, tombol `min-h-[44px]`.
+  - `tenant/payments.php`, `tenant/maintenance/create.php`, `tenant/extension.php`, `tenant/checkout.php`: seragamkan `app-surface`, padding mobile `p-4 sm:p-6`, tombol aksi `min-h-[44px]` full-width stack di HP (`flex-col-reverse sm:flex-row`), hapus `animate-in` yang tidak terpakai.
+- **File:** `resources/views/tenant/maintenance/index.php`, `resources/views/tenant/maintenance/create.php`, `resources/views/tenant/payments.php`, `resources/views/tenant/extension.php`, `resources/views/tenant/checkout.php`
+- **Verifikasi:** `php -l` bersih di kelima file; `php tests/test_all_routes.php` **57 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 21:05 — Tambah auto-hapus tanggal berlaku & WA Blast pada Pengumuman
 - **Perubahan:**

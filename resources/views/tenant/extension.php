@@ -1,4 +1,4 @@
-<div class="max-w-2xl mx-auto px-4 sm:px-0 py-4 animate-in fade-in duration-300">
+<div class="max-w-2xl mx-auto space-y-5">
     <?php $isRollingMode = isset($contract) && method_exists($contract, 'isRolling') ? $contract->isRolling() : setting('contract_billing_mode', 'rolling') === 'rolling'; ?>
     <!-- Breadcrumb & Top Bar -->
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -45,8 +45,8 @@
     </div>
 
     <!-- Form Card -->
-    <div class="bg-white rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-200/80 overflow-hidden">
-        <div class="p-6 sm:p-8">
+    <div class="app-surface overflow-hidden">
+        <div class="p-4 sm:p-6">
             <form action="<?= url('tenant/extension') ?>" method="POST" class="space-y-6" id="form-extension">
                 <?= csrf_field() ?>
 
@@ -72,14 +72,14 @@
                 </div>
 
                 <!-- Footer Actions -->
-                <div class="pt-5 border-t border-slate-100 flex items-center justify-end gap-3">
-                    <a href="<?= url('tenant/dashboard') ?>" class="px-5 py-2.5 text-sm font-semibold rounded-xl text-slate-600 hover:text-slate-800 hover:bg-slate-100 transition cursor-pointer">
+                <div class="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5">
+                    <a href="<?= url('tenant/dashboard') ?>" class="min-h-[44px] px-5 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 hover:bg-slate-100 inline-flex items-center justify-center transition-colors">
                         Batal
                     </a>
                     <button type="submit" 
                             id="btn-submit-ext" 
-                            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-bold rounded-xl text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-700 shadow-md shadow-blue-500/25 hover:shadow-lg hover:shadow-blue-500/35 active:scale-95 transition-all cursor-pointer">
-                        <i data-lucide="send" class="w-4 h-4" id="ext-icon"></i>
+                            class="min-h-[44px] px-6 rounded-xl text-xs font-bold text-white bg-brand-primary hover:bg-brand-primary-hover inline-flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                        <i data-lucide="send" class="w-4 h-4" id="ext-icon" aria-hidden="true"></i>
                         <span id="ext-label">Kirim Pengajuan</span>
                     </button>
                 </div>
