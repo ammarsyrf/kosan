@@ -173,6 +173,10 @@ if (empty($floorNumbers)) {
                             <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-sky-100 overflow-hidden">
                                 <div id="kost-3d-stage" class="w-full h-full touch-none cursor-grab active:cursor-grabbing" aria-label="Model 3D interaktif bangunan kos berbasis Three.js. Geser untuk memutar, scroll untuk zoom, dan ketuk kamar untuk melihat detail."></div>
 
+                                <div id="kost-3d-loading" class="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-sky-200 via-sky-100 to-slate-100 text-slate-700 text-xs font-semibold pointer-events-none">
+                                    <span>Memuat model 3D...</span>
+                                </div>
+
                                 <div id="kost-3d-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-slate-900 text-slate-200">
                                     <i data-lucide="box" class="w-8 h-8 text-slate-400 mb-2" aria-hidden="true"></i>
                                     <p class="text-sm font-bold text-white">Pratinjau 3D tidak tersedia</p>
@@ -593,6 +597,8 @@ function filterRoomInventory(filter) {
 }
 </script>
 <?php if ($show3d): ?>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js">
 <script>
 window.kost3dConfig = <?= json_encode([
     'layout' => $layout3d,
@@ -609,11 +615,16 @@ window.kost3dConfig = <?= json_encode([
 </script>
 <script type="module">
 const stage = document.getElementById('kost-3d-stage');
+const loadingEl = document.getElementById('kost-3d-loading');
 const fallback = document.getElementById('kost-3d-fallback');
 const rooms = Object.values(window.roomsData || {});
 const cfg = window.kost3dConfig || { layout: 'row', modelUrl: '' };
 
+function hideLoading() {
+    if (loadingEl) loadingEl.classList.add('hidden');
+}
 function showFallback() {
+    hideLoading();
     if (fallback) fallback.classList.remove('hidden');
 }
 
@@ -646,12 +657,14 @@ window.resetBuildingCamera = window.resetBuildingCamera || function() {};
 if (stage && rooms.length) {
     (async () => {
         try {
-            const THREE = await import('three');
-            const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+            const [THREE, { OrbitControls }] = await Promise.all([
+                import('three'),
+                import('three/addons/controls/OrbitControls.js'),
+            ]);
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
             const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
             renderer.shadowMap.enabled = true;
             renderer.shadowMap.type = THREE.PCFSoftShadowMap;
             renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -688,7 +701,7 @@ if (stage && rooms.length) {
             scene.add(hemi);
             const sun = new THREE.DirectionalLight(0xfff7ed, 2.05);
             sun.castShadow = true;
-            sun.shadow.mapSize.set(2048, 2048);
+            sun.shadow.mapSize.set(1024, 1024);
             sun.shadow.camera.near = 1;
             sun.shadow.camera.far = 55;
             sun.shadow.bias = -0.0005;
@@ -709,7 +722,7 @@ if (stage && rooms.length) {
                 woodLight: new THREE.MeshStandardMaterial({ color: 0xb07d4b, roughness: 0.74 }),
                 steel: new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.4, metalness: 0.65 }),
                 roof: new THREE.MeshStandardMaterial({ color: 0x263344, roughness: 0.58, metalness: 0.28 }),
-                glassRail: new THREE.MeshPhysicalMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.34, roughness: 0.08, metalness: 0.05 }),
+                glassRail: new THREE.MeshStandardMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.36, roughness: 0.12, metalness: 0.08 }),
                 acBox: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.5, metalness: 0.1 }),
                 acGrille: new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7 }),
                 trunk: new THREE.MeshStandardMaterial({ color: 0x6b4423, roughness: 0.92 }),
@@ -1268,6 +1281,8 @@ if (stage && rooms.length) {
             }
 
             refreshSelection();
+            renderer.render(scene, camera);
+            hideLoading();
 
             function animate() {
                 requestAnimationFrame(animate);

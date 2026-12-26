@@ -4,21 +4,31 @@
 
 ---
 
-## Status Terakhir (2026-12-26 19:41)
+## Status Terakhir (2026-12-26 19:44)
 
-- **Branch / Last Commit:** redesign FAQ 1 kolom segera di-commit & push (setelah `dc86b88`).
+- **Branch / Last Commit:** optimasi loading Three.js segera di-commit & push (setelah `40d4895`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
 - **Verifikasi Terakhir:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Cek visual FAQ 1 kolom baru di `http://localhost:8000#faq` (mobile & desktop).
-2. Tunggu konfirmasi eksplisit user sebelum deploy.
+1. Cek kecepatan load 3D & indikator `Memuat model 3D...` di `http://localhost:8000` (hard refresh `Ctrl+Shift+R`).
+2. Jika masih terasa lambat karena CDN `jsdelivr`, opsi berikutnya: self-host `three.module.js` di `public/js/three/` agar 0 ketergantungan CDN & instan di lokal.
+3. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 19:44 — Optimasi kecepatan load Three.js & indikator loading
+- **Perubahan:**
+  - Tambah `<link rel="modulepreload">` + parallel `Promise.all([import('three'), import('three/addons/controls/OrbitControls.js')])` (hilangkan waterfall).
+  - Tambah overlay `Memuat model 3D...` yang otomatis hilang tepat setelah frame pertama selesai dirender.
+  - Turunkan shadow map dari `2048x2048` -> `1024x1024` (4x lebih ringan), cap `pixelRatio` ke `1.5`, dan ganti `MeshPhysicalMaterial` balkon kaca ke `MeshStandardMaterial` (shader compile jauh lebih cepat).
+- **File:** `resources/views/home.php`
+- **Verifikasi:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` **55 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 19:41 — Redesign FAQ jadi split heading + list accordion 1 kolom
 - **Perubahan:** Mengubah FAQ dari grid 2 kolom (yang menyisakan ruang kosong di sebelahnya saat 1 item dibuka) menjadi layout split 2 kolom di desktop: judul + tombol WA di kiri (`lg:col-span-4`), daftar accordion 1 kolom bersih di kanan (`lg:col-span-8`, `divide-y divide-slate-200`). Nol blank space saat item apa pun dibuka.
