@@ -846,8 +846,8 @@ if (stage && rooms.length) {
             function computeSlots(count, layout) {
                 const slots = [];
                 if (layout === 'corridor') {
-                    // Face-to-face inward across a central hallway corridor
-                    const hallHalf = 0.92;
+                    // Face-to-face inward across a wide central hallway/courtyard
+                    const hallHalf = 1.65;
                     const offsetZ = hallHalf + roomD / 2;
                     const backCount = Math.ceil(count / 2);
                     const frontCount = count - backCount;
@@ -977,7 +977,7 @@ if (stage && rooms.length) {
                         const rise = roomH + slabH;
                         const steps = 8;
                         const isCorridor = cfg.layout === 'corridor';
-                        const landingD = isCorridor ? 1.84 : 0.82;
+                        const landingD = isCorridor ? 3.3 : 0.82;
                         const zStart = isCorridor ? (centerZ - bldgD / 2 + 0.3) : (centerZ - bldgD / 2 + 0.35);
                         const zEnd = isCorridor ? (centerZ - landingD / 2) : (centerZ + bldgD / 2 - landingD);
                         const run = Math.max(1.2, zEnd - zStart);
@@ -1165,15 +1165,16 @@ if (stage && rooms.length) {
             }
 
             const defaultTarget = viewMeta.center.clone();
+            const isCorridorView = cfg.layout === 'corridor';
             const defaultCamPos = new THREE.Vector3(
-                defaultTarget.x + viewMeta.dist * 0.62,
-                defaultTarget.y + viewMeta.dist * 0.44,
-                defaultTarget.z + viewMeta.dist * 0.78
+                defaultTarget.x + viewMeta.dist * (isCorridorView ? 0.88 : 0.62),
+                defaultTarget.y + viewMeta.dist * (isCorridorView ? 0.68 : 0.44),
+                defaultTarget.z + viewMeta.dist * (isCorridorView ? 0.68 : 0.78)
             );
             camera.position.copy(defaultCamPos);
             controls.target.copy(defaultTarget);
-            controls.minDistance = Math.max(4.5, viewMeta.dist * 0.45);
-            controls.maxDistance = viewMeta.dist * 2.2;
+            controls.minDistance = Math.max(3.2, viewMeta.dist * 0.32);
+            controls.maxDistance = viewMeta.dist * 2.4;
             controls.update();
 
             function refreshSelection() {
