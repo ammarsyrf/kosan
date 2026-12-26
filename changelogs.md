@@ -4,21 +4,27 @@
 
 ---
 
-## Status Terakhir (2026-12-26 20:13)
+## Status Terakhir (2026-12-26 20:16)
 
-- **Branch / Last Commit:** gate fade hanya saat zoom dekat (`< 0.85 * dist`) segera di-commit & push (setelah `11f20a0`).
+- **Branch / Last Commit:** fix posisi sayap `u_shape` & `l_shape` agar tidak bertabrakan segera di-commit & push (setelah `f6742f9`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
 - **Verifikasi Terakhir:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000` — tampilan awal default kembali solid penuh, dan fade hanya aktif saat zoom dekat.
+1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000` dengan preset **Bentuk U** (dan coba **Bentuk L**) untuk memastikan sayap kiri/kanan tidak bertabrakan dan halaman tengah terlihat rapi.
 2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 20:16 — Fix tabrakan kamar pada preset `u_shape` & `l_shape`
+- **Perubahan:** Menghitung ulang koordinat sayap kiri/kanan pada `u_shape` dan sayap kanan pada `l_shape` berdasarkan dimensi aktual setelah rotasi `±90°` (`roomD` di sumbu X, `roomW` di sumbu Z) dengan `courtyardW = Math.max(backCount * stepX + 0.2, 4.0)` serta jarak bersih `0.55` dari muka belakang — mencegah kamar saling menembus/tumpang tindih pada berapa pun jumlah kamar.
+- **File:** `resources/views/home.php`
+- **Verifikasi:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` **55 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 20:13 — Aktifkan sightline fade hanya saat zoom dekat
 - **Perubahan:** Menambahkan syarat `isZoomedIn = camera.position.distanceTo(controls.target) < viewMeta.dist * 0.85` pada multi-point raycast fade di `resources/views/home.php` agar saat halaman pertama dibuka (view default), bangunan **tetap 100% solid**, dan efek tembus penghalang baru aktif saat pengguna sengaja zoom mendekat.
