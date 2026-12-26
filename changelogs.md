@@ -4,21 +4,27 @@
 
 ---
 
-## Status Terakhir (2026-12-26 19:52)
+## Status Terakhir (2026-12-26 19:54)
 
-- **Branch / Last Commit:** fix arah tangga & landing pad balkon 3D segera di-commit & push (setelah `3990978`).
+- **Branch / Last Commit:** fix railing balkon & landing pad tangga 3D segera di-commit & push (setelah `6c0e818`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
 - **Verifikasi Terakhir:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000` dan putar 3D ke sisi kanan untuk verifikasi arah tangga & landing pad menyambung rata ke balkon depan Lantai 2.
+1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000` untuk cek sambungan railing kaca balkon ke landing tangga.
 2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 19:54 — Rapikan & satukan railing balkon L2 dengan landing pad tangga 3D
+- **Perubahan:** Memperlebar railing kaca balkon depan Lantai 2 ke lebar penuh (`bldgW`), menyamakan garis `railZ` antara balkon dan landing pad tangga, dan menambahkan panel kaca + top rail baja menerus di sisi luar & depan landing pad supaya tidak nanggung/terputus.
+- **File:** `resources/views/home.php`
+- **Verifikasi:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` **55 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 19:52 — Fix arah tangga 3D & sambungan landing pad ke balkon depan
 - **Perubahan:** Membalik arah tangga samping dari belakang ke depan (`zStart` belakang → `zEnd` depan) sehingga landing pad atas menyambung rata ke koridor balkon depan Lantai 2 (bukan di sudut belakang). Menambahkan base slab di bawah tangga, kolom penyangga sudut landing, dan guard rail luar pada landing pad.

@@ -953,12 +953,12 @@ if (stage && rooms.length) {
                         });
                     }
 
-                    // Upper-floor glass balcony railing on front edge
+                    // Upper-floor glass balcony railing on front edge (full width to meet stair landing cleanly)
                     if (fIdx > 0) {
-                        const railW = bldgW - 0.4;
-                        const railZ = centerZ + bldgD / 2 - 0.12;
+                        const railW = bldgW;
+                        const railZ = centerZ + bldgD / 2 - 0.08;
                         fg.add(box(railW, 0.56, 0.04, mat.glassRail, centerX, yBase + 0.28, railZ, false, false));
-                        fg.add(box(railW + 0.08, 0.06, 0.08, mat.steel, centerX, yBase + 0.58, railZ));
+                        fg.add(box(railW + 0.04, 0.06, 0.08, mat.steel, centerX, yBase + 0.58, railZ));
                         const posts = Math.max(3, Math.ceil(railW / 2.2));
                         for (let p = 0; p <= posts; p++) {
                             const px = centerX - railW / 2 + (railW / posts) * p;
@@ -995,23 +995,27 @@ if (stage && rooms.length) {
                         // Corner support column under outer front edge of landing pad
                         fg.add(box(0.1, rise - slabH, 0.1, mat.steel, stairX + stairW / 2 - 0.08, prevY + (rise - slabH) / 2, landZ + landingD / 2 - 0.08));
 
-                        // Outer handrail from bottom post (back) to top post (front landing)
+                        // Outer handrail from bottom post (back) to top post (front landing), flush with L2 balcony rail
+                        const railZ = centerZ + bldgD / 2 - 0.08;
                         const railX = stairX + stairW / 2 - 0.05;
-                        const p1 = new THREE.Vector3(railX, prevY + 0.6, zStart);
-                        const p2 = new THREE.Vector3(railX, yBase + 0.6, zEnd);
+                        const p1 = new THREE.Vector3(railX, prevY + 0.58, zStart);
+                        const p2 = new THREE.Vector3(railX, yBase + 0.58, zEnd);
                         const dir = new THREE.Vector3().subVectors(p2, p1);
-                        const railMesh = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, dir.length()), mat.steel);
+                        const railMesh = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.06, dir.length()), mat.steel);
                         railMesh.position.copy(p1).addScaledVector(dir, 0.5);
                         railMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir.clone().normalize());
                         railMesh.castShadow = true;
                         fg.add(railMesh);
 
-                        // Vertical posts + landing outer guard rail
-                        fg.add(box(0.05, 0.6, 0.05, mat.steel, railX, prevY + 0.3, zStart));
-                        fg.add(box(0.05, 0.6, 0.05, mat.steel, railX, yBase + 0.3, zEnd));
-                        fg.add(box(0.05, 0.6, 0.05, mat.steel, railX, yBase + 0.3, zEnd + landingD - 0.04));
-                        fg.add(box(0.05, 0.05, landingD, mat.steel, railX, yBase + 0.58, landZ));
-                        fg.add(box(stairW, 0.05, 0.05, mat.steel, stairX, yBase + 0.58, zEnd + landingD - 0.04));
+                        // Vertical posts + matching glass & top rail wrapping landing pad continuously
+                        const sideLen = railZ - zEnd;
+                        fg.add(box(0.06, 0.6, 0.06, mat.steel, railX, prevY + 0.3, zStart));
+                        fg.add(box(0.06, 0.6, 0.06, mat.steel, railX, yBase + 0.3, zEnd));
+                        fg.add(box(0.06, 0.6, 0.06, mat.steel, railX, yBase + 0.3, railZ));
+                        fg.add(box(0.04, 0.56, sideLen, mat.glassRail, railX, yBase + 0.28, zEnd + sideLen / 2, false, false));
+                        fg.add(box(0.06, 0.06, sideLen + 0.04, mat.steel, railX, yBase + 0.58, zEnd + sideLen / 2));
+                        fg.add(box(stairW, 0.56, 0.04, mat.glassRail, stairX, yBase + 0.28, railZ, false, false));
+                        fg.add(box(stairW + 0.04, 0.06, 0.08, mat.steel, stairX, yBase + 0.58, railZ));
                     }
                 });
 
