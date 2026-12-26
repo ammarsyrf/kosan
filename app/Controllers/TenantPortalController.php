@@ -82,7 +82,8 @@ class TenantPortalController extends Controller
             $pendingCheckout = $this->contractRepo->getPendingEarlyCheckoutByContractId($activeContract->id);
         }
 
-        $invoices = $this->invoiceService->getTenantInvoices($tenant->id);
+        $allInvoices = $this->invoiceService->getTenantInvoices($tenant->id);
+        $invoices = $this->filterVisibleTenantInvoices($allInvoices);
         $payments = $this->paymentService->getTenantPayments($tenant->id);
         $maintRequests = $this->maintService->getTenantRequests($tenant->id);
 
@@ -237,13 +238,28 @@ class TenantPortalController extends Controller
             return $this->redirect('/tenant/dashboard');
         }
 
-        $allInvoices = $this->invoiceService->getTenantInvoices($tenant->id);
-        $unpaidInvoices = array_filter($allInvoices, fn($i) => in_array($i->status, ['unpaid', 'partially_paid', 'overdue'], true));
+        $allInvoices = $this->filterVisibleTenantInvoices($this->invoiceService->getTenantInvoices($tenant->id));
+        $unpaidInvoices = array_values(array_filter($allInvoices, fn($i) => in_array($i->status, ['unpaid', 'partially_paid', 'overdue'], true)));
 
         return $this->render('tenant/payments', [
             'title' => 'Kirim Bukti Pembayaran',
             'invoices' => $unpaidInvoices,
         ]);
+    }
+
+    /**
+     * Show only current-month and earlier invoices to tenants so future months never appear early.
+     */
+    private function filterVisibleTenantInvoices(array $invoices): array
+    {
+        $currentMonth = date('Y-m');
+        return array_values(array_filter($invoices, function ($inv) use ($currentMonth) {
+            $period = (string)($inv->period_start ?? '');
+            if ($period === '') {
+                return true;
+            }
+            return substr($period, 0, 7) <= $currentMonth;
+        }));
     }
 
     public function submitPayment(Request $request): Response

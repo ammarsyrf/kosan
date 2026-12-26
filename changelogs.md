@@ -4,22 +4,27 @@
 
 ---
 
-## Status Terakhir (2026-12-26 20:49)
+## Status Terakhir (2026-12-26 20:53)
 
-- **Branch / Last Commit:** tambah pengaturan mode kontrak `rolling` (Auto-Perpanjang Bulanan) vs `fixed` (Kontrak Berjangka) segera di-commit & push (setelah `d771b12`).
+- **Branch / Last Commit:** sembunyikan tagihan bulan mendatang di portal penghuni segera di-commit & push (setelah `a9cf069`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
-- **Verifikasi Terakhir:** `php -l` bersih di 4 file; `php tests/test_all_routes.php` -> **57 Passed, 0 Failed**.
+- **Verifikasi Terakhir:** `php -l app/Controllers/TenantPortalController.php` bersih; `php tests/test_all_routes.php` -> **57 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Cek dropdown **Mode Kontrak & Perpanjangan** di `/admin/settings`, lalu cek perubahan tampilannya di `/tenant/dashboard` dan `/tenant/extension`.
-2. Jika nanti butuh cron auto-generate tagihan tanpa bergantung pada `end_date` kontrak di mode `rolling`, perbarui `InvoiceService`/cron generator.
-3. Tunggu konfirmasi eksplisit user sebelum deploy.
+1. Cek `/tenant/dashboard` & `/tenant/payment`: tagihan bulan mendatang (`period_start > Y-m` sekarang) tidak muncul lebih awal; saat masuk tanggal 1 bulan baru otomatis tampil. Data di `/admin/invoices` tetap utuh.
+2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 20:53 — Filter tagihan bulan mendatang di portal penghuni
+- **Perubahan:** Menambahkan helper `filterVisibleTenantInvoices()` di `TenantPortalController` yang diterapkan pada `dashboard()` (termasuk perhitungan KPI `totalBilled` & `remainingBalance`) dan `paymentForm()`. Hanya tagihan **bulan ini dan sebelumnya** (`substr(period_start, 0, 7) <= date('Y-m')`) yang tampil ke penghuni, berlaku baik untuk mode `rolling` maupun `fixed`/perpanjangan. Data DB & tampilan admin `/admin/invoices` tidak diubah.
+- **File:** `app/Controllers/TenantPortalController.php`
+- **Verifikasi:** `php -l app/Controllers/TenantPortalController.php` bersih; `php tests/test_all_routes.php` **57 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 20:49 — Tambah pengaturan Mode Kontrak (`rolling` vs `fixed`)
 - **Perubahan:**
