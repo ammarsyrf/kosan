@@ -4,21 +4,27 @@
 
 ---
 
-## Status Terakhir (2026-12-26 20:23)
+## Status Terakhir (2026-12-26 20:26)
 
-- **Branch / Last Commit:** seragamkan breakpoint tabel `xl` di 8 halaman admin lainnya segera di-commit & push (setelah `b6b5596`).
+- **Branch / Last Commit:** rapikan layout & breakpoint `/owner/dashboard` segera di-commit & push (setelah `1cdb708`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
-- **Verifikasi Terakhir:** `php -l` bersih di 8 file admin view; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
+- **Verifikasi Terakhir:** `php -l resources/views/admin/dashboard/owner.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Cek `/admin/tenants`, `/admin/bookings`, `/admin/contracts`, `/admin/payments`, `/admin/expenses`, `/admin/maintenance`, `/admin/notifications`, dan `/admin/users` di setengah layar desktop & mobile.
+1. Cek `/owner/dashboard` di setengah layar desktop & mobile (KPI 2×2 lega, `Okupansi` & `Perlu Tindakan` tidak sempit, kartu kosong tidak melar).
 2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 20:26 — Rapikan spacing & breakpoint `/owner/dashboard` di setengah layar
+- **Perubahan:** Memperbaiki grid KPI `xs:grid-cols-2 lg:grid-cols-4` → `grid-cols-2 xl:grid-cols-4`, header & `Okupansi + Perlu Tindakan` naik ke breakpoint `xl`, tambah `whitespace-nowrap` pada tombol aksi header, dan tambah `items-start` pada baris panel bawah supaya kartu kosong (seperti `Aktivitas Terakhir` / `Pengeluaran per Kategori`) tidak melar kosong.
+- **File:** `resources/views/admin/dashboard/owner.php`
+- **Verifikasi:** `php -l resources/views/admin/dashboard/owner.php` bersih; `php tests/test_all_routes.php` **55 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 20:23 — Seragamkan breakpoint kartu/tabel `xl` di 8 halaman admin
 - **Perubahan:** Memindahkan semua tabel admin yang masih pakai `md:hidden` / `hidden md:block` ke `grid grid-cols-1 sm:grid-cols-2 gap-3 xl:hidden` & `hidden xl:block`, plus `whitespace-nowrap` pada header/nama/badge `Kamar` di `tenants/index.php` agar tidak wrap/sempit di setengah layar desktop.

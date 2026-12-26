@@ -1,6 +1,6 @@
 <div class="space-y-5 sm:space-y-6">
     <!-- Header & Period Filter -->
-    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
+    <div class="flex flex-col xl:flex-row xl:items-end xl:justify-between gap-3">
         <div>
             <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Ringkasan Owner</h1>
             <p class="text-xs sm:text-sm text-slate-600 mt-0.5 tabular-nums">
@@ -21,15 +21,15 @@
                 <?php if (($filter ?? '') === 'custom'): ?>
                     <input type="date" name="date_from" value="<?= e($date_from ?? '') ?>" aria-label="Tanggal mulai" class="min-h-[44px] text-xs bg-white border border-slate-300 rounded-xl px-2.5 text-slate-800">
                     <input type="date" name="date_to" value="<?= e($date_to ?? '') ?>" aria-label="Tanggal akhir" class="min-h-[44px] text-xs bg-white border border-slate-300 rounded-xl px-2.5 text-slate-800">
-                    <button type="submit" class="min-h-[44px] text-xs font-bold bg-brand-primary text-white px-4 rounded-xl">Terapkan</button>
+                    <button type="submit" class="min-h-[44px] text-xs font-bold bg-brand-primary text-white px-4 rounded-xl whitespace-nowrap">Terapkan</button>
                 <?php endif; ?>
             </form>
             <div class="grid grid-cols-2 sm:flex gap-2">
-                <a href="<?= url('admin/payments/cash') ?>" class="min-h-[44px] px-4 rounded-xl bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+                <a href="<?= url('admin/payments/cash') ?>" class="min-h-[44px] px-4 rounded-xl bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors">
                     <i data-lucide="plus" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
                     <span>Bayar Tunai</span>
                 </a>
-                <a href="<?= url('admin/reports/export/financial') . '?date_from=' . urlencode($date_from ?? '') . '&date_to=' . urlencode($date_to ?? '') ?>" class="min-h-[44px] px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+                <a href="<?= url('admin/reports/export/financial') . '?date_from=' . urlencode($date_from ?? '') . '&date_to=' . urlencode($date_to ?? '') ?>" class="min-h-[44px] px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors">
                     <i data-lucide="download" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
                     <span>Export CSV</span>
                 </a>
@@ -38,7 +38,7 @@
     </div>
 
     <!-- 2x2 Financial KPI Grid -->
-    <div class="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3">
+    <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
         <div class="app-surface p-4">
             <div class="text-xs font-semibold text-slate-600">Arus Kas Bersih</div>
             <div class="text-xl sm:text-2xl font-extrabold tabular-nums mt-1 <?= ($financial['net_cash_flow'] ?? 0) >= 0 ? 'text-brand-primary' : 'text-rose-700' ?>">
@@ -75,7 +75,7 @@
     </div>
 
     <!-- Occupancy + Operational Alerts -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-5 items-start">
         <section class="app-surface p-4 sm:p-5 flex flex-col justify-between gap-4">
             <div class="space-y-3">
                 <div class="flex items-center justify-between">
@@ -106,7 +106,7 @@
             </div>
         </section>
 
-        <section class="app-surface p-4 sm:p-5 lg:col-span-2 space-y-3">
+        <section class="app-surface p-4 sm:p-5 xl:col-span-2 space-y-3">
             <h2 class="text-sm font-bold text-slate-900">Perlu Tindakan</h2>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                 <?php
@@ -131,7 +131,7 @@
     </div>
 
     <!-- Monthly Trend + Expense Breakdown -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-start">
         <section class="app-surface p-4 sm:p-5 space-y-4">
             <h2 class="text-sm font-bold text-slate-900">Arus Kas 6 Bulan Terakhir</h2>
             <?php if (empty($monthly_trend)): ?>
@@ -186,7 +186,7 @@
     </div>
 
     <!-- Revenue Per Room + Recent Activity -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-start">
         <section class="app-surface overflow-hidden">
             <div class="px-4 py-3 border-b border-slate-200">
                 <h2 class="text-sm font-bold text-slate-900">Pendapatan per Kamar</h2>
