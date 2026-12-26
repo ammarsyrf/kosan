@@ -4,21 +4,27 @@
 
 ---
 
-## Status Terakhir (2026-12-26 20:01)
+## Status Terakhir (2026-12-26 20:03)
 
-- **Branch / Last Commit:** lebarkan jarak koridor tengah & optimasi sudut kamera `corridor` segera di-commit & push (setelah `c79bdcb`).
+- **Branch / Last Commit:** fitur auto X-Ray saat zoom dekat di 3D segera di-commit & push (setelah `0619b5f`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
 - **Verifikasi Terakhir:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000` untuk cek jarak koridor tengah & sudut kamera default/zoom pada preset **Koridor 2 Sisi**.
+1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000` lalu zoom dekat & zoom keluar untuk verifikasi transisi X-Ray dinding & atap.
 2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 20:03 — Tambah mode auto X-Ray saat zoom dekat di 3D Three.js
+- **Perubahan:** Saat kamera di-zoom dekat (`0.74 * dist` → `0.4 * dist`), dinding kamar (`mat.wall`) otomatis memudar transparan sampai `0.22`, dan atap (`mat.roof` + material khusus `mat.roofWood`) memudar sampai `0.14` dengan `depthWrite` otomatis mati agar koridor, pintu, jendela, status kamar, dan badge tetap jelas terlihat nembus. Zoom keluar otomatis mengembalikan solid 100%.
+- **File:** `resources/views/home.php`
+- **Verifikasi:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` **55 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 20:01 — Lebarkan jarak koridor tengah & perbaiki sudut kamera/zoom mode `corridor`
 - **Perubahan:** Memperlebar jarak koridor tengah `corridor` dari `1.84` (`hallHalf = 0.92`) menjadi `3.30` (`hallHalf = 1.65`) serta menyesuaikan `landingD = 3.3`, menaikkan sudut pandang kamera default mode `corridor` agar lorong & kedua sisi kamar terlihat jelas, dan melonggarkan batas zoom (`minDistance = 0.32 * dist`, `maxDistance = 2.4 * dist`).
