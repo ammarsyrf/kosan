@@ -4,21 +4,27 @@
 
 ---
 
-## Status Terakhir (2026-12-26 20:03)
+## Status Terakhir (2026-12-26 20:06)
 
-- **Branch / Last Commit:** fitur auto X-Ray saat zoom dekat di 3D segera di-commit & push (setelah `0619b5f`).
+- **Branch / Last Commit:** X-Ray fokus per kamar terpilih segera di-commit & push (setelah `23960f1`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
 - **Verifikasi Terakhir:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000` lalu zoom dekat & zoom keluar untuk verifikasi transisi X-Ray dinding & atap.
+1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000`, klik salah satu kamar lalu zoom dekat (pastikan kamar yang dipilih tetap solid 100%, kamar lain & atap memudar).
 2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 20:06 — Targeted X-Ray: kamar dipilih tetap solid, kamar lain & atap memudar
+- **Perubahan:** Memberikan `bodyMat = mat.wall.clone()` pada setiap kamar sehingga saat di-zoom dekat (`0.76 * dist` → `0.42 * dist`), **kamar yang sedang dipilih tetap solid 100%** sedangkan kamar lain (`opacity → 0.18`) & atap (`opacity → 0.14`) memudar transparan. Ganti klik ke kamar lain otomatis memindahkan fokus solid ke kamar baru.
+- **File:** `resources/views/home.php`
+- **Verifikasi:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` **55 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 20:03 — Tambah mode auto X-Ray saat zoom dekat di 3D Three.js
 - **Perubahan:** Saat kamera di-zoom dekat (`0.74 * dist` → `0.4 * dist`), dinding kamar (`mat.wall`) otomatis memudar transparan sampai `0.22`, dan atap (`mat.roof` + material khusus `mat.roofWood`) memudar sampai `0.14` dengan `depthWrite` otomatis mati agar koridor, pintu, jendela, status kamar, dan badge tetap jelas terlihat nembus. Zoom keluar otomatis mengembalikan solid 100%.

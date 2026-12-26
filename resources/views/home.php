@@ -787,7 +787,8 @@ if (stage && rooms.length) {
                 g.position.set(x, yBase, z);
                 g.rotation.y = rotY;
 
-                const body = box(roomW, roomH, roomD, mat.wall, 0, roomH / 2, 0);
+                const bodyMat = mat.wall.clone();
+                const body = box(roomW, roomH, roomD, bodyMat, 0, roomH / 2, 0);
                 body.userData.roomId = rm.id;
                 g.add(body);
                 pickTargets.push(body);
@@ -840,7 +841,7 @@ if (stage && rooms.length) {
                 g.add(labelObj.sprite);
 
                 parentGroup.add(g);
-                roomEntries.push({ rm, group: g, statusMat, hlGroup, labelObj });
+                roomEntries.push({ rm, group: g, bodyMat, statusMat, hlGroup, labelObj });
             }
 
             // Compute room coordinates for any preset & room count
@@ -1326,17 +1327,24 @@ if (stage && rooms.length) {
                 }
                 controls.update();
 
-                // Auto X-Ray fade on walls & roof when zooming in close so interior/corridor stays visible
+                // Targeted X-Ray: keep SELECTED room solid, fade blocking rooms & roof on zoom
                 if (!usingCustom) {
                     const camDist = camera.position.distanceTo(controls.target);
-                    const xrayStart = viewMeta.dist * 0.74;
-                    const xrayFull = viewMeta.dist * 0.4;
+                    const xrayStart = viewMeta.dist * 0.76;
+                    const xrayFull = viewMeta.dist * 0.42;
                     const t = Math.max(0, Math.min(1, (xrayStart - camDist) / Math.max(0.01, xrayStart - xrayFull)));
-                    const wallOp = 1 - t * 0.78;
+                    const otherOp = 1 - t * 0.82;
                     const roofOp = 1 - t * 0.86;
-                    if (Math.abs(mat.wall.opacity - wallOp) > 0.005) {
-                        mat.wall.opacity = wallOp;
-                        mat.wall.depthWrite = wallOp > 0.85;
+
+                    roomEntries.forEach(entry => {
+                        if (!entry.bodyMat) return;
+                        const targetOp = entry.rm.id === activeSelectedId ? 1 : otherOp;
+                        if (Math.abs(entry.bodyMat.opacity - targetOp) > 0.005) {
+                            entry.bodyMat.opacity = targetOp;
+                            entry.bodyMat.depthWrite = targetOp > 0.85;
+                        }
+                    });
+                    if (Math.abs(mat.roof.opacity - roofOp) > 0.005) {
                         mat.roof.opacity = roofOp;
                         mat.roof.depthWrite = roofOp > 0.85;
                         mat.roofWood.opacity = roofOp;
