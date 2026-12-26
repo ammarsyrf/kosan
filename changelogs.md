@@ -4,21 +4,28 @@
 
 ---
 
-## Status Terakhir (2026-12-26 20:18)
+## Status Terakhir (2026-12-26 20:22)
 
-- **Branch / Last Commit:** rapatkan celah sudut `u_shape` & `l_shape` segera di-commit & push (setelah `2f949a0`).
+- **Branch / Last Commit:** fix layout tabel `/admin/invoices` di setengah layar desktop segera di-commit & push (setelah `e0ae4d0`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
-- **Verifikasi Terakhir:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
+- **Verifikasi Terakhir:** `php -l resources/views/admin/invoices/index.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000` untuk cek sudut preset **Bentuk U** & **Bentuk L** sudah rapat tanpa celah lebar.
-2. Tunggu konfirmasi eksplisit user sebelum deploy.
+1. Cek `/admin/invoices` di setengah layar desktop & layar penuh (tombol Cetak & CSV tidak terpotong lagi, badge `Partially paid` tidak wrap).
+2. Jika masih ada halaman admin lain yang wrap/kepotong di setengah layar, terapkan pola `xl:hidden` / `hidden xl:block` + `whitespace-nowrap`.
+3. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 20:22 — Fix tabel `/admin/invoices` wrap & kepotong di setengah layar desktop
+- **Perubahan:** Memindahkan breakpoint kartu/tabel di `resources/views/admin/invoices/index.php` dari `md` ke `xl` (`grid-cols-1 sm:grid-cols-2 xl:hidden` & `hidden xl:block`) dan menambahkan `whitespace-nowrap` pada header, nama penyewa, & badge status agar tidak ada teks patah 2-3 baris atau tombol Cetak/CSV terpotong.
+- **File:** `resources/views/admin/invoices/index.php`
+- **Verifikasi:** `php -l resources/views/admin/invoices/index.php` bersih; `php tests/test_all_routes.php` **55 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 20:18 — Rapatkan gap sudut `u_shape` & `l_shape`
 - **Perubahan:** Mengurangi jarak sudut antara baris belakang dan sayap samping dari `0.55` menjadi `0.08` (sejajar celah antar kamar normal) dan menyesuaikan `courtyardW = Math.max(backCount * stepX + 0.08, 3.4)` sehingga sudut bangunan L dan U menyatu rapat tanpa gap renggang.

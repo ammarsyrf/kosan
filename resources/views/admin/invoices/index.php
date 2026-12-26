@@ -48,8 +48,8 @@ $statusTabs = [
     <?php if (empty($invoices)): ?>
         <div class="app-surface p-8 text-center text-xs text-slate-600">Tidak ada invoice untuk filter ini.</div>
     <?php else: ?>
-        <!-- Mobile Card List -->
-        <div class="space-y-3 md:hidden">
+        <!-- Mobile & Half-Screen Card List -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 xl:hidden">
             <?php foreach ($invoices as $inv): ?>
                 <div class="app-surface p-4 space-y-3">
                     <div class="flex items-start justify-between gap-2">
@@ -75,10 +75,10 @@ $statusTabs = [
         </div>
 
         <!-- Desktop Table -->
-        <div class="hidden md:block app-surface overflow-hidden">
+        <div class="hidden xl:block app-surface overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm">
-                    <thead class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 whitespace-nowrap">
                         <tr>
                             <th class="py-3 px-4">No. Invoice</th>
                             <th class="py-3 px-4">Penyewa</th>
@@ -93,15 +93,15 @@ $statusTabs = [
                         <?php foreach ($invoices as $inv): ?>
                             <tr class="hover:bg-slate-50">
                                 <td class="py-3.5 px-4 font-bold text-slate-900 tabular-nums whitespace-nowrap"><?= e($inv->invoice_number) ?></td>
-                                <td class="py-3.5 px-4">
+                                <td class="py-3.5 px-4 whitespace-nowrap">
                                     <div class="font-bold text-slate-900"><?= e($inv->tenant_name) ?></div>
                                     <div class="text-slate-600">Kamar <?= e($inv->room_number) ?></div>
                                 </td>
                                 <td class="py-3.5 px-4 tabular-nums whitespace-nowrap <?= $inv->isOverdue() ? 'text-rose-700 font-bold' : 'text-slate-700' ?>"><?= e($inv->due_date) ?></td>
                                 <td class="py-3.5 px-4 text-right font-semibold text-slate-900 tabular-nums whitespace-nowrap"><?= $inv->formattedTotal() ?></td>
                                 <td class="py-3.5 px-4 text-right font-bold tabular-nums whitespace-nowrap <?= $inv->balance > 0 ? 'text-rose-700' : 'text-emerald-700' ?>"><?= $inv->formattedBalance() ?></td>
-                                <td class="py-3.5 px-4">
-                                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold border <?= $badgeClass($inv->status) ?>"><?= ucfirst(str_replace('_', ' ', e($inv->status))) ?></span>
+                                <td class="py-3.5 px-4 whitespace-nowrap">
+                                    <span class="inline-flex px-2.5 py-1 rounded-lg text-[11px] font-bold border whitespace-nowrap <?= $badgeClass($inv->status) ?>"><?= ucfirst(str_replace('_', ' ', e($inv->status))) ?></span>
                                 </td>
                                 <td class="py-3.5 px-4 text-right whitespace-nowrap">
                                     <a href="<?= url('admin/invoices/' . $inv->id) ?>" class="inline-flex items-center min-h-[36px] px-3 rounded-lg bg-brand-primary text-white text-xs font-bold">Detail</a>
