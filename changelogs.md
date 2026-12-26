@@ -4,22 +4,27 @@
 
 ---
 
-## Status Terakhir (2026-12-26 19:40)
+## Status Terakhir (2026-12-26 19:41)
 
-- **Branch / Last Commit:** fix bug FAQ segera di-commit & push (setelah `6c3cc76`).
+- **Branch / Last Commit:** redesign FAQ 1 kolom segera di-commit & push (setelah `dc86b88`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
 - **Verifikasi Terakhir:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Konfirmasi visual di `http://localhost:8000#faq` (buka/tutup item FAQ di desktop & mobile).
-2. Jika user masih menemukan bug spesifik (kirim screenshot), tangani bagian tersebut.
-3. Tunggu konfirmasi eksplisit user sebelum deploy.
+1. Cek visual FAQ 1 kolom baru di `http://localhost:8000#faq` (mobile & desktop).
+2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 19:41 — Redesign FAQ jadi split heading + list accordion 1 kolom
+- **Perubahan:** Mengubah FAQ dari grid 2 kolom (yang menyisakan ruang kosong di sebelahnya saat 1 item dibuka) menjadi layout split 2 kolom di desktop: judul + tombol WA di kiri (`lg:col-span-4`), daftar accordion 1 kolom bersih di kanan (`lg:col-span-8`, `divide-y divide-slate-200`). Nol blank space saat item apa pun dibuka.
+- **File:** `resources/views/home.php`
+- **Verifikasi:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` **55 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 19:40 — Fix bug layout & chevron accordion FAQ
 - **Perubahan:**

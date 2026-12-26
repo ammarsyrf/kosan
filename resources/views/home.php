@@ -478,18 +478,7 @@ if (empty($floorNumbers)) {
         </section>
 
         <!-- SECTION: FAQ -->
-        <section id="faq" class="border-t border-slate-200 pt-10 space-y-5 scroll-mt-20">
-            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
-                <div>
-                    <h2 class="fluid-h2 font-extrabold text-slate-900 tracking-tight">Pertanyaan Umum (FAQ)</h2>
-                    <p class="text-sm text-slate-600 mt-1">Jawaban singkat seputar booking, pembayaran, fasilitas, dan tinggal di <?= e($bizName) ?>.</p>
-                </div>
-                <a href="<?= e($waGeneralUrl) ?>" target="_blank" rel="noopener" class="self-start sm:self-auto min-h-[44px] inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 hover:underline">
-                    <i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>
-                    <span>Masih ada pertanyaan?</span>
-                </a>
-            </div>
-
+        <section id="faq" class="border-t border-slate-200 pt-10 scroll-mt-20">
             <?php
             $bookingHours = (string)setting('booking_duration_hours', '24');
             $faqs = [
@@ -519,20 +508,31 @@ if (empty($floorNumbers)) {
                 ],
             ];
             ?>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start">
-                <?php foreach ($faqs as $faq): ?>
-                    <details class="group bg-white border border-slate-200 rounded-2xl overflow-hidden open:border-slate-300 transition-colors">
-                        <summary class="min-h-[52px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 cursor-pointer list-none [&::-webkit-details-marker]:hidden font-bold text-sm text-slate-900 hover:bg-slate-50 transition-colors">
-                            <span><?= e($faq['q']) ?></span>
-                            <span class="w-5 h-5 flex items-center justify-center shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180" aria-hidden="true">
-                                <i data-lucide="chevron-down" class="w-4 h-4"></i>
-                            </span>
-                        </summary>
-                        <div class="px-4 sm:px-5 pb-4 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100">
-                            <?= e($faq['a']) ?>
-                        </div>
-                    </details>
-                <?php endforeach; ?>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+                <div class="lg:col-span-4 space-y-3">
+                    <h2 class="fluid-h2 font-extrabold text-slate-900 tracking-tight">Pertanyaan Umum</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed">Jawaban singkat seputar booking, pembayaran, fasilitas, dan tinggal di <?= e($bizName) ?>.</p>
+                    <a href="<?= e($waGeneralUrl) ?>" target="_blank" rel="noopener" class="min-h-[44px] px-4 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-emerald-700 text-xs font-bold inline-flex items-center gap-2 transition-colors">
+                        <i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>
+                        <span>Tanya langsung via WA</span>
+                    </a>
+                </div>
+
+                <div class="lg:col-span-8 bg-white border border-slate-200 rounded-2xl divide-y divide-slate-200 overflow-hidden">
+                    <?php foreach ($faqs as $faq): ?>
+                        <details class="group">
+                            <summary class="min-h-[54px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden font-bold text-sm text-slate-900 hover:bg-slate-50 transition-colors">
+                                <span><?= e($faq['q']) ?></span>
+                                <span class="w-5 h-5 flex items-center justify-center shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180" aria-hidden="true">
+                                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                                </span>
+                            </summary>
+                            <div class="px-4 sm:px-5 pb-4 pt-0.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                <?= e($faq['a']) ?>
+                            </div>
+                        </details>
+                    <?php endforeach; ?>
+                </div>
             </div>
         </section>
     </div>
