@@ -895,39 +895,56 @@ if (stage && rooms.length) {
 
                     // Exterior side staircase connecting floor fIdx-1 -> fIdx
                     if (fIdx > 0) {
-                        const stairX = centerX + bldgW / 2 + 0.48;
+                        const stairX = centerX + bldgW / 2 + 0.46;
                         const prevY = 0.22 + (fIdx - 1) * (roomH + slabH);
                         const rise = roomH + slabH;
                         const steps = 8;
+                        const zStart = centerZ + 1.2;
+                        const zEnd = centerZ - 0.9;
+                        const run = zStart - zEnd;
+                        const stepD = run / steps;
+                        const stepH = rise / steps;
                         for (let i = 0; i < steps; i++) {
-                            const sy = prevY + (rise / steps) * (i + 0.5);
-                            const sz = centerZ + 1.15 - (i / steps) * 2.15;
-                            fg.add(box(0.84, rise / steps, 0.32, mat.concreteDark, stairX, sy, sz));
+                            const h = stepH * (i + 1);
+                            const sz = zStart - stepD * (i + 0.5);
+                            // Solid stepped concrete block resting on previous floor slab (no floating gap)
+                            fg.add(box(0.84, h, stepD + 0.02, mat.concreteDark, stairX, prevY + h / 2, sz));
                         }
-                        const railSlope = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 2.75), mat.steel);
-                        railSlope.position.set(stairX + 0.4, prevY + rise / 2 + 0.52, centerZ + 0.08);
-                        railSlope.rotation.x = Math.atan2(rise, 2.15);
-                        fg.add(railSlope);
+                        // Exact landing pad flush with upper floor slab edge
+                        fg.add(box(0.92, slabH, 0.72, mat.concrete, stairX, yBase - slabH / 2, zEnd - 0.36));
+
+                        // Handrail aligned accurately from bottom post to top post
+                        const railX = stairX + 0.38;
+                        const p1 = new THREE.Vector3(railX, prevY + 0.62, zStart);
+                        const p2 = new THREE.Vector3(railX, yBase + 0.62, zEnd);
+                        const dir = new THREE.Vector3().subVectors(p2, p1);
+                        const railLen = dir.length();
+                        const railMesh = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, railLen), mat.steel);
+                        railMesh.position.copy(p1).addScaledVector(dir, 0.5);
+                        railMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir.clone().normalize());
+                        railMesh.castShadow = true;
+                        fg.add(railMesh);
+                        fg.add(box(0.05, 0.62, 0.05, mat.steel, railX, prevY + 0.31, zStart));
+                        fg.add(box(0.05, 0.62, 0.05, mat.steel, railX, yBase + 0.31, zEnd));
                     }
                 });
 
-                // Overhanging modern tropical roof above top floor
+                // Clean flat modern-tropical cantilevered roof with raised parapet (no clipping or floating rooftop clutter)
                 const topY = 0.22 + sortedFloors.length * (roomH + slabH);
-                roofGroup.add(box(bldgW + 0.75, 0.14, bldgD + 0.75, mat.wood, centerX, topY - 0.1, centerZ, true, true));
-                const cap = box(bldgW + 1.05, 0.22, bldgD + 1.05, mat.roof, centerX, topY + 0.1, centerZ, true, true);
-                cap.rotation.x = -0.04;
-                roofGroup.add(cap);
-                roofGroup.add(box(bldgW + 1.08, 0.08, 0.12, mat.steel, centerX, topY + 0.24, centerZ + (bldgD + 1.0) / 2));
-
-                // Solar / water-heater accent scaled nicely
-                const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.9, 12), mat.acBox);
-                tank.rotation.z = Math.PI / 2;
-                tank.position.set(centerX - bldgW * 0.2, topY + 0.48, centerZ - bldgD * 0.18);
-                tank.castShadow = true;
-                roofGroup.add(tank);
-                const solar = box(1.25, 0.06, 0.82, new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.2, metalness: 0.65 }), centerX + bldgW * 0.18, topY + 0.42, centerZ - bldgD * 0.18);
-                solar.rotation.x = 0.28;
-                roofGroup.add(solar);
+                const roofW = bldgW + 0.9;
+                const roofD = bldgD + 0.9;
+                // Warm wood soffit underside
+                roofGroup.add(box(roofW - 0.16, 0.1, roofD - 0.16, mat.wood, centerX, topY - 0.05, centerZ, true, true));
+                // Main flat roof slab flush on top of soffit
+                roofGroup.add(box(roofW, 0.16, roofD, mat.roof, centerX, topY + 0.08, centerZ, true, true));
+                // Subtle raised parapet fascia around all 4 edges
+                const parH = 0.18;
+                const parT = 0.12;
+                const parY = topY + 0.16 + parH / 2;
+                roofGroup.add(box(roofW, parH, parT, mat.steel, centerX, parY, centerZ + roofD / 2 - parT / 2));
+                roofGroup.add(box(roofW, parH, parT, mat.steel, centerX, parY, centerZ - roofD / 2 + parT / 2));
+                roofGroup.add(box(parT, parH, roofD - parT * 2, mat.steel, centerX - roofW / 2 + parT / 2, parY, centerZ));
+                roofGroup.add(box(parT, parH, roofD - parT * 2, mat.steel, centerX + roofW / 2 - parT / 2, parY, centerZ));
 
                 // Auto-sized site plinth, grass, trees, pergola, and bollard lamps
                 const siteW = bldgW + 5.0;

@@ -4,24 +4,29 @@
 
 ---
 
-## Status Terakhir (2026-12-26 19:33)
+## Status Terakhir (2026-12-26 19:35)
 
-- **Branch / Last Commit:** akan segera di-commit & push (lihat entry terbaru di bawah).
+- **Branch / Last Commit:** fix 3D tangga & atap segera di-commit & push (setelah `bebc2f2`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
-- **Verifikasi Terakhir:** `php -l` bersih di `SettingController.php`, `admin/settings/index.php`, `home.php`; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
+- **Verifikasi Terakhir:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Uji visual langsung di browser (`http://localhost:8000` & `/admin/settings`):
-   - Coba ganti preset layout (`row`, `corridor`, `l_shape`, `u_shape`).
-   - Coba toggle `Aktif` 3D OFF -> pastikan hero tampil foto asli tanpa load Three.js.
-   - Uji dengan file `.glb` custom bila tersedia.
+1. Cek visual hasil perbaikan tangga & atap datar parapet di `http://localhost:8000` (hard refresh `Ctrl+Shift+R`), serta coba preset layout di `/admin/settings`.
 2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 19:35 — Perbaiki geometri tangga & atap 3D Three.js
+- **Perubahan:**
+  - **Tangga samping:** diubah dari blok melayang + rail miring terbalik menjadi anak tangga beton solid menumpu ke slab lantai bawah, landing pad sejajar lantai atas, serta handrail presisi memakai `quaternion.setFromUnitVectors` yang terhubung ke tiang bawah & atas.
+  - **Atap:** hapus rotasi miring yang menembus soffit dan hapus tangki/panel surya mengambang; diganti atap datar modern-tropis dengan soffit kayu rata dan parapet baja tipis di keempat sisi.
+- **File:** `resources/views/home.php`
+- **Verifikasi:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` **55 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 19:33 — Multi-layout 3D dinamis, auto-scale kamar/lantai, toggle 3D, & loader .GLB/.GLTF
 - **Perubahan:**
