@@ -1,4 +1,5 @@
 <div class="max-w-2xl mx-auto px-4 sm:px-0 py-4 animate-in fade-in duration-300">
+    <?php $isRollingMode = setting('contract_billing_mode', 'rolling') === 'rolling'; ?>
     <!-- Breadcrumb & Top Bar -->
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
@@ -9,11 +10,17 @@
             <div class="flex items-center gap-2 mb-1">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200/60">
                     <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-                    Perpanjangan Kontrak
+                    <?= $isRollingMode ? 'Auto-Perpanjang Bulanan' : 'Perpanjangan Kontrak' ?>
                 </span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Ajukan Perpanjangan Sewa</h1>
-            <p class="text-slate-500 text-sm mt-1">Perpanjang masa sewa kamar Anda secara praktis sebelum masa kontrak berakhir.</p>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight"><?= $isRollingMode ? 'Kunci Paket / Perpanjang Sewa' : 'Ajukan Perpanjangan Sewa' ?></h1>
+            <p class="text-slate-500 text-sm mt-1">
+                <?php if ($isRollingMode): ?>
+                    Sewa bulanan Anda berjalan otomatis tanpa perlu perpanjang tiap bulan. Gunakan halaman ini jika ingin mengunci paket 3, 6, atau 12 bulan. Jika ingin pindah, gunakan menu Ajukan Checkout.
+                <?php else: ?>
+                    Perpanjang masa sewa kamar Anda secara praktis sebelum masa kontrak berakhir.
+                <?php endif; ?>
+            </p>
         </div>
     </div>
 

@@ -545,17 +545,32 @@
                 </div>
             </div>
 
-            <div class="max-w-xs pt-2">
-                <label for="booking_duration_hours" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
-                    Durasi Expired Booking (Jam)
-                </label>
-                <div class="relative">
-                    <input type="number" id="booking_duration_hours" name="booking_duration_hours" min="1" max="168"
-                        value="<?= e($settings['booking_duration_hours'] ?? '24') ?>"
-                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none transition pr-16">
-                    <span class="absolute right-4 top-2.5 text-xs font-bold text-slate-400 pointer-events-none">Jam</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+                <div>
+                    <label for="booking_duration_hours" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                        Durasi Expired Booking (Jam)
+                    </label>
+                    <div class="relative">
+                        <input type="number" id="booking_duration_hours" name="booking_duration_hours" min="1" max="168"
+                            value="<?= e($settings['booking_duration_hours'] ?? '24') ?>"
+                            class="w-full min-h-[44px] px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none transition pr-16">
+                        <span class="absolute right-4 top-3 text-xs font-bold text-slate-400 pointer-events-none">Jam</span>
+                    </div>
+                    <p class="mt-1 text-[11px] text-slate-500">Batas toleransi calon penghuni menyelesaikan pembayaran awal.</p>
                 </div>
-                <p class="mt-1 text-[11px] text-slate-400">Batas toleransi calon penghuni menyelesaikan pembayaran awal.</p>
+
+                <div>
+                    <label for="contract_billing_mode" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                        Mode Kontrak & Perpanjangan
+                    </label>
+                    <?php $curContractMode = $settings['contract_billing_mode'] ?? 'rolling'; ?>
+                    <select id="contract_billing_mode" name="contract_billing_mode"
+                        class="w-full min-h-[44px] px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <option value="rolling" <?= $curContractMode === 'rolling' ? 'selected' : '' ?>>Auto-Perpanjang Bulanan (Fleksibel)</option>
+                        <option value="fixed" <?= $curContractMode === 'fixed' ? 'selected' : '' ?>>Kontrak Berjangka (Wajib Perpanjang)</option>
+                    </select>
+                    <p class="mt-1 text-[11px] text-slate-500">Pilih Fleksibel agar penghuni tidak perlu perpanjang tiap bulan (cukup ajukan Checkout saat pindah), atau Berjangka untuk komitmen durasi tetap.</p>
+                </div>
             </div>
         </div>
 

@@ -85,6 +85,7 @@ class SettingController extends Controller
             'bank_account_number' => ['group' => 'payment', 'desc' => 'Nomor Rekening Pembayaran'],
             'bank_account_holder' => ['group' => 'payment', 'desc' => 'Atas Nama Rekening'],
             'booking_duration_hours' => ['group' => 'booking', 'desc' => 'Batas Waktu Booking (Jam)'],
+            'contract_billing_mode' => ['group' => 'booking', 'desc' => 'Mode Kontrak Sewa (rolling/fixed)'],
         ];
 
         try {
@@ -100,6 +101,8 @@ class SettingController extends Controller
                     $val = $val === '1' ? '1' : '0';
                 } elseif ($k === 'landing_3d_layout') {
                     $val = in_array($val, ['row', 'corridor', 'l_shape', 'u_shape'], true) ? $val : 'row';
+                } elseif ($k === 'contract_billing_mode') {
+                    $val = in_array($val, ['rolling', 'fixed'], true) ? $val : 'rolling';
                 } elseif ($k === 'landing_3d_model_url' && $val !== '') {
                     if (!preg_match('#^(https?://|/|models/)#i', $val)) {
                         $val = '';

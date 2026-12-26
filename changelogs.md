@@ -4,22 +4,31 @@
 
 ---
 
-## Status Terakhir (2026-12-26 20:45)
+## Status Terakhir (2026-12-26 20:49)
 
-- **Branch / Last Commit:** auto-sync nominal & callout `/tenant/payment` segera di-commit & push (setelah `ba2c7d1`).
+- **Branch / Last Commit:** tambah pengaturan mode kontrak `rolling` (Auto-Perpanjang Bulanan) vs `fixed` (Kontrak Berjangka) segera di-commit & push (setelah `d771b12`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
-- **Verifikasi Terakhir:** `php -l resources/views/tenant/payments.php` bersih; `php tests/test_all_routes.php` -> **57 Passed, 0 Failed**.
+- **Verifikasi Terakhir:** `php -l` bersih di 4 file; `php tests/test_all_routes.php` -> **57 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Cek `/tenant/payment`: saat halaman dibuka atau bulan diganti, nominal & callout langsung mengikuti sisa tagihan bulan terpilih (tidak tampil `Contoh: 1500000` statis lagi).
-2. Tunggu keputusan user soal opsi **Auto-Perpanjang Bulanan (open-ended)** di `/tenant/extension`.
+1. Cek dropdown **Mode Kontrak & Perpanjangan** di `/admin/settings`, lalu cek perubahan tampilannya di `/tenant/dashboard` dan `/tenant/extension`.
+2. Jika nanti butuh cron auto-generate tagihan tanpa bergantung pada `end_date` kontrak di mode `rolling`, perbarui `InvoiceService`/cron generator.
 3. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 20:49 — Tambah pengaturan Mode Kontrak (`rolling` vs `fixed`)
+- **Perubahan:**
+  - Tambah key `contract_billing_mode` (`rolling` = Auto-Perpanjang Bulanan / default, `fixed` = Kontrak Berjangka) di `SettingController` dengan validasi whitelist.
+  - Tambah dropdown **Mode Kontrak & Perpanjangan** di Section 6 `/admin/settings`.
+  - `resources/views/tenant/dashboard.php` & `resources/views/tenant/extension.php` otomatis menyesuaikan label, badge, tombol (`Kunci Paket` vs `Perpanjang`), dan teks panduan sesuai mode aktif.
+- **File:** `app/Controllers/SettingController.php`, `resources/views/admin/settings/index.php`, `resources/views/tenant/dashboard.php`, `resources/views/tenant/extension.php`
+- **Verifikasi:** `php -l` bersih di keempat file; `php tests/test_all_routes.php` **57 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 20:45 — Auto-sync nominal & hapus placeholder statis `1500000` di `/tenant/payment`
 - **Perubahan:** Menghapus placeholder hardcoded `Contoh: 1500000` yang bikin bingung saat memilih tagihan `Rp 1.000.000`. Menambahkan `syncSelectedInvoice()` yang langsung berjalan saat halaman dimuat dan setiap kali dropdown bulan diubah, sehingga `#invoice-callout`, `amount.value`, dan `amount.placeholder` otomatis mengikuti sisa tagihan bulan yang dipilih.

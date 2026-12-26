@@ -81,11 +81,17 @@
                 </div>
             </div>
 
+            <?php $isRollingMode = setting('contract_billing_mode', 'rolling') === 'rolling'; ?>
             <div class="p-4 sm:p-5 grid grid-cols-2 gap-4 border-b border-slate-200 text-xs sm:text-sm">
                 <div>
-                    <div class="text-xs font-semibold text-slate-600">Periode Sewa</div>
-                    <div class="font-bold text-slate-900 mt-0.5 tabular-nums"><?= e($activeContract->start_date) ?> s/d <?= e($activeContract->end_date) ?></div>
-                    <div class="text-[11px] text-slate-600 mt-0.5">Sisa <?= max(0, (int)ceil((strtotime($activeContract->end_date) - time()) / 86400)) ?> hari</div>
+                    <div class="text-xs font-semibold text-slate-600"><?= $isRollingMode ? 'Mode Sewa' : 'Periode Sewa' ?></div>
+                    <?php if ($isRollingMode): ?>
+                        <div class="font-bold text-slate-900 mt-0.5">Auto-Perpanjang Bulanan</div>
+                        <div class="text-[11px] text-slate-600 mt-0.5 tabular-nums">Mulai <?= e($activeContract->start_date) ?> &middot; Cukup ajukan Checkout saat pindah</div>
+                    <?php else: ?>
+                        <div class="font-bold text-slate-900 mt-0.5 tabular-nums"><?= e($activeContract->start_date) ?> s/d <?= e($activeContract->end_date) ?></div>
+                        <div class="text-[11px] text-slate-600 mt-0.5">Sisa <?= max(0, (int)ceil((strtotime($activeContract->end_date) - time()) / 86400)) ?> hari</div>
+                    <?php endif; ?>
                 </div>
                 <div>
                     <div class="text-xs font-semibold text-slate-600">Jatuh Tempo Rutin</div>
@@ -95,11 +101,11 @@
             </div>
 
             <div class="p-4 bg-slate-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <span class="text-xs text-slate-600">Ubah masa tinggal kamar Anda:</span>
+                <span class="text-xs text-slate-600"><?= $isRollingMode ? 'Kunci paket sewa atau ajukan pindah:' : 'Ubah masa tinggal kamar Anda:' ?></span>
                 <div class="grid grid-cols-2 sm:flex gap-2">
                     <?php if (!$pendingExtension): ?>
-                        <a href="<?= url('tenant/extension') ?>" class="min-h-[44px] px-4 rounded-xl bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-bold inline-flex items-center justify-center">
-                            Perpanjang
+                        <a href="<?= url('tenant/extension') ?>" class="min-h-[44px] px-4 rounded-xl bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-bold inline-flex items-center justify-center whitespace-nowrap">
+                            <?= $isRollingMode ? 'Kunci Paket' : 'Perpanjang' ?>
                         </a>
                     <?php else: ?>
                         <span class="min-h-[44px] px-3 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold inline-flex items-center justify-center">Menunggu Review</span>
