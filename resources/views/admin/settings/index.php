@@ -1,39 +1,39 @@
 <div class="max-w-5xl mx-auto space-y-5">
     <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+    <div class="flex flex-col xl:flex-row xl:items-end xl:justify-between gap-3">
         <div>
             <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Pengaturan Kos & Beranda</h1>
-            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Ubah profil kos, teks beranda, fasilitas bersama, tata tertib, rekening bank, dan backup database.</p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Ubah profil kos, teks beranda, model 3D, fasilitas, tata tertib, rekening bank, dan backup database.</p>
         </div>
 
-        <div class="grid grid-cols-2 sm:flex gap-2">
-            <a href="<?= url() ?>" target="_blank" rel="noopener" class="min-h-[44px] px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs inline-flex items-center justify-center gap-1.5">
-                <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
+        <div class="grid grid-cols-2 sm:flex gap-2 shrink-0">
+            <a href="<?= url() ?>" target="_blank" rel="noopener" class="min-h-[44px] px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <i data-lucide="external-link" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
                 <span>Lihat Beranda</span>
             </a>
-            <a href="<?= url('admin/rooms') ?>" class="min-h-[44px] px-4 rounded-xl bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-xs inline-flex items-center justify-center gap-1.5">
-                <i data-lucide="door-closed" class="w-4 h-4" aria-hidden="true"></i>
+            <a href="<?= url('admin/rooms') ?>" class="min-h-[44px] px-4 rounded-xl bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <i data-lucide="door-closed" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
                 <span>Kamar Kos</span>
             </a>
         </div>
     </div>
 
-    <!-- Quick Navigation Anchor Chips -->
-    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 text-xs">
-        <a href="#section-identity" class="min-h-[40px] px-3 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100 shrink-0 inline-flex items-center">Profil</a>
-        <a href="#section-hero" class="min-h-[40px] px-3 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100 shrink-0 inline-flex items-center">Hero</a>
-        <a href="#section-steps" class="min-h-[40px] px-3 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100 shrink-0 inline-flex items-center">Alur Sewa</a>
-        <a href="#section-facilities" class="min-h-[40px] px-3 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100 shrink-0 inline-flex items-center">Fasilitas</a>
-        <a href="#section-rules" class="min-h-[40px] px-3 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100 shrink-0 inline-flex items-center">Tata Tertib</a>
-        <a href="#section-payment" class="min-h-[40px] px-3 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100 shrink-0 inline-flex items-center">Rekening</a>
-        <a href="#section-backup" class="min-h-[40px] px-3 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100 shrink-0 inline-flex items-center">Backup</a>
+    <!-- Quick Navigation Anchor Chips (sticky for long form) -->
+    <div class="sticky top-16 z-10 bg-slate-50/95 backdrop-blur-sm py-2 -mx-1 px-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs">
+        <a href="#section-identity" class="min-h-[38px] px-3.5 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100 shrink-0 inline-flex items-center whitespace-nowrap">Profil</a>
+        <a href="#section-hero" class="min-h-[38px] px-3.5 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100 shrink-0 inline-flex items-center whitespace-nowrap">Hero & 3D</a>
+        <a href="#section-steps" class="min-h-[38px] px-3.5 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100 shrink-0 inline-flex items-center whitespace-nowrap">Alur Sewa</a>
+        <a href="#section-facilities" class="min-h-[38px] px-3.5 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100 shrink-0 inline-flex items-center whitespace-nowrap">Fasilitas</a>
+        <a href="#section-rules" class="min-h-[38px] px-3.5 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100 shrink-0 inline-flex items-center whitespace-nowrap">Tata Tertib</a>
+        <a href="#section-payment" class="min-h-[38px] px-3.5 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100 shrink-0 inline-flex items-center whitespace-nowrap">Rekening</a>
+        <a href="#section-backup" class="min-h-[38px] px-3.5 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100 shrink-0 inline-flex items-center whitespace-nowrap">Backup</a>
     </div>
 
-    <form method="POST" action="<?= url('admin/settings') ?>" class="space-y-6">
+    <form method="POST" action="<?= url('admin/settings') ?>" class="space-y-5">
         <?= csrf_field() ?>
 
         <!-- SECTION 1: PROFIL & IDENTITAS KOS -->
-        <div id="section-identity" class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-7 space-y-5">
+        <div id="section-identity" class="scroll-mt-32 app-surface p-5 sm:p-6 space-y-5">
             <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
                 <div class="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
                     <i data-lucide="building" class="w-5 h-5"></i>
@@ -79,7 +79,7 @@
         </div>
 
         <!-- SECTION 2: KONTEN HERO BERANDA -->
-        <div id="section-hero" class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-7 space-y-5">
+        <div id="section-hero" class="scroll-mt-32 app-surface p-5 sm:p-6 space-y-5">
             <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
                 <div class="w-10 h-10 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center font-bold">
                     <i data-lucide="layout" class="w-5 h-5"></i>
@@ -162,7 +162,7 @@
         </div>
 
         <!-- SECTION 3: ALUR RESERVASI (3 LANGKAH) -->
-        <div id="section-steps" class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-7 space-y-5">
+        <div id="section-steps" class="scroll-mt-32 app-surface p-5 sm:p-6 space-y-5">
             <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
                 <div class="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
                     <i data-lucide="list-ordered" class="w-5 h-5"></i>
@@ -193,7 +193,7 @@
             </div>
 
             <!-- Steps 1, 2, 3 Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 pt-2">
                 <!-- Step 1 -->
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
                     <div class="flex items-center gap-2 font-bold text-xs text-blue-600">
@@ -254,7 +254,7 @@
         </div>
 
         <!-- SECTION 4: FASILITAS BERSAMA KOS (4 BOX) -->
-        <div id="section-facilities" class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-7 space-y-5">
+        <div id="section-facilities" class="scroll-mt-32 app-surface p-5 sm:p-6 space-y-5">
             <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
                 <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
                     <i data-lucide="sparkles" class="w-5 h-5"></i>
@@ -360,7 +360,7 @@
         </div>
 
         <!-- SECTION 5: TATA TERTIB & ATURAN HUNIAN KOS (6 ATURAN) -->
-        <div id="section-rules" class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-7 space-y-5">
+        <div id="section-rules" class="scroll-mt-32 app-surface p-5 sm:p-6 space-y-5">
             <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
                 <div class="w-10 h-10 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold">
                     <i data-lucide="shield-alert" class="w-5 h-5"></i>
@@ -390,7 +390,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 pt-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 pt-2">
                 <!-- Aturan 1 -->
                 <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
                     <div class="font-bold text-xs text-indigo-700 flex items-center gap-1.5">
@@ -502,7 +502,7 @@
         </div>
 
         <!-- SECTION 6: REKENING PEMBAYARAN & KEBIJAKAN -->
-        <div id="section-payment" class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-7 space-y-5">
+        <div id="section-payment" class="scroll-mt-32 app-surface p-5 sm:p-6 space-y-5">
             <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
                 <div class="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
                     <i data-lucide="credit-card" class="w-5 h-5"></i>
@@ -560,7 +560,7 @@
         </div>
 
         <!-- SECTION 7: CADANGAN DATABASE (BACKUP) -->
-        <div id="section-backup" class="bg-white rounded-3xl border border-slate-200 shadow-xs p-6 sm:p-7 space-y-4">
+        <div id="section-backup" class="scroll-mt-32 app-surface p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">

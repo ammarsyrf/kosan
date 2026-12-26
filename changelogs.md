@@ -4,21 +4,31 @@
 
 ---
 
-## Status Terakhir (2026-12-26 20:28)
+## Status Terakhir (2026-12-26 20:36)
 
-- **Branch / Last Commit:** halaman Syarat & Ketentuan (`/syarat-ketentuan`) + Kebijakan Privasi (`/kebijakan-privasi`) + link footer segera di-commit & push (setelah `42f7d4b`).
+- **Branch / Last Commit:** rapikan layout `/admin/settings` segera di-commit & push (setelah `2d6b56e`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
-- **Verifikasi Terakhir:** `php -l` bersih di 6 file; `php tests/test_all_routes.php` -> **57 Passed, 0 Failed**.
+- **Verifikasi Terakhir:** `php -l resources/views/admin/settings/index.php` bersih; `php tests/test_all_routes.php` -> **57 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Review isi hukum/operasional di `/syarat-ketentuan` dan `/kebijakan-privasi` bila owner ingin menyesuaikan pasal (misal kebijakan deposit/refund spesifik).
+1. Cek `/admin/settings` di setengah layar desktop & mobile (tombol header rapi, anchor chips sticky saat scroll, form 3 langkah & 6 aturan lega).
 2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 20:36 — Rapikan layout & navigasi `/admin/settings`
+- **Perubahan:**
+  - Header naik ke `xl:flex-row` + `whitespace-nowrap` pada tombol `Lihat Beranda` & `Kamar Kos`.
+  - Bar navigasi cepat (`Profil`, `Hero & 3D`, `Alur Sewa`, `Fasilitas`, `Tata Tertib`, `Rekening`, `Backup`) dijadikan `sticky top-16` dengan `scroll-mt-32` di tiap section supaya judul tidak tertutup topbar saat diklik.
+  - Semua 7 section diseragamkan memakai `app-surface p-5 sm:p-6`.
+  - Grid **Alur Reservasi (3 langkah)** dan **Tata Tertib (6 aturan)** dinaikkan dari `md:grid-cols-3` → **`xl:grid-cols-3`** agar input & textarea lega di setengah layar desktop.
+- **File:** `resources/views/admin/settings/index.php`
+- **Verifikasi:** `php -l resources/views/admin/settings/index.php` bersih; `php tests/test_all_routes.php` **57 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 20:28 — Tambah halaman Syarat & Ketentuan dan Kebijakan Privasi + link footer
 - **Perubahan:**
