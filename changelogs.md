@@ -4,21 +4,27 @@
 
 ---
 
-## Status Terakhir (2026-12-26 19:45)
+## Status Terakhir (2026-12-26 19:48)
 
-- **Branch / Last Commit:** penambahan skeleton & lazy loading semua halaman publik segera di-commit & push (setelah `35523bc`).
+- **Branch / Last Commit:** fix flash kamar terisi di katalog segera di-commit & push (setelah `d2d08db`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
-- **Verifikasi Terakhir:** `php -l` bersih di 5 file view; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
+- **Verifikasi Terakhir:** `php -l resources/views/catalog.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Uji visual shimmer skeleton & fade-in lazy loading di `/`, `/katalog`, `/katalog/1`, dan modal detail kamar (throttle Network `Slow 3G` di DevTools bila perlu).
+1. Uji refresh `http://localhost:8000/katalog` (pastikan kamar terisi tidak muncul sekilas lalu hilang; ubah filter status ke Semua Status/Terisi untuk memastikannya tetap bisa ditampilkan).
 2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 19:48 — Fix flash kamar terisi saat refresh `/katalog`
+- **Perubahan:** Karena filter status default `/katalog` adalah `Hanya Tersedia`, PHP sebelumnya tetap merender kartu kamar terisi dalam kondisi terlihat lalu JS `applyCatalogFilters()` menyembunyikannya belakangan (FOUC). Menambahkan `style="<?= $isAvailable ? '' : 'display:none;' ?>"` langsung di `.catalog-card` agar kamar terisi langsung tersembunyi sejak render HTML pertama (tetap muncul jika filter diubah ke Semua Status / Terisi).
+- **File:** `resources/views/catalog.php`
+- **Verifikasi:** `php -l resources/views/catalog.php` bersih; `php tests/test_all_routes.php` **55 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 19:45 — Tambah skeleton loading & lazy loading di semua halaman publik
 - **Perubahan:**

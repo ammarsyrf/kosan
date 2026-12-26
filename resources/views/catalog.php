@@ -189,6 +189,7 @@
                 ];
             ?>
             <div class="catalog-card bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-blue-400/80 transition-all duration-300 overflow-hidden flex flex-col justify-between group h-full relative hover:z-10"
+                 style="<?= $isAvailable ? '' : 'display:none;' ?>"
                  data-room-number="<?= e($rNum) ?>"
                  data-room-name="<?= e(strtolower($typeName)) ?>"
                  data-floor="<?= $floor ?>"
