@@ -476,6 +476,63 @@ if (empty($floorNumbers)) {
                 <?php endforeach; ?>
             </div>
         </section>
+
+        <!-- SECTION: FAQ -->
+        <section id="faq" class="border-t border-slate-200 pt-10 space-y-5 scroll-mt-20">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+                <div>
+                    <h2 class="fluid-h2 font-extrabold text-slate-900 tracking-tight">Pertanyaan Umum (FAQ)</h2>
+                    <p class="text-sm text-slate-600 mt-1">Jawaban singkat seputar booking, pembayaran, fasilitas, dan tinggal di <?= e($bizName) ?>.</p>
+                </div>
+                <a href="<?= e($waGeneralUrl) ?>" target="_blank" rel="noopener" class="self-start sm:self-auto min-h-[44px] inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 hover:underline">
+                    <i data-lucide="message-circle" class="w-4 h-4" aria-hidden="true"></i>
+                    <span>Masih ada pertanyaan?</span>
+                </a>
+            </div>
+
+            <?php
+            $bookingHours = (string)setting('booking_duration_hours', '24');
+            $faqs = [
+                [
+                    'q' => 'Apakah harga sewa sudah termasuk WiFi dan air?',
+                    'a' => 'Ya, tarif sewa bulanan sudah termasuk akses WiFi fiber, air bersih, dan penggunaan fasilitas bersama (dapur & ruang komunal). Untuk ketentuan listrik atau alat berdaya tinggi, silakan konfirmasi ke pengelola.',
+                ],
+                [
+                    'q' => 'Bagaimana cara booking atau survei kamar?',
+                    'a' => 'Pilih kamar yang berstatus Tersedia di denah 3D atau Daftar Kamar, lalu tekan Pesan WA untuk atur jadwal survei atau penguncian unit. Batas konfirmasi pembayaran awal adalah ' . $bookingHours . ' jam setelah pengajuan booking.',
+                ],
+                [
+                    'q' => 'Apa saja syarat dan dokumen untuk mulai sewa?',
+                    'a' => 'Cukup siapkan kartu identitas aktif (KTP/SIM/KTM) untuk pendataan penghuni dan kontrak sewa digital. Setelah terverifikasi, Anda mendapat tautan aktivasi akun portal penghuni.',
+                ],
+                [
+                    'q' => 'Apakah tersedia pembayaran transfer bank dan tunai?',
+                    'a' => 'Tersedia keduanya. Transfer dilakukan ke rekening resmi ' . setting('bank_name', 'BCA') . ' a.n. ' . setting('bank_account_holder', 'Owner Kos') . ', lalu unggah bukti bayar di portal penghuni untuk verifikasi admin.',
+                ],
+                [
+                    'q' => 'Bagaimana jika ingin memperpanjang sewa atau pindah (checkout)?',
+                    'a' => 'Anda bisa mengajukan perpanjangan sewa maupun early checkout langsung dari portal penghuni. Untuk rencana selesai sewa, mohon konfirmasi minimal H-14 sebelum tanggal jatuh tempo berikutnya.',
+                ],
+                [
+                    'q' => 'Bagaimana jika ada kerusakan AC, lampu, atau fasilitas kamar?',
+                    'a' => 'Kirim laporan kerusakan disertai foto melalui menu Lapor Kerusakan di portal penghuni agar pengelola dan teknisi bisa segera menindaklanjuti.',
+                ],
+            ];
+            ?>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                <?php foreach ($faqs as $idx => $faq): ?>
+                    <details class="group bg-white border border-slate-200 rounded-2xl overflow-hidden open:border-slate-300" <?= $idx === 0 ? 'open' : '' ?>>
+                        <summary class="min-h-[52px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm text-slate-900 hover:bg-slate-50 transition-colors">
+                            <span><?= e($faq['q']) ?></span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true"></i>
+                        </summary>
+                        <div class="px-4 sm:px-5 pb-4 pt-0.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            <?= e($faq['a']) ?>
+                        </div>
+                    </details>
+                <?php endforeach; ?>
+            </div>
+        </section>
     </div>
 </div>
 
