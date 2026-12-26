@@ -1,5 +1,5 @@
 <div class="max-w-2xl mx-auto px-4 sm:px-0 py-4 animate-in fade-in duration-300">
-    <?php $isRollingMode = setting('contract_billing_mode', 'rolling') === 'rolling'; ?>
+    <?php $isRollingMode = isset($contract) && method_exists($contract, 'isRolling') ? $contract->isRolling() : setting('contract_billing_mode', 'rolling') === 'rolling'; ?>
     <!-- Breadcrumb & Top Bar -->
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>

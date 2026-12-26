@@ -4,21 +4,31 @@
 
 ---
 
-## Status Terakhir (2026-12-26 20:53)
+## Status Terakhir (2026-12-26 20:56)
 
-- **Branch / Last Commit:** sembunyikan tagihan bulan mendatang di portal penghuni segera di-commit & push (setelah `a9cf069`).
+- **Branch / Last Commit:** hybrid mode kontrak (default global + override per kontrak tanpa migrasi DB) segera di-commit & push (setelah `1df36e5`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
-- **Verifikasi Terakhir:** `php -l app/Controllers/TenantPortalController.php` bersih; `php tests/test_all_routes.php` -> **57 Passed, 0 Failed**.
+- **Verifikasi Terakhir:** `php -l` bersih di 5 file; `php tests/test_all_routes.php` -> **57 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Cek `/tenant/dashboard` & `/tenant/payment`: tagihan bulan mendatang (`period_start > Y-m` sekarang) tidak muncul lebih awal; saat masuk tanggal 1 bulan baru otomatis tampil. Data di `/admin/invoices` tetap utuh.
+1. Uji buat kontrak baru dengan `rolling` vs `fixed` di `/admin/contracts/create` (memastikan default mengikuti `/admin/settings` dan portal penghuni menyesuaikan per kontrak masing-masing).
 2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 20:56 — Hybrid mode kontrak (default global + override per kontrak, tanpa migrasi DB)
+- **Perubahan:**
+  - `RentalContract::isRolling()`: membaca marker `[Sewa Bulanan Bergulir / Auto-Renew]` atau `[Kontrak Berjangka]` di `notes` kontrak; jika tidak ada marker eksplisit, fallback ke setting global `contract_billing_mode`.
+  - `ContractController::store()`: simpan marker `[Kontrak Berjangka]` saat admin memilih `duration_type === 'fixed'` (selain marker rolling yang sudah ada).
+  - `admin/contracts/create.php`: radio default mengikuti `contract_billing_mode` dari `/admin/settings` + inisialisasi `toggleDurationType()` saat halaman dimuat.
+  - `tenant/dashboard.php` & `tenant/extension.php`: menggunakan `$contract->isRolling()` sehingga tiap penghuni menampilkan mode sesuai kontraknya sendiri (sementara tagihan bulan mendatang tetap disembunyikan di kedua mode).
+- **File:** `app/Models/RentalContract.php`, `app/Controllers/ContractController.php`, `resources/views/admin/contracts/create.php`, `resources/views/tenant/dashboard.php`, `resources/views/tenant/extension.php`
+- **Verifikasi:** `php -l` bersih di kelima file; `php tests/test_all_routes.php` **57 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 20:53 — Filter tagihan bulan mendatang di portal penghuni
 - **Perubahan:** Menambahkan helper `filterVisibleTenantInvoices()` di `TenantPortalController` yang diterapkan pada `dashboard()` (termasuk perhitungan KPI `totalBilled` & `remainingBalance`) dan `paymentForm()`. Hanya tagihan **bulan ini dan sebelumnya** (`substr(period_start, 0, 7) <= date('Y-m')`) yang tampil ke penghuni, berlaku baik untuk mode `rolling` maupun `fixed`/perpanjangan. Data DB & tampilan admin `/admin/invoices` tidak diubah.

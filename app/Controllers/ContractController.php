@@ -101,6 +101,8 @@ class ContractController extends Controller
             $notes = (string)$request->post('notes', '');
             if ($durationType === 'rolling') {
                 $notes = trim("[Sewa Bulanan Bergulir / Auto-Renew] " . $notes);
+            } else {
+                $notes = trim("[Kontrak Berjangka] " . $notes);
             }
 
             $contractData = [

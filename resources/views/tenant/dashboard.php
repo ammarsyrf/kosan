@@ -81,7 +81,7 @@
                 </div>
             </div>
 
-            <?php $isRollingMode = setting('contract_billing_mode', 'rolling') === 'rolling'; ?>
+            <?php $isRollingMode = $activeContract->isRolling(); ?>
             <div class="p-4 sm:p-5 grid grid-cols-2 gap-4 border-b border-slate-200 text-xs sm:text-sm">
                 <div>
                     <div class="text-xs font-semibold text-slate-600"><?= $isRollingMode ? 'Mode Sewa' : 'Periode Sewa' ?></div>

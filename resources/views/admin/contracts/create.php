@@ -87,22 +87,23 @@
                 </div>
             </div>
 
-            <!-- Model Kontrak Sewa (Standar Kos Indonesia) -->
+            <!-- Model Kontrak Sewa (Default mengikuti /admin/settings) -->
+            <?php $defaultDurType = setting('contract_billing_mode', 'rolling') === 'fixed' ? 'fixed' : 'rolling'; ?>
             <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
                     Model Durasi Sewa <span class="text-rose-500">*</span>
                 </label>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <label class="relative flex items-start p-3.5 rounded-xl border-2 border-blue-500 bg-white shadow-xs cursor-pointer hover:border-blue-600 transition" id="label-rolling">
-                        <input type="radio" name="duration_type" value="rolling" checked class="mt-0.5 text-blue-600 focus:ring-blue-500" onchange="toggleDurationType('rolling')">
+                    <label class="relative flex items-start p-3.5 rounded-xl <?= $defaultDurType === 'rolling' ? 'border-2 border-blue-500' : 'border border-slate-200' ?> bg-white shadow-xs cursor-pointer hover:border-blue-600 transition" id="label-rolling">
+                        <input type="radio" name="duration_type" value="rolling" <?= $defaultDurType === 'rolling' ? 'checked' : '' ?> class="mt-0.5 text-blue-600 focus:ring-blue-500" onchange="toggleDurationType('rolling')">
                         <div class="ml-2.5">
                             <span class="block text-xs font-bold text-slate-900">Bulanan Bergulir (Open-Ended)</span>
                             <span class="block text-[11px] text-slate-500 mt-0.5 leading-relaxed">Sewa fleksibel berlanjut otomatis tiap bulan sampai penyewa checkout. Standar kos di Indonesia.</span>
                         </div>
                     </label>
 
-                    <label class="relative flex items-start p-3.5 rounded-xl border border-slate-200 bg-white shadow-xs cursor-pointer hover:border-slate-300 transition" id="label-fixed">
-                        <input type="radio" name="duration_type" value="fixed" class="mt-0.5 text-blue-600 focus:ring-blue-500" onchange="toggleDurationType('fixed')">
+                    <label class="relative flex items-start p-3.5 rounded-xl <?= $defaultDurType === 'fixed' ? 'border-2 border-blue-500' : 'border border-slate-200' ?> bg-white shadow-xs cursor-pointer hover:border-slate-300 transition" id="label-fixed">
+                        <input type="radio" name="duration_type" value="fixed" <?= $defaultDurType === 'fixed' ? 'checked' : '' ?> class="mt-0.5 text-blue-600 focus:ring-blue-500" onchange="toggleDurationType('fixed')">
                         <div class="ml-2.5">
                             <span class="block text-xs font-bold text-slate-900">Jangka Waktu Tetap (Fixed Term)</span>
                             <span class="block text-[11px] text-slate-500 mt-0.5 leading-relaxed">Kontrak dengan tanggal selesai pasti (misal 3 bulan, 6 bulan, atau 1 tahun).</span>
@@ -271,6 +272,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.lucide) {
         window.lucide.createIcons();
     }
+    toggleDurationType('<?= $defaultDurType ?>');
     handleStartDateChange();
 });
 </script>

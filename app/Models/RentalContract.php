@@ -47,6 +47,18 @@ class RentalContract extends Model
         return $this->status === 'active';
     }
 
+    public function isRolling(): bool
+    {
+        $notes = (string)($this->notes ?? '');
+        if (str_contains($notes, '[Sewa Bulanan Bergulir / Auto-Renew]')) {
+            return true;
+        }
+        if (str_contains($notes, '[Kontrak Berjangka]')) {
+            return false;
+        }
+        return setting('contract_billing_mode', 'rolling') === 'rolling';
+    }
+
     public function formattedPrice(): string
     {
         return 'Rp ' . number_format($this->rent_price_snapshot, 0, ',', '.');
