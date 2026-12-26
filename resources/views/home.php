@@ -745,6 +745,7 @@ if (stage && rooms.length) {
             const pickTargets = [];
             const occluderTargets = [];
             const roofFadeMats = [];
+            const upperSlabs = [];
             let roofCurOp = 1;
             const floorGroups = {};
             const roofGroup = new THREE.Group();
@@ -958,8 +959,16 @@ if (stage && rooms.length) {
                     buildingRoot.add(fg);
 
                     const yBase = 0.22 + fIdx * (roomH + slabH);
-                    // Continuous floor slab scaled to exact building footprint
-                    fg.add(box(bldgW, slabH, bldgD, fIdx === 0 ? mat.concreteDark : mat.concrete, centerX, yBase - slabH / 2, centerZ, true, true));
+                    // Continuous floor slab scaled to exact building footprint (upper slabs can fade when blocking a lower room)
+                    const slabMat = (fIdx === 0 ? mat.concreteDark : mat.concrete).clone();
+                    const slabMesh = box(bldgW, slabH, bldgD, slabMat, centerX, yBase - slabH / 2, centerZ, true, true);
+                    fg.add(slabMesh);
+                    if (fIdx > 0) {
+                        const slabEntry = { mesh: slabMesh, mat: slabMat, curOp: 1, floorNum: fn };
+                        slabMesh.userData.slabEntry = slabEntry;
+                        upperSlabs.push(slabEntry);
+                        occluderTargets.push(slabMesh);
+                    }
 
                     // Rooms on this floor
                     const list = byFloor.get(fn);
@@ -1364,29 +1373,45 @@ if (stage && rooms.length) {
                 }
                 controls.update();
 
-                // Line-of-sight fade: ONLY fade the exact room(s)/roof physically blocking the selected room
+                // Multi-point line-of-sight fade: smoothly fade ANY room, upper floor slab, or roof blocking the selected room
                 if (!usingCustom && activeSelectedId) {
                     const selEntry = roomEntries.find(e => e.rm.id === activeSelectedId);
                     const blockedRooms = new Set();
+                    const blockedSlabs = new Set();
                     let roofBlocked = false;
 
                     if (selEntry && selEntry.body) {
                         selEntry.body.getWorldPosition(selCenter);
-                        occDir.subVectors(selCenter, camera.position);
-                        const distToSel = occDir.length();
-                        if (distToSel > 0.5) {
+                        const probeOffsets = [
+                            [0, 0, 0],
+                            [-0.55, 0.35, 0],
+                            [0.55, 0.35, 0],
+                            [0, -0.35, 0.55],
+                            [0, 0.45, -0.45],
+                        ];
+                        const visibleOcc = occluderTargets.filter(obj => {
+                            let p = obj;
+                            while (p) { if (!p.visible) return false; p = p.parent; }
+                            return true;
+                        });
+                        const probeTarget = new THREE.Vector3();
+                        for (const off of probeOffsets) {
+                            probeTarget.set(selCenter.x + off[0], selCenter.y + off[1], selCenter.z + off[2]);
+                            occDir.subVectors(probeTarget, camera.position);
+                            const distToPt = occDir.length();
+                            if (distToPt <= 0.4) continue;
                             occDir.normalize();
                             occRay.set(camera.position, occDir);
-                            const visibleOcc = occluderTargets.filter(obj => {
-                                let p = obj;
-                                while (p) { if (!p.visible) return false; p = p.parent; }
-                                return true;
-                            });
                             const hits = occRay.intersectObjects(visibleOcc, false);
                             for (const h of hits) {
-                                if (h.distance >= distToSel - 0.55) break;
+                                if (h.distance >= distToPt - 0.15) break;
                                 if (h.object.userData.isRoof) {
                                     roofBlocked = true;
+                                } else if (h.object.userData.slabEntry) {
+                                    // Fade slab only when selected room is below this slab's floor
+                                    if (Number(selEntry.rm.floor) < Number(h.object.userData.slabEntry.floorNum)) {
+                                        blockedSlabs.add(h.object.userData.slabEntry);
+                                    }
                                 } else if (h.object.userData.roomEntry && h.object.userData.roomEntry !== selEntry) {
                                     blockedRooms.add(h.object.userData.roomEntry);
                                 }
@@ -1408,6 +1433,21 @@ if (stage && rooms.length) {
                                 m.depthWrite = dw;
                                 if (needUpd) m.needsUpdate = true;
                             }
+                        }
+                    });
+
+                    upperSlabs.forEach(slab => {
+                        const targetOp = blockedSlabs.has(slab) ? 0.14 : 1;
+                        slab.curOp += (targetOp - slab.curOp) * 0.16;
+                        if (Math.abs(targetOp - slab.curOp) < 0.01) slab.curOp = targetOp;
+                        const sTrans = slab.curOp < 0.99;
+                        const sDw = slab.curOp > 0.85;
+                        if (slab.mat.opacity !== slab.curOp || slab.mat.transparent !== sTrans || slab.mat.depthWrite !== sDw) {
+                            const needUpd = slab.mat.transparent !== sTrans;
+                            slab.mat.transparent = sTrans;
+                            slab.mat.opacity = slab.curOp;
+                            slab.mat.depthWrite = sDw;
+                            if (needUpd) slab.mat.needsUpdate = true;
                         }
                     });
 

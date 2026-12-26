@@ -4,21 +4,29 @@
 
 ---
 
-## Status Terakhir (2026-12-26 20:09)
+## Status Terakhir (2026-12-26 20:11)
 
-- **Branch / Last Commit:** raycast line-of-sight fade khusus penghalang kamar terpilih segera di-commit & push (setelah `bdf29c3`).
+- **Branch / Last Commit:** fix multi-point raycast fade + fading slab lantai atas segera di-commit & push (setelah `88047ae`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
 - **Verifikasi Terakhir:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000`, klik **Kamar 102** (atau kamar belakang lain) dan putar/zoom kamera: hanya kamar/atap yang **benar-benar menghalangi** garis pandang kamera → kamar terpilih yang memudar utuh (`opacity → 0.12`).
+1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000`, klik **Kamar 101–104** (Lantai 1) atau **201–204** (Lantai 2) lalu putar/zoom: slab lantai atas, kamar penghalang, dan atap ikut memudar stabil tanpa kedip.
 2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 20:11 — Stabilkan raycast fade (5 titik) & ikut fade slab lantai atas
+- **Perubahan:**
+  - Raycast line-of-sight diperluas dari 1 titik pusat menjadi **5 titik probe** pada kamar terpilih (tengah, kiri-atas, kanan-atas, bawah-depan, atas-belakang) supaya tidak kedip saat kamera digeser tipis.
+  - **Slab lantai atas (`fIdx > 0`)** dimasukkan ke `occluderTargets` dengan material ter-clone (`upperSlabs`) sehingga saat melihat kamar Lantai 1 dari atas, slab Lantai 2 ikut memudar (`opacity → 0.14`) bersama atap dan kamar penghalang.
+- **File:** `resources/views/home.php`
+- **Verifikasi:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` **55 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 20:09 — Raycast line-of-sight fade khusus kamar/atap penghalang
 - **Perubahan:** Menambahkan raycast `camera.position` → pusat kamar terpilih di `animate()` sehingga **hanya** kamar/atap yang secara fisik menghalangi garis pandang ke kamar yang dipilih yang memudar utuh (`opacity → 0.12`: dinding, pintu, jendela, AC ikut memudar bersama satu kesatuan, tidak ada pintu/jendela melayang). Kamar yang tidak menghalangi dan kamar yang dipilih tetap solid 100%. `statusMat` tidak di-clone agar warna highlight seleksi tetap sinkron.
