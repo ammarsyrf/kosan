@@ -104,11 +104,13 @@ class TenantPortalController extends Controller
         }
 
         $db = \App\Core\Database::connect();
+        // Auto-clean expired announcements before querying active ones
+        $db->exec("DELETE FROM `announcements` WHERE `expires_at` IS NOT NULL AND `expires_at` < CURDATE()");
         $announcements = $db->query("
             SELECT a.*, u.name AS creator_name 
             FROM `announcements` a 
             JOIN `users` u ON u.id = a.created_by 
-            WHERE a.is_active = 1 
+            WHERE a.is_active = 1 AND (a.expires_at IS NULL OR a.expires_at >= CURDATE())
             ORDER BY a.created_at DESC
         ")->fetchAll(\PDO::FETCH_ASSOC) ?: [];
 

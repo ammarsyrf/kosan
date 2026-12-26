@@ -37,9 +37,16 @@
                         <h2 class="text-base font-bold text-slate-900"><?= e($a['title']) ?></h2>
                         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line"><?= e($a['content']) ?></p>
                     </div>
-                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+                    <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
                         <span>Oleh <strong class="text-slate-900"><?= e($a['creator_name']) ?></strong></span>
-                        <span class="tabular-nums">Dibaca <?= (int)$a['read_count'] ?>x</span>
+                        <div class="flex items-center gap-2">
+                            <?php if (!empty($a['expires_at'])): ?>
+                                <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 font-semibold tabular-nums">
+                                    Auto-hapus: <?= date('d M Y', strtotime($a['expires_at'])) ?>
+                                </span>
+                            <?php endif; ?>
+                            <span class="tabular-nums">Dibaca <?= (int)$a['read_count'] ?>x</span>
+                        </div>
                     </div>
                 </article>
             <?php endforeach; ?>
@@ -69,10 +76,22 @@
                 <textarea id="announcement_content" name="content" rows="4" required placeholder="Tuliskan detail informasi untuk penghuni..."
                     class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:ring-2 focus:ring-brand-primary focus:outline-none"></textarea>
             </div>
-            <label for="is_active" class="flex items-center gap-2.5 min-h-[44px] text-xs font-semibold text-slate-800">
-                <input type="checkbox" id="is_active" name="is_active" value="1" checked class="w-4 h-4 rounded border-slate-300 text-brand-primary">
-                <span>Langsung tayangkan di dashboard penghuni</span>
-            </label>
+            <div>
+                <label for="announcement_expires_at" class="block text-xs font-bold text-slate-700 mb-1">Berlaku Sampai Tanggal (Opsional)</label>
+                <input type="date" id="announcement_expires_at" name="expires_at" min="<?= date('Y-m-d') ?>"
+                    class="w-full min-h-[44px] px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:ring-2 focus:ring-brand-primary focus:outline-none">
+                <p class="mt-1 text-[11px] text-slate-500">Setelah melewati tanggal ini, pengumuman otomatis terhapus tanpa perlu hapus manual.</p>
+            </div>
+            <div class="space-y-1">
+                <label for="is_active" class="flex items-center gap-2.5 min-h-[40px] text-xs font-semibold text-slate-800">
+                    <input type="checkbox" id="is_active" name="is_active" value="1" checked class="w-4 h-4 rounded border-slate-300 text-brand-primary">
+                    <span>Langsung tayangkan di dashboard penghuni</span>
+                </label>
+                <label for="send_wa" class="flex items-center gap-2.5 min-h-[40px] text-xs font-semibold text-emerald-800">
+                    <input type="checkbox" id="send_wa" name="send_wa" value="1" class="w-4 h-4 rounded border-slate-300 text-emerald-700">
+                    <span>Kirim juga sebagai WA Blast ke semua penghuni aktif</span>
+                </label>
+            </div>
             <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
                 <button type="button" onclick="closeAnnouncementModal()" class="min-h-[44px] px-4 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 hover:bg-slate-100">Batal</button>
                 <button type="submit" class="min-h-[44px] px-5 rounded-xl bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-bold">Siarkan</button>

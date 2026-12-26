@@ -4,21 +4,32 @@
 
 ---
 
-## Status Terakhir (2026-12-26 20:56)
+## Status Terakhir (2026-12-26 21:05)
 
-- **Branch / Last Commit:** hybrid mode kontrak (default global + override per kontrak tanpa migrasi DB) segera di-commit & push (setelah `1df36e5`).
+- **Branch / Last Commit:** fitur auto-hapus pengumuman (`expires_at`) & WA Blast queue segera di-commit & push (setelah `df16629`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
-- **Verifikasi Terakhir:** `php -l` bersih di 5 file; `php tests/test_all_routes.php` -> **57 Passed, 0 Failed**.
-- **Deploy:** Menunggu konfirmasi eksplisit user.
+- **Verifikasi Terakhir:** `php -l` bersih di 3 file PHP; `ALTER TABLE announcements` lokal OK; `php tests/test_all_routes.php` -> **57 Passed, 0 Failed**.
+- **Deploy:** Menunggu konfirmasi eksplisit user (**PENTING saat deploy:** jalankan `database/migrations/2026_12_26_add_expires_at_to_announcements.sql` di DB produksi).
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Uji buat kontrak baru dengan `rolling` vs `fixed` di `/admin/contracts/create` (memastikan default mengikuti `/admin/settings` dan portal penghuni menyesuaikan per kontrak masing-masing).
-2. Tunggu konfirmasi eksplisit user sebelum deploy.
+1. Uji buat pengumuman baru dengan `expires_at` dan centang **WA Blast** di `/admin/announcements`, cek masuk ke antrean `/admin/notifications`.
+2. Saat deploy ke produksi nanti, jalankan migrasi `database/migrations/2026_12_26_add_expires_at_to_announcements.sql`.
+3. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 21:05 — Tambah auto-hapus tanggal berlaku & WA Blast pada Pengumuman
+- **Perubahan:**
+  - Tambah kolom `expires_at DATE NULL` pada tabel `announcements` (lokal + file migrasi `database/migrations/2026_12_26_add_expires_at_to_announcements.sql`).
+  - `AnnouncementController::index()` dan `TenantPortalController::dashboard()` otomatis menghapus pengumuman yang sudah melewati `expires_at` (`expires_at < CURDATE()`).
+  - `AnnouncementController::store()` mendukung `expires_at` opsional dan checkbox `send_wa`: jika dicentang, otomatis memasukkan pesan WA Blast ke tabel `whatsapp_logs` (`status = 'pending'`, `INSERT IGNORE` idempotent per user) untuk semua penghuni berkontrak aktif yang punya nomor WA.
+  - `admin/announcements/index.php`: tambah input **Berlaku Sampai Tanggal**, checkbox **WA Blast**, dan badge `Auto-hapus: <tgl>` pada kartu pengumuman.
+- **File:** `database/migrations/2026_12_26_add_expires_at_to_announcements.sql`, `app/Controllers/AnnouncementController.php`, `app/Controllers/TenantPortalController.php`, `resources/views/admin/announcements/index.php`
+- **Verifikasi:** `php -l` bersih di ketiga file PHP; `php tests/test_all_routes.php` **57 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 20:56 — Hybrid mode kontrak (default global + override per kontrak, tanpa migrasi DB)
 - **Perubahan:**
