@@ -8,7 +8,7 @@
             </a>
             <div class="flex items-center gap-2 mb-1">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200/60">
-                    <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
                     Portal Mandiri Penghuni
                 </span>
             </div>

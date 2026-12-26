@@ -124,22 +124,22 @@
         <!-- Ketentuan Pasal-Pasal -->
         <div class="space-y-3.5 text-xs text-slate-700 leading-relaxed text-justify">
             <div>
-                <h4 class="font-bold text-slate-900 mb-0.5">Pasal 1 — Objek Sewa</h4>
+                <h4 class="font-bold text-slate-900 mb-0.5">Pasal 1: Objek Sewa</h4>
                 <p>PIHAK PERTAMA menyewakan kepada PIHAK KEDUA satu unit kamar kost yaitu <strong>Kamar <?= e($contract->room_number) ?> (<?= e($contract->room_name) ?>)</strong> bertempat di <?= e(setting('business_address', 'Kost Zenerie')) ?>, beserta seluruh inventaris dan fasilitas kamar yang telah diserahterimakan dalam keadaan baik dan berfungsi normal.</p>
             </div>
 
             <div>
-                <h4 class="font-bold text-slate-900 mb-0.5">Pasal 2 — Masa Sewa</h4>
+                <h4 class="font-bold text-slate-900 mb-0.5">Pasal 2: Masa Sewa</h4>
                 <p>Perjanjian sewa ini berlaku terhitung mulai tanggal <strong><?= date('d F Y', strtotime($contract->start_date)) ?></strong> sampai dengan tanggal <strong><?= date('d F Y', strtotime($contract->end_date)) ?></strong>. Perpanjangan masa sewa wajib dikonfirmasikan paling lambat 7 (tujuh) hari sebelum masa sewa berakhir.</p>
             </div>
 
             <div>
-                <h4 class="font-bold text-slate-900 mb-0.5">Pasal 3 — Tarif Sewa & Cara Pembayaran</h4>
+                <h4 class="font-bold text-slate-900 mb-0.5">Pasal 3: Tarif Sewa & Cara Pembayaran</h4>
                 <p>Tarif sewa kamar disepakati sebesar <strong><?= $contract->formattedPrice() ?> per bulan</strong>. Pembayaran dilakukan di awal periode sewa melalui transfer ke rekening resmi pengelola kost atau tunai dan dibuktikan dengan penerbitan invoice resmi bernomor valid.</p>
             </div>
 
             <div>
-                <h4 class="font-bold text-slate-900 mb-0.5">Pasal 4 — Tata Tertib & Tanggung Jawab</h4>
+                <h4 class="font-bold text-slate-900 mb-0.5">Pasal 4: Tata Tertib & Tanggung Jawab</h4>
                 <ol class="list-decimal pl-4 space-y-1">
                     <li>PIHAK KEDUA wajib menjaga ketenangan, kebersihan kamar, serta merawat inventaris yang disediakan.</li>
                     <li>Jam tenang diberlakukan pukul 22.00 - 06.00 WIB. Tamu berkunjung diterima di ruang tamu bersama dan meninggalkan area kos sebelum pukul 22.00 WIB.</li>
@@ -149,7 +149,7 @@
             </div>
 
             <div>
-                <h4 class="font-bold text-slate-900 mb-0.5">Pasal 5 — Pengembalian Kamar (Checkout)</h4>
+                <h4 class="font-bold text-slate-900 mb-0.5">Pasal 5: Pengembalian Kamar (Checkout)</h4>
                 <p>Saat masa sewa berakhir, PIHAK KEDUA wajib menyerahkan kembali kunci kamar kepada PIHAK PERTAMA dalam keadaan bersih, rapi, dan fasilitas lengkap seperti sedia kala.</p>
             </div>
         </div>

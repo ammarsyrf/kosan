@@ -8,7 +8,7 @@
             </a>
             <div class="flex items-center gap-2 mb-1">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200/60">
-                    <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
                     Perpanjangan Kontrak
                 </span>
             </div>
@@ -49,10 +49,10 @@
                     </label>
                     <div class="relative">
                         <select name="months" id="months" required class="w-full appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 pr-10 text-sm font-medium text-slate-800 shadow-xs focus:border-blue-500 focus:outline-hidden focus:ring-3 focus:ring-blue-500/15 transition cursor-pointer">
-                            <option value="1">1 Bulan — Perpanjangan Standar Bulanan</option>
-                            <option value="3">3 Bulan — Paket Kuartal</option>
-                            <option value="6">6 Bulan — Paket Semester</option>
-                            <option value="12">12 Bulan (1 Tahun) — Paket Tahunan Penuh</option>
+                            <option value="1">1 Bulan (Perpanjangan Standar Bulanan)</option>
+                            <option value="3">3 Bulan (Paket Kuartal)</option>
+                            <option value="6">6 Bulan (Paket Semester)</option>
+                            <option value="12">12 Bulan / 1 Tahun (Paket Tahunan Penuh)</option>
                         </select>
                         <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-400">
                             <i data-lucide="chevron-down" class="w-4 h-4"></i>

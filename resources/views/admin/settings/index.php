@@ -1,50 +1,32 @@
-<div class="max-w-5xl mx-auto space-y-6">
+<div class="max-w-5xl mx-auto space-y-5">
     <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
-            <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200 uppercase tracking-wider flex items-center gap-1.5 shadow-xs">
-                    <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
-                    CMS & Konfigurasi Beranda
-                </span>
-                <span class="text-xs text-slate-400">100% Dynamic Content</span>
-            </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">Pengaturan Konten Beranda & Kos</h1>
-            <p class="text-slate-500 text-xs sm:text-sm mt-0.5">Kelola seluruh teks halaman utama (Index), alur reservasi, fasilitas bersama, tata tertib, dan rekening bank.</p>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Pengaturan Kos & Beranda</h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Ubah profil kos, teks beranda, fasilitas bersama, tata tertib, rekening bank, dan backup database.</p>
         </div>
 
-        <div class="flex items-center gap-2">
-            <a href="<?= url() ?>" target="_blank" class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold px-4 py-2.5 rounded-xl text-xs shadow-xs transition">
-                <i data-lucide="external-link" class="w-4 h-4 text-blue-600"></i>
+        <div class="grid grid-cols-2 sm:flex gap-2">
+            <a href="<?= url() ?>" target="_blank" rel="noopener" class="min-h-[44px] px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs inline-flex items-center justify-center gap-1.5">
+                <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
                 <span>Lihat Beranda</span>
             </a>
-            <a href="<?= url('admin/rooms') ?>" class="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-md shadow-blue-500/25 transition">
-                <i data-lucide="door-closed" class="w-4 h-4"></i>
-                <span>Kelola Kamar Kos</span>
+            <a href="<?= url('admin/rooms') ?>" class="min-h-[44px] px-4 rounded-xl bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-xs inline-flex items-center justify-center gap-1.5">
+                <i data-lucide="door-closed" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Kamar Kos</span>
             </a>
         </div>
     </div>
 
-    <!-- Quick Navigation Anchor Pills -->
-    <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none text-xs">
-        <a href="#section-identity" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold hover:border-blue-400 hover:text-blue-600 shrink-0 transition flex items-center gap-1.5 shadow-2xs">
-            <i data-lucide="building" class="w-3.5 h-3.5 text-blue-500"></i> Profil & Kontak
-        </a>
-        <a href="#section-hero" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold hover:border-teal-400 hover:text-teal-600 shrink-0 transition flex items-center gap-1.5 shadow-2xs">
-            <i data-lucide="layout" class="w-3.5 h-3.5 text-teal-500"></i> Hero Beranda
-        </a>
-        <a href="#section-steps" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold hover:border-indigo-400 hover:text-indigo-600 shrink-0 transition flex items-center gap-1.5 shadow-2xs">
-            <i data-lucide="list-ordered" class="w-3.5 h-3.5 text-indigo-500"></i> Alur 3 Langkah
-        </a>
-        <a href="#section-facilities" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold hover:border-emerald-400 hover:text-emerald-600 shrink-0 transition flex items-center gap-1.5 shadow-2xs">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-500"></i> Fasilitas Bersama
-        </a>
-        <a href="#section-rules" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold hover:border-rose-400 hover:text-rose-600 shrink-0 transition flex items-center gap-1.5 shadow-2xs">
-            <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-rose-500"></i> Tata Tertib (6)
-        </a>
-        <a href="#section-payment" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold hover:border-amber-400 hover:text-amber-600 shrink-0 transition flex items-center gap-1.5 shadow-2xs">
-            <i data-lucide="credit-card" class="w-3.5 h-3.5 text-amber-500"></i> Rekening Bank
-        </a>
+    <!-- Quick Navigation Anchor Chips -->
+    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 text-xs">
+        <a href="#section-identity" class="min-h-[40px] px-3 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100 shrink-0 inline-flex items-center">Profil</a>
+        <a href="#section-hero" class="min-h-[40px] px-3 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100 shrink-0 inline-flex items-center">Hero</a>
+        <a href="#section-steps" class="min-h-[40px] px-3 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100 shrink-0 inline-flex items-center">Alur Sewa</a>
+        <a href="#section-facilities" class="min-h-[40px] px-3 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100 shrink-0 inline-flex items-center">Fasilitas</a>
+        <a href="#section-rules" class="min-h-[40px] px-3 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100 shrink-0 inline-flex items-center">Tata Tertib</a>
+        <a href="#section-payment" class="min-h-[40px] px-3 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100 shrink-0 inline-flex items-center">Rekening</a>
+        <a href="#section-backup" class="min-h-[40px] px-3 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100 shrink-0 inline-flex items-center">Backup</a>
     </div>
 
     <form method="POST" action="<?= url('admin/settings') ?>" class="space-y-6">
@@ -567,24 +549,13 @@
         </div>
 
         <!-- Sticky Bottom Save Bar -->
-        <div class="sticky bottom-4 z-20 p-4 rounded-2xl bg-slate-900/95 backdrop-blur-md text-white border border-slate-800 shadow-2xl flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold shrink-0">
-                    <i data-lucide="check-check" class="w-5 h-5"></i>
-                </div>
-                <div class="hidden sm:block">
-                    <p class="text-xs font-bold">Siap Menerapkan Perubahan?</p>
-                    <p class="text-[11px] text-slate-400">Semua teks yang diedit akan langsung aktif di halaman depan (Index) seketika.</p>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-3">
-                <a href="<?= url('owner/dashboard') ?>" class="text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 transition">
-                    Batal
-                </a>
-                <button type="submit" class="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold px-6 py-2.5 rounded-xl text-xs shadow-md shadow-blue-500/25 hover:shadow-lg transition transform active:scale-95">
-                    <i data-lucide="save" class="w-4 h-4"></i>
-                    <span>Simpan Seluruh Pengaturan</span>
+        <div class="sticky bottom-16 lg:bottom-4 z-20 p-3.5 sm:p-4 rounded-2xl bg-slate-900 text-white border border-slate-800 flex items-center justify-between gap-3">
+            <p class="hidden sm:block text-xs text-slate-300">Perubahan langsung aktif di halaman beranda setelah disimpan.</p>
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+                <a href="<?= url('owner/dashboard') ?>" class="min-h-[44px] px-4 rounded-xl text-xs font-bold text-slate-200 hover:bg-white/10 inline-flex items-center justify-center">Batal</a>
+                <button type="submit" class="flex-1 sm:flex-initial min-h-[44px] px-5 rounded-xl bg-brand-accent hover:bg-brand-accent-hover text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors">
+                    <i data-lucide="save" class="w-4 h-4" aria-hidden="true"></i>
+                    <span>Simpan Pengaturan</span>
                 </button>
             </div>
         </div>

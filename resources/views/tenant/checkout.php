@@ -8,7 +8,7 @@
             </a>
             <div class="flex items-center gap-2 mb-1">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-rose-50 text-rose-700 border border-rose-200/60">
-                    <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
                     Terminasi Awal
                 </span>
             </div>

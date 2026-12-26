@@ -2,7 +2,7 @@
     <div class="w-16 h-16 bg-rose-50 text-rose-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
         <i data-lucide="shield-alert" class="w-8 h-8"></i>
     </div>
-    <h1 class="text-3xl font-bold text-slate-900 mb-2">403 — Akses Ditolak</h1>
+    <h1 class="text-3xl font-bold text-slate-900 mb-2">403: Akses Ditolak</h1>
     <p class="text-sm text-slate-600 mb-6">
         <?= e($message ?: 'Anda tidak memiliki hak akses atau peran (role) yang sesuai untuk membuka halaman ini.') ?>
     </p>

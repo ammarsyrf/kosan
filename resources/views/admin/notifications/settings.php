@@ -77,7 +77,7 @@
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
             <h3 class="font-bold text-slate-800 text-sm mb-3">Status WhatsApp Gateway</h3>
             <div class="flex items-center gap-3 mb-4">
-                <span class="w-3 h-3 rounded-full <?= $fonnteEnabled ? 'bg-emerald-500 animate-pulse' : 'bg-slate-300' ?>"></span>
+                <span class="w-3 h-3 rounded-full <?= $fonnteEnabled ? 'bg-emerald-500' : 'bg-slate-300' ?>"></span>
                 <span class="text-sm font-semibold <?= $fonnteEnabled ? 'text-emerald-700' : 'text-slate-500' ?>">
                     <?= $fonnteEnabled ? 'Gateway Aktif (Enabled)' : 'Gateway Non-Aktif' ?>
                 </span>

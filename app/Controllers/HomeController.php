@@ -55,7 +55,7 @@ class HomeController extends Controller
         }
 
         return $this->render('home', [
-            'title' => 'Sistem Manajemen Kos Modern & Terpadu — ' . setting('business_name', config('app.name', 'Kost Zenerie')),
+            'title' => setting('business_name', config('app.name', 'Kost Zenerie')) . ' | Kamar Kos Siap Huni',
             'user' => $user,
             'rooms' => $rooms,
             'stats' => $stats,
@@ -134,11 +134,19 @@ class HomeController extends Controller
         ));
 
         return $this->render('room_detail', [
-            'title' => "{$room->name} — " . setting('business_name', 'Kost Zenerie'),
+            'title' => "{$room->name} | " . setting('business_name', 'Kost Zenerie'),
             'room' => $room,
             'recommendations' => array_slice($recommendations, 0, 4),
             'user' => Session::get('user'),
             'is_landing' => true,
+        ]);
+    }
+
+    public function rules(): Response
+    {
+        return $this->render('rules', [
+            'title' => 'Tata Tertib & Ketentuan Sewa | ' . setting('business_name', 'Kost Zenerie'),
+            'user' => Session::get('user'),
         ]);
     }
 

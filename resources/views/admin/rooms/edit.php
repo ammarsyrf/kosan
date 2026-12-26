@@ -194,7 +194,7 @@
                                 <td class="py-3 px-3">
                                     <?php if ($h['status'] === 'active'): ?>
                                         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Aktif
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Aktif
                                         </span>
                                     <?php elseif ($h['status'] === 'terminated'): ?>
                                         <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-rose-50 text-rose-700 border border-rose-200">

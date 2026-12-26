@@ -1,105 +1,122 @@
-<div class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-    <div>
-        <h1 class="text-2xl font-bold text-slate-800">Tagihan & Invoice</h1>
-        <p class="text-slate-500 text-sm">Kelola tagihan sewa bulanan dan biaya operasional kos.</p>
-    </div>
-    <div class="flex items-center gap-3">
-        <?php $exportQs = !empty($currentStatus) ? '?status=' . urlencode((string)$currentStatus) : ''; ?>
-        <a href="<?= url('admin/invoices/export' . $exportQs) ?>" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-4 py-2.5 rounded-lg text-sm shadow-sm transition">
-            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-            Export ke Excel
-        </a>
-        <a href="<?= url('admin/invoices/create') ?>" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2.5 rounded-lg text-sm shadow-sm transition">
-            <i data-lucide="plus-circle" class="w-4 h-4"></i>
-            Buat Invoice Manual
-        </a>
-    </div>
-</div>
-
-<div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-    <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4 bg-slate-50">
-        <div class="flex items-center gap-2">
-            <a href="<?= url('admin/invoices') ?>" class="px-3 py-1 rounded-lg text-xs font-semibold <?= empty($currentStatus) ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300' ?>">Semua</a>
-            <a href="<?= url('admin/invoices?status=unpaid') ?>" class="px-3 py-1 rounded-lg text-xs font-semibold <?= $currentStatus === 'unpaid' ? 'bg-amber-600 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300' ?>">Belum Bayar</a>
-            <a href="<?= url('admin/invoices?status=partially_paid') ?>" class="px-3 py-1 rounded-lg text-xs font-semibold <?= $currentStatus === 'partially_paid' ? 'bg-purple-600 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300' ?>">Sebagian</a>
-            <a href="<?= url('admin/invoices?status=paid') ?>" class="px-3 py-1 rounded-lg text-xs font-semibold <?= $currentStatus === 'paid' ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300' ?>">Lunas</a>
-            <a href="<?= url('admin/invoices?status=overdue') ?>" class="px-3 py-1 rounded-lg text-xs font-semibold <?= $currentStatus === 'overdue' ? 'bg-rose-600 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300' ?>">Jatuh Tempo</a>
+<?php
+$exportQs = !empty($currentStatus) ? '?status=' . urlencode((string)$currentStatus) : '';
+$badgeClass = fn($s) => match ($s) {
+    'unpaid' => 'bg-amber-50 text-amber-800 border-amber-200',
+    'partially_paid' => 'bg-indigo-50 text-indigo-800 border-indigo-200',
+    'paid' => 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    'overdue' => 'bg-rose-50 text-rose-800 border-rose-200',
+    default => 'bg-slate-100 text-slate-700 border-slate-200',
+};
+$statusTabs = [
+    '' => 'Semua',
+    'unpaid' => 'Belum Bayar',
+    'partially_paid' => 'Sebagian',
+    'paid' => 'Lunas',
+    'overdue' => 'Jatuh Tempo',
+];
+?>
+<div class="space-y-5">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+        <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Tagihan & Invoice</h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5 tabular-nums"><?= count($invoices) ?> invoice ditampilkan.</p>
         </div>
-        <span class="text-xs font-semibold text-slate-500">Total: <strong><?= count($invoices) ?></strong></span>
+        <div class="grid grid-cols-2 sm:flex gap-2">
+            <a href="<?= url('admin/invoices/export' . $exportQs) ?>" class="min-h-[44px] px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                <span>Export CSV</span>
+            </a>
+            <a href="<?= url('admin/invoices/create') ?>" class="min-h-[44px] px-4 rounded-xl bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-bold inline-flex items-center justify-center gap-1.5">
+                <i data-lucide="plus" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                <span>Buat Invoice</span>
+            </a>
+        </div>
     </div>
 
-    <div class="overflow-x-auto">
-        <table class="w-full text-left text-sm text-slate-600">
-            <thead class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-600">
-                <tr>
-                    <th class="py-3 px-4">No. Invoice</th>
-                    <th class="py-3 px-4">Penyewa / Kamar</th>
-                    <th class="py-3 px-4">Periode</th>
-                    <th class="py-3 px-4">Jatuh Tempo</th>
-                    <th class="py-3 px-4">Total</th>
-                    <th class="py-3 px-4">Sisa Tagihan</th>
-                    <th class="py-3 px-4">Status</th>
-                    <th class="py-3 px-4 text-right">Aksi</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100">
-                <?php if (empty($invoices)): ?>
-                    <tr>
-                        <td colspan="8" class="py-8 text-center text-slate-400">Belum ada invoice yang tercatat.</td>
-                    </tr>
-                <?php else: ?>
-                    <?php foreach ($invoices as $inv): ?>
-                        <tr class="hover:bg-slate-50/60 transition">
-                            <td class="py-3 px-4 font-mono font-medium text-slate-900"><?= e($inv->invoice_number) ?></td>
-                            <td class="py-3 px-4">
-                                <div class="font-semibold text-slate-800"><?= e($inv->tenant_name) ?></div>
-                                <div class="text-xs text-slate-500">Kamar <?= e($inv->room_number) ?></div>
-                            </td>
-                            <td class="py-3 px-4 text-xs">
-                                <?= e($inv->period_start) ?> s/d <?= e($inv->period_end) ?>
-                            </td>
-                            <td class="py-3 px-4 text-xs">
-                                <span class="<?= $inv->isOverdue() ? 'text-rose-600 font-bold' : 'text-slate-700' ?>">
-                                    <?= e($inv->due_date) ?>
-                                </span>
-                            </td>
-                            <td class="py-3 px-4 font-semibold text-slate-900"><?= $inv->formattedTotal() ?></td>
-                            <td class="py-3 px-4 font-bold <?= $inv->balance > 0 ? 'text-rose-600' : 'text-emerald-600' ?>">
-                                <?= $inv->formattedBalance() ?>
-                            </td>
-                            <td class="py-3 px-4">
-                                <?php
-                                $badgeClass = match ($inv->status) {
-                                    'unpaid' => 'bg-amber-100 text-amber-800 border border-amber-200',
-                                    'partially_paid' => 'bg-purple-100 text-purple-800 border border-purple-200',
-                                    'paid' => 'bg-emerald-100 text-emerald-800 border border-emerald-200',
-                                    'overdue' => 'bg-rose-100 text-rose-800 border border-rose-200',
-                                    'cancelled', 'void' => 'bg-slate-100 text-slate-600 border border-slate-200',
-                                    default => 'bg-slate-100 text-slate-700'
-                                };
-                                ?>
-                                <span class="px-2.5 py-1 rounded-full text-xs font-semibold <?= $badgeClass ?>">
-                                    <?= ucfirst(str_replace('_', ' ', e($inv->status))) ?>
-                                </span>
-                            </td>
-                            <td class="py-3 px-4 text-right">
-                                <div class="inline-flex items-center gap-1.5 justify-end">
-                                    <a href="<?= url('admin/invoices/' . $inv->id) ?>" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition" title="Lihat Rincian Invoice">
-                                        Detail
-                                    </a>
-                                    <a href="<?= url('admin/invoices/' . $inv->id . '/print') ?>" target="_blank" class="p-1 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition" title="Cetak / Unduh PDF">
-                                        <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-                                    </a>
-                                    <a href="<?= url('admin/invoices/' . $inv->id . '/export') ?>" class="p-1 text-emerald-600 hover:text-emerald-800 hover:bg-emerald-50 rounded-lg transition" title="Export Excel / CSV">
-                                        <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
-                                    </a>
-                                </div>
-                            </td>
+    <!-- Status Filter Chips -->
+    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+        <?php foreach ($statusTabs as $val => $label):
+            $active = ($currentStatus ?? '') === $val;
+            $href = $val === '' ? url('admin/invoices') : url("admin/invoices?status={$val}");
+        ?>
+            <a href="<?= $href ?>" class="shrink-0 min-h-[40px] px-3.5 rounded-xl text-xs font-bold inline-flex items-center transition-colors <?= $active ? 'bg-slate-900 text-white' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100' ?>">
+                <?= e($label) ?>
+            </a>
+        <?php endforeach; ?>
+    </div>
+
+    <?php if (empty($invoices)): ?>
+        <div class="app-surface p-8 text-center text-xs text-slate-600">Tidak ada invoice untuk filter ini.</div>
+    <?php else: ?>
+        <!-- Mobile Card List -->
+        <div class="space-y-3 md:hidden">
+            <?php foreach ($invoices as $inv): ?>
+                <div class="app-surface p-4 space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-slate-600 tabular-nums"><?= e($inv->invoice_number) ?> &middot; Kamar <?= e($inv->room_number) ?></div>
+                            <h2 class="text-sm font-bold text-slate-900 truncate"><?= e($inv->tenant_name) ?></h2>
+                        </div>
+                        <span class="shrink-0 px-2.5 py-0.5 rounded-lg text-[11px] font-bold border <?= $badgeClass($inv->status) ?>"><?= ucfirst(str_replace('_', ' ', e($inv->status))) ?></span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-2 text-xs">
+                        <span class="<?= $inv->isOverdue() ? 'text-rose-700 font-bold' : 'text-slate-600' ?> tabular-nums">Tempo: <?= e($inv->due_date) ?></span>
+                        <span class="text-base font-extrabold tabular-nums <?= $inv->balance > 0 ? 'text-rose-700' : 'text-emerald-700' ?>">
+                            Sisa <?= $inv->formattedBalance() ?>
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100">
+                        <a href="<?= url('admin/invoices/' . $inv->id) ?>" class="min-h-[44px] rounded-xl bg-brand-primary text-white text-xs font-bold inline-flex items-center justify-center">Detail</a>
+                        <a href="<?= url('admin/invoices/' . $inv->id . '/print') ?>" target="_blank" rel="noopener" class="min-h-[44px] rounded-xl border border-slate-300 bg-white text-slate-800 text-xs font-bold inline-flex items-center justify-center">Cetak</a>
+                        <a href="<?= url('admin/invoices/' . $inv->id . '/export') ?>" class="min-h-[44px] rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs font-bold inline-flex items-center justify-center">CSV</a>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+
+        <!-- Desktop Table -->
+        <div class="hidden md:block app-surface overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600">
+                        <tr>
+                            <th class="py-3 px-4">No. Invoice</th>
+                            <th class="py-3 px-4">Penyewa</th>
+                            <th class="py-3 px-4">Jatuh Tempo</th>
+                            <th class="py-3 px-4 text-right">Total</th>
+                            <th class="py-3 px-4 text-right">Sisa</th>
+                            <th class="py-3 px-4">Status</th>
+                            <th class="py-3 px-4 text-right">Aksi</th>
                         </tr>
-                    <?php endforeach; ?>
-                <?php endif; ?>
-            </tbody>
-        </table>
-    </div>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-xs">
+                        <?php foreach ($invoices as $inv): ?>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3.5 px-4 font-bold text-slate-900 tabular-nums whitespace-nowrap"><?= e($inv->invoice_number) ?></td>
+                                <td class="py-3.5 px-4">
+                                    <div class="font-bold text-slate-900"><?= e($inv->tenant_name) ?></div>
+                                    <div class="text-slate-600">Kamar <?= e($inv->room_number) ?></div>
+                                </td>
+                                <td class="py-3.5 px-4 tabular-nums whitespace-nowrap <?= $inv->isOverdue() ? 'text-rose-700 font-bold' : 'text-slate-700' ?>"><?= e($inv->due_date) ?></td>
+                                <td class="py-3.5 px-4 text-right font-semibold text-slate-900 tabular-nums whitespace-nowrap"><?= $inv->formattedTotal() ?></td>
+                                <td class="py-3.5 px-4 text-right font-bold tabular-nums whitespace-nowrap <?= $inv->balance > 0 ? 'text-rose-700' : 'text-emerald-700' ?>"><?= $inv->formattedBalance() ?></td>
+                                <td class="py-3.5 px-4">
+                                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold border <?= $badgeClass($inv->status) ?>"><?= ucfirst(str_replace('_', ' ', e($inv->status))) ?></span>
+                                </td>
+                                <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                                    <a href="<?= url('admin/invoices/' . $inv->id) ?>" class="inline-flex items-center min-h-[36px] px-3 rounded-lg bg-brand-primary text-white text-xs font-bold">Detail</a>
+                                    <a href="<?= url('admin/invoices/' . $inv->id . '/print') ?>" target="_blank" rel="noopener" aria-label="Cetak invoice <?= e($inv->invoice_number) ?>" class="inline-flex items-center justify-center min-h-[36px] w-9 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 ml-1">
+                                        <i data-lucide="printer" class="w-4 h-4" aria-hidden="true"></i>
+                                    </a>
+                                    <a href="<?= url('admin/invoices/' . $inv->id . '/export') ?>" aria-label="Export CSV invoice <?= e($inv->invoice_number) ?>" class="inline-flex items-center justify-center min-h-[36px] w-9 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 ml-1">
+                                        <i data-lucide="file-spreadsheet" class="w-4 h-4" aria-hidden="true"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    <?php endif; ?>
 </div>
-

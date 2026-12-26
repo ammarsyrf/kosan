@@ -1,130 +1,93 @@
-<div class="max-w-6xl mx-auto space-y-6">
-    <!-- Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div class="space-y-5">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div>
-            <h1 class="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-                <i data-lucide="megaphone" class="w-6 h-6 text-indigo-600"></i>
-                <span>Pengumuman & Broadcast Kost</span>
-            </h1>
-            <p class="text-slate-500 text-xs sm:text-sm mt-0.5">
-                Siarkan pengumuman atau informasi tata tertib yang langsung tampil di dashboard seluruh penghuni.
-            </p>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Pengumuman Kost</h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Pesan yang tayang otomatis muncul di dashboard seluruh penghuni.</p>
         </div>
-        <button type="button" onclick="document.getElementById('modal-create-announcement').classList.remove('hidden')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20 transition cursor-pointer">
-            <i data-lucide="plus-circle" class="w-4 h-4"></i>
-            <span>Buat Pengumuman Baru</span>
+        <button type="button" onclick="openAnnouncementModal()" class="min-h-[44px] px-4 rounded-xl bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-bold inline-flex items-center justify-center gap-1.5">
+            <i data-lucide="plus" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Buat Pengumuman</span>
         </button>
     </div>
 
-    <!-- Announcement List -->
-    <div class="space-y-4">
-        <?php if (empty($announcements)): ?>
-            <div class="bg-white rounded-3xl border border-dashed border-slate-300 p-12 text-center text-slate-400 space-y-3">
-                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
-                    <i data-lucide="bell-off" class="w-6 h-6"></i>
-                </div>
-                <h3 class="text-sm font-bold text-slate-700">Belum Ada Pengumuman</h3>
-                <p class="text-xs text-slate-400 max-w-md mx-auto">
-                    Klik "Buat Pengumuman Baru" untuk mengirim pemberitahuan jadwal iuran, pemeliharaan air/listrik, atau himbauan ke seluruh anak kost.
-                </p>
-            </div>
-        <?php else: ?>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <?php foreach ($announcements as $a): ?>
-                    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 space-y-3 flex flex-col justify-between hover:shadow-md transition">
-                        <div class="space-y-2">
-                            <div class="flex items-start justify-between gap-3">
-                                <div class="flex items-center gap-2">
-                                    <?php if ($a['is_active']): ?>
-                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Tayang
-                                        </span>
-                                    <?php else: ?>
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-slate-100 text-slate-500">
-                                            Nonaktif
-                                        </span>
-                                    <?php endif; ?>
-                                    <span class="text-[11px] text-slate-400">
-                                        <?= date('d M Y, H:i', strtotime($a['created_at'])) ?>
-                                    </span>
-                                </div>
-                                <form method="POST" action="<?= url("admin/announcements/{$a['id']}/delete") ?>" onsubmit="return confirm('Hapus pengumuman ini?');">
-                                    <?= csrf_field() ?>
-                                    <button type="submit" class="text-slate-400 hover:text-rose-600 transition p-1" title="Hapus Pengumuman">
-                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                    </button>
-                                </form>
+    <?php if (empty($announcements)): ?>
+        <div class="app-surface p-8 text-center space-y-2 border-dashed">
+            <h2 class="text-sm font-bold text-slate-900">Belum ada pengumuman</h2>
+            <p class="text-xs text-slate-600">Buat pengumuman untuk jadwal perawatan, aturan baru, atau informasi penting lain.</p>
+        </div>
+    <?php else: ?>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <?php foreach ($announcements as $a): ?>
+                <article class="app-surface p-4 sm:p-5 flex flex-col justify-between gap-3">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 text-[11px]">
+                                <span class="px-2 py-0.5 rounded-lg font-bold border <?= $a['is_active'] ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-700 border-slate-200' ?>">
+                                    <?= $a['is_active'] ? 'Tayang' : 'Nonaktif' ?>
+                                </span>
+                                <span class="text-slate-600 tabular-nums"><?= date('d M Y, H:i', strtotime($a['created_at'])) ?></span>
                             </div>
-
-                            <h3 class="text-base font-bold text-slate-900 leading-snug">
-                                <?= e($a['title']) ?>
-                            </h3>
-                            <p class="text-xs text-slate-600 leading-relaxed whitespace-pre-line">
-                                <?= e($a['content']) ?>
-                            </p>
+                            <form method="POST" action="<?= url("admin/announcements/{$a['id']}/delete") ?>" onsubmit="return confirm('Hapus pengumuman ini?')">
+                                <?= csrf_field() ?>
+                                <button type="submit" aria-label="Hapus pengumuman" class="min-w-[40px] min-h-[40px] rounded-lg text-slate-500 hover:text-rose-700 hover:bg-rose-50 inline-flex items-center justify-center transition-colors">
+                                    <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                                </button>
+                            </form>
                         </div>
-
-                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-                            <span>Oleh: <strong class="text-slate-700"><?= e($a['creator_name']) ?></strong></span>
-                            <span class="flex items-center gap-1 text-slate-500">
-                                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-                                <span>Dibaca <?= (int)$a['read_count'] ?> kali</span>
-                            </span>
-                        </div>
+                        <h2 class="text-base font-bold text-slate-900"><?= e($a['title']) ?></h2>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line"><?= e($a['content']) ?></p>
                     </div>
-                <?php endforeach; ?>
-            </div>
-        <?php endif; ?>
-    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+                        <span>Oleh <strong class="text-slate-900"><?= e($a['creator_name']) ?></strong></span>
+                        <span class="tabular-nums">Dibaca <?= (int)$a['read_count'] ?>x</span>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
 </div>
 
-<!-- Modal Create Announcement -->
-<div id="modal-create-announcement" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-    <div class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm" onclick="document.getElementById('modal-create-announcement').classList.add('hidden')"></div>
-    <div class="relative bg-white rounded-3xl shadow-2xl border border-slate-100 max-w-lg w-full p-6 z-10 space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-                <i data-lucide="megaphone" class="w-4 h-4 text-blue-600"></i>
-                <span>Tulis Pengumuman Baru</span>
-            </h3>
-            <button type="button" onclick="document.getElementById('modal-create-announcement').classList.add('hidden')" class="text-slate-400 hover:text-slate-600">
-                <i data-lucide="x" class="w-5 h-5"></i>
+<div id="modal-create-announcement" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="ann-modal-title">
+    <div class="fixed inset-0 bg-slate-950/60" onclick="closeAnnouncementModal()" aria-hidden="true"></div>
+    <div class="relative bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-5 z-10 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+            <h3 id="ann-modal-title" class="text-base font-bold text-slate-900">Buat Pengumuman Baru</h3>
+            <button type="button" onclick="closeAnnouncementModal()" aria-label="Tutup" class="w-10 h-10 rounded-lg text-slate-600 hover:bg-slate-100 flex items-center justify-center">
+                <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
             </button>
         </div>
 
         <form method="POST" action="<?= url('admin/announcements') ?>" class="space-y-4">
             <?= csrf_field() ?>
             <div>
-                <label for="announcement_title" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
-                    Judul Pengumuman <span class="text-rose-500">*</span>
-                </label>
-                <input type="text" id="announcement_title" name="title" required
-                    placeholder="Contoh: Pemeliharaan Tangki Air Bersih Sabtu Besok"
-                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                <label for="announcement_title" class="block text-xs font-bold text-slate-700 mb-1">Judul</label>
+                <input type="text" id="announcement_title" name="title" required placeholder="Contoh: Pemeliharaan Tangki Air Sabtu"
+                    class="w-full min-h-[44px] px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:ring-2 focus:ring-brand-primary focus:outline-none">
             </div>
-
             <div>
-                <label for="announcement_content" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
-                    Isi Pesan Pengumuman <span class="text-rose-500">*</span>
-                </label>
-                <textarea id="announcement_content" name="content" rows="4" required
-                    placeholder="Tuliskan detail pengumuman secara jelas untuk seluruh penghuni..."
-                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+                <label for="announcement_content" class="block text-xs font-bold text-slate-700 mb-1">Isi Pengumuman</label>
+                <textarea id="announcement_content" name="content" rows="4" required placeholder="Tuliskan detail informasi untuk penghuni..."
+                    class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:ring-2 focus:ring-brand-primary focus:outline-none"></textarea>
             </div>
-
-            <div class="flex items-center gap-2">
-                <input type="checkbox" id="is_active" name="is_active" value="1" checked class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300">
-                <label for="is_active" class="text-xs font-medium text-slate-700">Langsung siarkan dan tayangkan sekarang</label>
-            </div>
-
-            <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
-                <button type="button" onclick="document.getElementById('modal-create-announcement').classList.add('hidden')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">
-                    Batal
-                </button>
-                <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-500/20">
-                    Kirim & Siarkan
-                </button>
+            <label for="is_active" class="flex items-center gap-2.5 min-h-[44px] text-xs font-semibold text-slate-800">
+                <input type="checkbox" id="is_active" name="is_active" value="1" checked class="w-4 h-4 rounded border-slate-300 text-brand-primary">
+                <span>Langsung tayangkan di dashboard penghuni</span>
+            </label>
+            <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                <button type="button" onclick="closeAnnouncementModal()" class="min-h-[44px] px-4 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 hover:bg-slate-100">Batal</button>
+                <button type="submit" class="min-h-[44px] px-5 rounded-xl bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-bold">Siarkan</button>
             </div>
         </form>
     </div>
 </div>
+
+<script>
+function openAnnouncementModal() {
+    document.getElementById('modal-create-announcement').classList.remove('hidden');
+    document.getElementById('announcement_title').focus();
+}
+function closeAnnouncementModal() {
+    document.getElementById('modal-create-announcement').classList.add('hidden');
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAnnouncementModal(); });
+</script>

@@ -28,6 +28,7 @@ Router::clear();
 Router::get('/', [HomeController::class, 'index'], [], 'home');
 Router::get('/katalog', [HomeController::class, 'catalog'], [], 'catalog');
 Router::get('/katalog/{id}', [HomeController::class, 'roomDetail'], [], 'catalog.detail');
+Router::get('/aturan', [HomeController::class, 'rules'], [], 'rules');
 Router::get('/login', [AuthController::class, 'showLogin'], [], 'login');
 Router::get('/activate', [TenantController::class, 'showActivationForm'], [], 'tenant.activate');
 
@@ -149,6 +150,7 @@ $routesToTest = [
     ['uri' => '/', 'role' => null, 'user' => null, 'expected' => 200],
     ['uri' => '/katalog', 'role' => null, 'user' => null, 'expected' => 200],
     ['uri' => '/katalog/1', 'role' => null, 'user' => null, 'expected' => 200],
+    ['uri' => '/aturan', 'role' => null, 'user' => null, 'expected' => 200],
     ['uri' => '/login', 'role' => null, 'user' => null, 'expected' => 200],
     ['uri' => '/activate', 'role' => null, 'user' => null, 'expected' => 200],
     
@@ -180,9 +182,9 @@ $routesToTest = [
     ['uri' => '/maintenance', 'role' => 'admin', 'user' => $adminSession, 'expected' => 302],
     ['uri' => '/admin/invoices', 'role' => 'admin', 'user' => $adminSession, 'expected' => 200],
     ['uri' => '/admin/invoices/export', 'role' => 'admin', 'user' => $adminSession, 'expected' => 200],
-    ['uri' => '/admin/invoices/100092', 'role' => 'admin', 'user' => $adminSession, 'expected' => 200],
-    ['uri' => '/admin/invoices/100092/export', 'role' => 'admin', 'user' => $adminSession, 'expected' => 200],
-    ['uri' => '/admin/invoices/100092/print', 'role' => 'admin', 'user' => $adminSession, 'expected' => 200],
+    ['uri' => '/admin/invoices/100089', 'role' => 'admin', 'user' => $adminSession, 'expected' => 200],
+    ['uri' => '/admin/invoices/100089/export', 'role' => 'admin', 'user' => $adminSession, 'expected' => 200],
+    ['uri' => '/admin/invoices/100089/print', 'role' => 'admin', 'user' => $adminSession, 'expected' => 200],
     ['uri' => '/admin/invoices/create', 'role' => 'admin', 'user' => $adminSession, 'expected' => 200],
     ['uri' => '/admin/payments', 'role' => 'admin', 'user' => $adminSession, 'expected' => 200],
     ['uri' => '/admin/payments/cash', 'role' => 'admin', 'user' => $adminSession, 'expected' => 200],

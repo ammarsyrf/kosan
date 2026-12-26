@@ -5,156 +5,107 @@
 /** @var array|null $user */
 ?>
 
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6">
     <!-- Breadcrumb & Top Bar -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-            <nav class="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-2">
-                <a href="<?= url() ?>" class="hover:text-blue-600 transition flex items-center gap-1">
-                    <i data-lucide="home" class="w-3.5 h-3.5"></i>
-                    <span>Beranda</span>
-                </a>
-                <i data-lucide="chevron-right" class="w-3 h-3 text-slate-400"></i>
-                <span class="text-slate-800 font-bold">Katalog Kamar</span>
+            <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs font-semibold text-slate-600 mb-2">
+                <a href="<?= url() ?>" class="hover:text-brand-primary transition-colors">Beranda</a>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400" aria-hidden="true"></i>
+                <span class="text-slate-900 font-bold">Katalog Kamar</span>
             </nav>
-            <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-50 text-blue-700 border border-blue-200 uppercase tracking-wider flex items-center gap-1.5 shadow-xs">
-                    <i data-lucide="door-closed" class="w-3.5 h-3.5"></i>
-                    Katalog Lengkap
-                </span>
-                <span class="text-xs text-slate-400">Real-Time Inventory</span>
-            </div>
-            <h1 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight mt-1.5">
-                Pilihan Unit Kamar Siap Huni
-            </h1>
-            <p class="text-slate-500 text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
-                Jelajahi seluruh kamar kost eksklusif dengan pencahayaan alami, interior berperabot lengkap, dan transparansi tarif tanpa biaya tersembunyi.
-            </p>
+            <h1 class="fluid-h2 font-extrabold text-slate-900 tracking-tight">Katalog Kamar</h1>
+            <p class="text-slate-600 text-sm mt-1">Cari kamar berdasarkan lantai, status, harga, dan fasilitas.</p>
         </div>
 
-        <!-- Quick Stats Pills -->
-        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 bg-white p-2.5 rounded-2xl border border-slate-200/90 shadow-xs text-xs">
-            <div class="px-3 py-1.5 bg-slate-50 rounded-xl text-center">
-                <div class="text-[10px] uppercase font-bold text-slate-400 leading-none">Total Unit</div>
-                <div class="text-base font-black text-slate-900 mt-0.5"><?= $stats['total_rooms'] ?></div>
+        <!-- Quick Stats -->
+        <dl class="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:gap-2.5 text-xs">
+            <div class="px-3 py-2 bg-white border border-slate-200 rounded-xl text-center">
+                <dt class="text-[11px] font-semibold text-slate-600">Total</dt>
+                <dd class="text-base font-extrabold text-slate-900 tabular-nums"><?= $stats['total_rooms'] ?></dd>
             </div>
-            <div class="w-px h-8 bg-slate-200 hidden sm:block"></div>
-            <div class="px-3 py-1.5 bg-emerald-50 rounded-xl text-center">
-                <div class="text-[10px] uppercase font-bold text-emerald-600 leading-none">Tersedia</div>
-                <div class="text-base font-black text-emerald-700 mt-0.5"><?= $stats['available'] ?></div>
+            <div class="px-3 py-2 bg-white border border-slate-200 rounded-xl text-center">
+                <dt class="text-[11px] font-semibold text-slate-600">Tersedia</dt>
+                <dd class="text-base font-extrabold text-emerald-700 tabular-nums"><?= $stats['available'] ?></dd>
             </div>
-            <div class="w-px h-8 bg-slate-200 hidden sm:block"></div>
-            <div class="px-3 py-1.5 bg-blue-50 rounded-xl text-center">
-                <div class="text-[10px] uppercase font-bold text-blue-600 leading-none">Tarif Mulai</div>
-                <div class="text-xs sm:text-sm font-black text-blue-800 mt-0.5 font-mono">
-                    Rp <?= number_format($stats['min_price'], 0, ',', '.') ?>
-                </div>
+            <div class="px-3 py-2 bg-white border border-slate-200 rounded-xl text-center">
+                <dt class="text-[11px] font-semibold text-slate-600">Mulai</dt>
+                <dd class="text-xs sm:text-sm font-extrabold text-slate-900 tabular-nums whitespace-nowrap">Rp <?= number_format($stats['min_price'], 0, ',', '.') ?></dd>
             </div>
-        </div>
+        </dl>
     </div>
 
     <!-- FILTER & SEARCH CONTROL BAR -->
-    <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-5 sm:p-6 space-y-4">
-        <!-- Row 1: Search, Floor, Status, Price, Sort -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-            <!-- Search Text -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <div class="relative">
-                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                    <i data-lucide="search" class="w-4 h-4"></i>
-                </div>
-                <input type="text" id="filter-search" placeholder="Cari No / Nama Kamar..." 
-                       class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-3.5 py-2.5 text-xs sm:text-sm font-medium text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none transition shadow-xs">
+                <label for="filter-search" class="sr-only">Cari nomor atau nama kamar</label>
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                <input type="text" id="filter-search" placeholder="Cari nomor / nama kamar"
+                       class="w-full min-h-[44px] bg-white border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-sm text-slate-900 focus:ring-2 focus:ring-brand-primary focus:outline-none">
             </div>
 
-            <!-- Floor Filter -->
-            <div class="relative">
-                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                    <i data-lucide="building" class="w-4 h-4"></i>
-                </div>
-                <select id="filter-floor" class="w-full appearance-none bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-8 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none transition shadow-xs cursor-pointer">
+            <div>
+                <label for="filter-floor" class="sr-only">Filter lantai</label>
+                <select id="filter-floor" class="w-full min-h-[44px] bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-brand-primary focus:outline-none">
                     <option value="all">Semua Lantai</option>
                     <option value="1">Lantai 1</option>
                     <option value="2">Lantai 2</option>
                     <option value="3">Lantai 3</option>
                 </select>
-                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
-                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
-                </div>
             </div>
 
-            <!-- Status Filter -->
-            <div class="relative">
-                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-                </div>
-                <select id="filter-status" class="w-full appearance-none bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-8 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none transition shadow-xs cursor-pointer">
+            <div>
+                <label for="filter-status" class="sr-only">Filter status</label>
+                <select id="filter-status" class="w-full min-h-[44px] bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-brand-primary focus:outline-none">
                     <option value="all">Semua Status</option>
-                    <option value="available" selected>Hanya Tersedia (Available)</option>
-                    <option value="occupied">Sedang Disewa (Occupied)</option>
+                    <option value="available" selected>Hanya Tersedia</option>
+                    <option value="occupied">Sedang Terisi</option>
                 </select>
-                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
-                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
-                </div>
             </div>
 
-            <!-- Price Tier Filter -->
-            <div class="relative">
-                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                    <i data-lucide="tag" class="w-4 h-4"></i>
-                </div>
-                <select id="filter-price" class="w-full appearance-none bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-8 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none transition shadow-xs cursor-pointer">
-                    <option value="all">Semua Rentang Harga</option>
-                    <option value="under-1500">< Rp 1.500.000 / bln</option>
-                    <option value="1500-1700">Rp 1.500.000 - Rp 1.700.000</option>
-                    <option value="above-1700">> Rp 1.700.000 / bln</option>
+            <div>
+                <label for="filter-price" class="sr-only">Filter rentang harga</label>
+                <select id="filter-price" class="w-full min-h-[44px] bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-brand-primary focus:outline-none">
+                    <option value="all">Semua Harga</option>
+                    <option value="under-1500">&lt; Rp 1.500.000</option>
+                    <option value="1500-1700">Rp 1.5 - 1.7 jt</option>
+                    <option value="above-1700">&gt; Rp 1.700.000</option>
                 </select>
-                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
-                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
-                </div>
             </div>
 
-            <!-- Sort By -->
-            <div class="relative">
-                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                    <i data-lucide="arrow-up-down" class="w-4 h-4"></i>
-                </div>
-                <select id="filter-sort" class="w-full appearance-none bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-8 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none transition shadow-xs cursor-pointer">
-                    <option value="number-asc">Nomor Kamar (101 - 204)</option>
-                    <option value="price-asc">Harga: Termurah &rarr; Termahal</option>
-                    <option value="price-desc">Harga: Termahal &rarr; Termurah</option>
+            <div>
+                <label for="filter-sort" class="sr-only">Urutkan kamar</label>
+                <select id="filter-sort" class="w-full min-h-[44px] bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-brand-primary focus:outline-none">
+                    <option value="number-asc">Nomor Kamar</option>
+                    <option value="price-asc">Harga Termurah</option>
+                    <option value="price-desc">Harga Termahal</option>
                 </select>
-                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400">
-                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
-                </div>
             </div>
         </div>
 
-        <!-- Row 2: Facility Filter Tags & Reset Action -->
         <div class="pt-3 border-t border-slate-100 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider shrink-0 flex items-center gap-1">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i> Fasilitas:
-                </span>
-                <?php 
-                    $popularFacilities = ['AC', 'KM Dalam', 'WiFi', 'Kasur Springbed', 'Water Heater', 'Smart TV', 'Balkon'];
-                    foreach ($popularFacilities as $fac): 
+                <?php
+                $popularFacilities = ['AC', 'KM Dalam', 'WiFi', 'Kasur Springbed', 'Water Heater', 'Smart TV', 'Balkon'];
+                foreach ($popularFacilities as $fac):
                 ?>
-                    <button type="button" 
-                            data-facility="<?= e(strtolower($fac)) ?>" 
+                    <button type="button"
+                            data-facility="<?= e(strtolower($fac)) ?>"
                             onclick="toggleFacilityFilter(this)"
-                            class="facility-filter-pill px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200/80 hover:bg-slate-200 transition cursor-pointer whitespace-nowrap shrink-0">
+                            class="facility-filter-pill min-h-[40px] px-3 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors whitespace-nowrap shrink-0">
                         <?= e($fac) ?>
                     </button>
                 <?php endforeach; ?>
             </div>
 
             <div class="flex items-center justify-between md:justify-end gap-3 shrink-0">
-                <span id="result-counter" class="text-xs font-bold text-slate-600">
+                <span id="result-counter" class="text-xs font-semibold text-slate-600">
                     Menampilkan <strong class="text-slate-900"><?= count($rooms) ?></strong> unit
                 </span>
-                <button type="button" onclick="resetAllFilters()" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1">
-                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                    <span>Reset Filter</span>
+                <button type="button" onclick="resetAllFilters()" class="min-h-[40px] px-2 text-xs font-bold text-brand-primary hover:underline inline-flex items-center gap-1">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>Reset</span>
                 </button>
             </div>
         </div>
@@ -257,7 +208,7 @@
 
                     <!-- Hover Quick Preview Overlay -->
                     <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none z-10">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 text-slate-900 text-xs font-black shadow-lg backdrop-blur-md transform translate-y-2 group-hover:translate-y-0 transition-all">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 text-slate-900 text-xs font-black shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-all">
                             <i data-lucide="eye" class="w-3.5 h-3.5 text-blue-600"></i>
                             <span>Buka Detail Kamar</span>
                         </span>
@@ -268,7 +219,7 @@
                     <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent pointer-events-none"></div>
 
                     <!-- Room Badge -->
-                    <div class="absolute top-3 left-3 bg-slate-950/75 backdrop-blur-md border border-white/20 text-white text-[11px] font-black px-3 py-1 rounded-full shadow-lg flex items-center gap-1.5 z-20">
+                    <div class="absolute top-3 left-3 bg-slate-950/75 border border-white/20 text-white text-[11px] font-black px-3 py-1 rounded-full shadow-lg flex items-center gap-1.5 z-20">
                         <i data-lucide="key" class="w-3 h-3 text-amber-400"></i>
                         <span>KAMAR <?= e($rNum) ?></span>
                     </div>
@@ -276,12 +227,12 @@
                     <!-- Availability Pill -->
                     <div class="absolute top-3 right-3 z-20">
                         <?php if ($isAvailable): ?>
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/90 backdrop-blur-md text-white border border-emerald-300 shadow-md">
-                                <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/90 text-white border border-emerald-300 shadow-md">
+                                <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
                                 Tersedia
                             </span>
                         <?php else: ?>
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900/80 backdrop-blur-md text-slate-300 border border-white/10 shadow-md">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900/80 text-slate-300 border border-white/10 shadow-md">
                                 <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
                                 Disewa
                             </span>
@@ -290,7 +241,7 @@
 
                     <!-- Room Type & Floor Tag -->
                     <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white z-20">
-                        <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-wider backdrop-blur-md border <?= $badgeStyle ?>">
+                        <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-wider border <?= $badgeStyle ?>">
                             <?= e($typeName) ?>
                         </span>
                         <span class="text-[11px] font-medium text-slate-200 flex items-center gap-1">
@@ -357,7 +308,7 @@
                             <div>
                                 <?php if ($isAvailable): ?>
                                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wide bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-2xs whitespace-nowrap">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                         Tersedia
                                     </span>
                                 <?php else: ?>
@@ -373,25 +324,23 @@
                         <div class="grid grid-cols-2 gap-2">
                             <button type="button" 
                                     onclick="openRoomDetailModal(<?= $room->id ?>)"
-                                    class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200/90 text-slate-700 hover:text-blue-600 font-bold text-xs transition active:scale-95 cursor-pointer shadow-2xs">
-                                <i data-lucide="eye" class="w-3.5 h-3.5 text-blue-600 shrink-0"></i>
+                                    class="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs transition-colors">
+                                <i data-lucide="images" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
                                 <span>Detail</span>
                             </button>
 
                             <?php if ($isAvailable): ?>
                                 <a href="<?= e($bookingUrl) ?>" <?= $targetAttr ?>
-                                   class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl <?= auth_check() && in_array(strtolower(auth_user()['role'] ?? ''), ['owner', 'admin'], true) ? 'bg-gradient-to-r from-blue-600 via-indigo-600 to-teal-500 hover:opacity-95 shadow-blue-500/20' : 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 shadow-emerald-500/20' ?> text-white font-bold text-xs shadow-sm hover:shadow-md transition active:scale-95 whitespace-nowrap">
+                                   class="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition-colors whitespace-nowrap">
                                     <?php if (auth_check() && in_array(strtolower(auth_user()['role'] ?? ''), ['owner', 'admin'], true)): ?>
-                                        <span>Pesan Unit</span>
-                                        <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0"></i>
+                                        <span>Booking</span>
                                     <?php else: ?>
-                                        <i data-lucide="message-circle" class="w-3.5 h-3.5 shrink-0"></i>
+                                        <i data-lucide="message-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
                                         <span>Pesan WA</span>
                                     <?php endif; ?>
                                 </a>
                             <?php else: ?>
-                                <span class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-slate-100 text-slate-400 font-bold text-xs border border-slate-200 cursor-not-allowed">
-                                    <i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i>
+                                <span class="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-slate-100 text-slate-500 font-bold text-xs border border-slate-200 cursor-not-allowed">
                                     <span>Penuh</span>
                                 </span>
                             <?php endif; ?>

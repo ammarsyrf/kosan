@@ -8,7 +8,7 @@
             </a>
             <div class="flex items-center gap-2 mb-1">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200/60">
-                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                     Layanan Pemeliharaan & Tiket
                 </span>
             </div>
@@ -98,10 +98,10 @@
                     </label>
                     <div class="relative">
                         <select name="priority" id="priority" class="w-full appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 pr-10 text-sm font-medium text-slate-800 shadow-xs focus:border-blue-500 focus:outline-hidden focus:ring-3 focus:ring-blue-500/15 transition">
-                            <option value="low">🟢 Rendah (Low) — Kerusakan kecil / tidak mendesak</option>
-                            <option value="medium" selected>🟡 Sedang (Medium) — Memerlukan perbaikan standar</option>
-                            <option value="high">🟠 Tinggi (High) — Mengganggu kenyamanan utama</option>
-                            <option value="urgent">🔴 Mendesak (Urgent) — Kondisi darurat (pipa pecah, korsleting, dll)</option>
+                            <option value="low">Rendah (Low): Kerusakan kecil / tidak mendesak</option>
+                            <option value="medium" selected>Sedang (Medium): Memerlukan perbaikan standar</option>
+                            <option value="high">Tinggi (High): Mengganggu kenyamanan utama</option>
+                            <option value="urgent">Mendesak (Urgent): Kondisi darurat (pipa pecah, korsleting, dll)</option>
                         </select>
                         <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-400">
                             <i data-lucide="chevron-down" class="w-4 h-4"></i>
