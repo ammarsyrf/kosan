@@ -1373,14 +1373,15 @@ if (stage && rooms.length) {
                 }
                 controls.update();
 
-                // Multi-point line-of-sight fade: smoothly fade ANY room, upper floor slab, or roof blocking the selected room
+                // Multi-point line-of-sight fade: active only when zoomed in closer so default hero view stays 100% solid
                 if (!usingCustom && activeSelectedId) {
                     const selEntry = roomEntries.find(e => e.rm.id === activeSelectedId);
                     const blockedRooms = new Set();
                     const blockedSlabs = new Set();
                     let roofBlocked = false;
+                    const isZoomedIn = camera.position.distanceTo(controls.target) < viewMeta.dist * 0.85;
 
-                    if (selEntry && selEntry.body) {
+                    if (isZoomedIn && selEntry && selEntry.body) {
                         selEntry.body.getWorldPosition(selCenter);
                         const probeOffsets = [
                             [0, 0, 0],

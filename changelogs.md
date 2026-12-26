@@ -4,21 +4,27 @@
 
 ---
 
-## Status Terakhir (2026-12-26 20:11)
+## Status Terakhir (2026-12-26 20:13)
 
-- **Branch / Last Commit:** fix multi-point raycast fade + fading slab lantai atas segera di-commit & push (setelah `88047ae`).
+- **Branch / Last Commit:** gate fade hanya saat zoom dekat (`< 0.85 * dist`) segera di-commit & push (setelah `11f20a0`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
 - **Verifikasi Terakhir:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000`, klik **Kamar 101–104** (Lantai 1) atau **201–204** (Lantai 2) lalu putar/zoom: slab lantai atas, kamar penghalang, dan atap ikut memudar stabil tanpa kedip.
+1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000` — tampilan awal default kembali solid penuh, dan fade hanya aktif saat zoom dekat.
 2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 20:13 — Aktifkan sightline fade hanya saat zoom dekat
+- **Perubahan:** Menambahkan syarat `isZoomedIn = camera.position.distanceTo(controls.target) < viewMeta.dist * 0.85` pada multi-point raycast fade di `resources/views/home.php` agar saat halaman pertama dibuka (view default), bangunan **tetap 100% solid**, dan efek tembus penghalang baru aktif saat pengguna sengaja zoom mendekat.
+- **File:** `resources/views/home.php`
+- **Verifikasi:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` **55 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 20:11 — Stabilkan raycast fade (5 titik) & ikut fade slab lantai atas
 - **Perubahan:**
