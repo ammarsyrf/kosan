@@ -4,21 +4,28 @@
 
 ---
 
-## Status Terakhir (2026-12-26 19:48)
+## Status Terakhir (2026-12-26 19:50)
 
-- **Branch / Last Commit:** fix flash kamar terisi di katalog segera di-commit & push (setelah `d2d08db`).
+- **Branch / Last Commit:** fix error Three.js fallback akibat `modulepreload` sebelum `importmap` segera di-commit & push (setelah `e3fa9ce`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
-- **Verifikasi Terakhir:** `php -l resources/views/catalog.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
+- **Verifikasi Terakhir:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Uji refresh `http://localhost:8000/katalog` (pastikan kamar terisi tidak muncul sekilas lalu hilang; ubah filter status ke Semua Status/Terisi untuk memastikannya tetap bisa ditampilkan).
-2. Tunggu konfirmasi eksplisit user sebelum deploy.
+1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000` untuk pastikan 3D kembali tampil normal.
+2. Jika masih muncul fallback, cek pesan error di Console DevTools (`Three.js init failed:`).
+3. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 19:50 — Fix 3D gagal load akibat `<link rel="modulepreload">` sebelum `<script type="importmap">`
+- **Perubahan:** Menghapus 2 tag `<link rel="modulepreload">` yang diletakkan sebelum `<script type="importmap">` di `resources/views/home.php`. Di browser Chromium, `modulepreload` sebelum `importmap` memicu fetch modul sebelum importmap terdaftar sehingga `import('three')` gagal dan memunculkan fallback. `Promise.all(...)` tetap dipertahankan setelah importmap terdaftar.
+- **File:** `resources/views/home.php`
+- **Verifikasi:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` **55 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 19:48 — Fix flash kamar terisi saat refresh `/katalog`
 - **Perubahan:** Karena filter status default `/katalog` adalah `Hanya Tersedia`, PHP sebelumnya tetap merender kartu kamar terisi dalam kondisi terlihat lalu JS `applyCatalogFilters()` menyembunyikannya belakangan (FOUC). Menambahkan `style="<?= $isAvailable ? '' : 'display:none;' ?>"` langsung di `.catalog-card` agar kamar terisi langsung tersembunyi sejak render HTML pertama (tetap muncul jika filter diubah ke Semua Status / Terisi).

@@ -600,8 +600,6 @@ function filterRoomInventory(filter) {
 }
 </script>
 <?php if ($show3d): ?>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js">
 <script>
 window.kost3dConfig = <?= json_encode([
     'layout' => $layout3d,
