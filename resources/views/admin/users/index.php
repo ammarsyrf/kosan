@@ -47,7 +47,7 @@
         <div class="app-surface p-8 text-center text-xs text-slate-600">Belum ada pengguna yang sesuai dengan filter.</div>
     <?php else: ?>
         <!-- Mobile Card List -->
-        <div class="space-y-3 md:hidden">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 xl:hidden">
             <?php foreach ($users as $u): ?>
                 <?php
                 $role = strtolower($u['role_name'] ?? 'tenant');
@@ -86,7 +86,7 @@
         </div>
 
         <!-- Desktop Table -->
-        <div class="hidden md:block app-surface overflow-hidden">
+        <div class="hidden xl:block app-surface overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm">
                     <thead class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600">

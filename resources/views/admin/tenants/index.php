@@ -32,7 +32,7 @@
         </div>
     <?php else: ?>
         <!-- Mobile Card List -->
-        <div class="space-y-3 md:hidden">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 xl:hidden">
             <?php foreach ($tenants as $t): ?>
                 <div class="app-surface p-4 space-y-3">
                     <div class="flex items-start justify-between gap-2">
@@ -75,10 +75,10 @@
         </div>
 
         <!-- Desktop Table -->
-        <div class="hidden md:block app-surface overflow-hidden">
+        <div class="hidden xl:block app-surface overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm">
-                    <thead class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 whitespace-nowrap">
                         <tr>
                             <th class="px-5 py-3">Penghuni</th>
                             <th class="px-5 py-3">Kontak</th>
@@ -90,7 +90,7 @@
                     <tbody class="divide-y divide-slate-100">
                         <?php foreach ($tenants as $t): ?>
                             <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="px-5 py-3.5">
+                                <td class="px-5 py-3.5 whitespace-nowrap">
                                     <div class="font-bold text-slate-900"><?= e($t->name) ?></div>
                                     <div class="text-xs text-slate-600 flex items-center gap-2 mt-0.5 tabular-nums">
                                         <span>NIK: <?= e($t->id_card_number ?: '-') ?></span>
@@ -103,9 +103,9 @@
                                     <div class="text-slate-900 font-medium"><?= e($t->email) ?></div>
                                     <div class="text-slate-600 tabular-nums"><?= e($t->phone ?: '-') ?></div>
                                 </td>
-                                <td class="px-5 py-3.5 text-xs">
+                                <td class="px-5 py-3.5 text-xs whitespace-nowrap">
                                     <?php if ($t->room_number): ?>
-                                        <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 font-bold">Kamar <?= e($t->room_number) ?></span>
+                                        <span class="inline-flex px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200 font-bold whitespace-nowrap">Kamar <?= e($t->room_number) ?></span>
                                     <?php else: ?>
                                         <span class="text-slate-500">Belum ada</span>
                                     <?php endif; ?>

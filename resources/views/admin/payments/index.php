@@ -42,7 +42,7 @@ $statusTabs = [
         <div class="app-surface p-8 text-center text-xs text-slate-600">Tidak ada transaksi pembayaran untuk filter ini.</div>
     <?php else: ?>
         <!-- Mobile Card List -->
-        <div class="space-y-3 md:hidden">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 xl:hidden">
             <?php foreach ($payments as $p): ?>
                 <div class="app-surface p-4 space-y-3">
                     <div class="flex items-start justify-between gap-2">
@@ -71,7 +71,7 @@ $statusTabs = [
         </div>
 
         <!-- Desktop Table -->
-        <div class="hidden md:block app-surface overflow-hidden">
+        <div class="hidden xl:block app-surface overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm">
                     <thead class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600">

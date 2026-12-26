@@ -4,22 +4,27 @@
 
 ---
 
-## Status Terakhir (2026-12-26 20:22)
+## Status Terakhir (2026-12-26 20:23)
 
-- **Branch / Last Commit:** fix layout tabel `/admin/invoices` di setengah layar desktop segera di-commit & push (setelah `e0ae4d0`).
+- **Branch / Last Commit:** seragamkan breakpoint tabel `xl` di 8 halaman admin lainnya segera di-commit & push (setelah `b6b5596`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
-- **Verifikasi Terakhir:** `php -l resources/views/admin/invoices/index.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
+- **Verifikasi Terakhir:** `php -l` bersih di 8 file admin view; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Cek `/admin/invoices` di setengah layar desktop & layar penuh (tombol Cetak & CSV tidak terpotong lagi, badge `Partially paid` tidak wrap).
-2. Jika masih ada halaman admin lain yang wrap/kepotong di setengah layar, terapkan pola `xl:hidden` / `hidden xl:block` + `whitespace-nowrap`.
-3. Tunggu konfirmasi eksplisit user sebelum deploy.
+1. Cek `/admin/tenants`, `/admin/bookings`, `/admin/contracts`, `/admin/payments`, `/admin/expenses`, `/admin/maintenance`, `/admin/notifications`, dan `/admin/users` di setengah layar desktop & mobile.
+2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 20:23 — Seragamkan breakpoint kartu/tabel `xl` di 8 halaman admin
+- **Perubahan:** Memindahkan semua tabel admin yang masih pakai `md:hidden` / `hidden md:block` ke `grid grid-cols-1 sm:grid-cols-2 gap-3 xl:hidden` & `hidden xl:block`, plus `whitespace-nowrap` pada header/nama/badge `Kamar` di `tenants/index.php` agar tidak wrap/sempit di setengah layar desktop.
+- **File:** `resources/views/admin/{bookings,contracts,expenses,maintenance,notifications,payments,tenants,users}/index.php`
+- **Verifikasi:** `php -l` bersih di kedelapan file; `php tests/test_all_routes.php` **55 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 20:22 — Fix tabel `/admin/invoices` wrap & kepotong di setengah layar desktop
 - **Perubahan:** Memindahkan breakpoint kartu/tabel di `resources/views/admin/invoices/index.php` dari `md` ke `xl` (`grid-cols-1 sm:grid-cols-2 xl:hidden` & `hidden xl:block`) dan menambahkan `whitespace-nowrap` pada header, nama penyewa, & badge status agar tidak ada teks patah 2-3 baris atau tombol Cetak/CSV terpotong.
