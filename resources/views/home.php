@@ -718,12 +718,12 @@ if (stage && rooms.length) {
                 concreteDark: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.85, metalness: 0.05 }),
                 paver: new THREE.MeshStandardMaterial({ color: 0xbcb8b1, roughness: 0.92 }),
                 grass: new THREE.MeshStandardMaterial({ color: 0x5c8d58, roughness: 0.95 }),
-                wall: new THREE.MeshStandardMaterial({ color: 0xf5f2eb, roughness: 0.86, metalness: 0.01, transparent: true, opacity: 1 }),
+                wall: new THREE.MeshStandardMaterial({ color: 0xf5f2eb, roughness: 0.86, metalness: 0.01 }),
                 wood: new THREE.MeshStandardMaterial({ color: 0x8b5a2b, roughness: 0.72 }),
-                roofWood: new THREE.MeshStandardMaterial({ color: 0x8b5a2b, roughness: 0.72, transparent: true, opacity: 1 }),
+                roofWood: new THREE.MeshStandardMaterial({ color: 0x8b5a2b, roughness: 0.72 }),
                 woodLight: new THREE.MeshStandardMaterial({ color: 0xb07d4b, roughness: 0.74 }),
                 steel: new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.4, metalness: 0.65 }),
-                roof: new THREE.MeshStandardMaterial({ color: 0x263344, roughness: 0.58, metalness: 0.28, transparent: true, opacity: 1 }),
+                roof: new THREE.MeshStandardMaterial({ color: 0x263344, roughness: 0.58, metalness: 0.28 }),
                 glassRail: new THREE.MeshStandardMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.36, roughness: 0.12, metalness: 0.08 }),
                 acBox: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.5, metalness: 0.1 }),
                 acGrille: new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7 }),
@@ -787,8 +787,7 @@ if (stage && rooms.length) {
                 g.position.set(x, yBase, z);
                 g.rotation.y = rotY;
 
-                const bodyMat = mat.wall.clone();
-                const body = box(roomW, roomH, roomD, bodyMat, 0, roomH / 2, 0);
+                const body = box(roomW, roomH, roomD, mat.wall, 0, roomH / 2, 0);
                 body.userData.roomId = rm.id;
                 g.add(body);
                 pickTargets.push(body);
@@ -841,7 +840,7 @@ if (stage && rooms.length) {
                 g.add(labelObj.sprite);
 
                 parentGroup.add(g);
-                roomEntries.push({ rm, group: g, bodyMat, statusMat, hlGroup, labelObj });
+                roomEntries.push({ rm, group: g, statusMat, hlGroup, labelObj });
             }
 
             // Compute room coordinates for any preset & room count
@@ -1326,32 +1325,6 @@ if (stage && rooms.length) {
                     }
                 }
                 controls.update();
-
-                // Targeted X-Ray: keep SELECTED room solid, fade blocking rooms & roof on zoom
-                if (!usingCustom) {
-                    const camDist = camera.position.distanceTo(controls.target);
-                    const xrayStart = viewMeta.dist * 0.76;
-                    const xrayFull = viewMeta.dist * 0.42;
-                    const t = Math.max(0, Math.min(1, (xrayStart - camDist) / Math.max(0.01, xrayStart - xrayFull)));
-                    const otherOp = 1 - t * 0.82;
-                    const roofOp = 1 - t * 0.86;
-
-                    roomEntries.forEach(entry => {
-                        if (!entry.bodyMat) return;
-                        const targetOp = entry.rm.id === activeSelectedId ? 1 : otherOp;
-                        if (Math.abs(entry.bodyMat.opacity - targetOp) > 0.005) {
-                            entry.bodyMat.opacity = targetOp;
-                            entry.bodyMat.depthWrite = targetOp > 0.85;
-                        }
-                    });
-                    if (Math.abs(mat.roof.opacity - roofOp) > 0.005) {
-                        mat.roof.opacity = roofOp;
-                        mat.roof.depthWrite = roofOp > 0.85;
-                        mat.roofWood.opacity = roofOp;
-                        mat.roofWood.depthWrite = roofOp > 0.85;
-                    }
-                }
-
                 renderer.render(scene, camera);
             }
             animate();
