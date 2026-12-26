@@ -891,7 +891,7 @@ if (stage && rooms.length) {
                     const backRightEdge = startX + (mainCount - 1) * stepX + roomW / 2;
                     const backFrontEdge = backZ + roomD / 2;
                     const wingX = backRightEdge - roomD / 2;
-                    const wingStartZ = backFrontEdge + 0.55 + roomW / 2;
+                    const wingStartZ = backFrontEdge + 0.08 + roomW / 2;
                     for (let j = 0; j < wingCount; j++) {
                         slots.push({ x: wingX, z: wingStartZ + j * stepX, rotY: -Math.PI / 2 });
                     }
@@ -906,9 +906,9 @@ if (stage && rooms.length) {
                         slots.push({ x: startX + i * stepX, z: backZ, rotY: 0 });
                     }
                     // Inner courtyard width guarantees left & right wings never collide with each other or back wing
-                    const courtyardW = Math.max(backCount * stepX + 0.2, 4.0);
+                    const courtyardW = Math.max(backCount * stepX + 0.08, 3.4);
                     const backFrontEdge = backZ + roomD / 2;
-                    const wingStartZ = backFrontEdge + 0.55 + roomW / 2;
+                    const wingStartZ = backFrontEdge + 0.08 + roomW / 2;
                     const lx = -courtyardW / 2 - roomD / 2;
                     const rx = courtyardW / 2 + roomD / 2;
                     for (let j = 0; j < leftCount; j++) {

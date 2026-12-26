@@ -4,21 +4,27 @@
 
 ---
 
-## Status Terakhir (2026-12-26 20:16)
+## Status Terakhir (2026-12-26 20:18)
 
-- **Branch / Last Commit:** fix posisi sayap `u_shape` & `l_shape` agar tidak bertabrakan segera di-commit & push (setelah `f6742f9`).
+- **Branch / Last Commit:** rapatkan celah sudut `u_shape` & `l_shape` segera di-commit & push (setelah `2f949a0`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
 - **Verifikasi Terakhir:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000` dengan preset **Bentuk U** (dan coba **Bentuk L**) untuk memastikan sayap kiri/kanan tidak bertabrakan dan halaman tengah terlihat rapi.
+1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000` untuk cek sudut preset **Bentuk U** & **Bentuk L** sudah rapat tanpa celah lebar.
 2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 20:18 — Rapatkan gap sudut `u_shape` & `l_shape`
+- **Perubahan:** Mengurangi jarak sudut antara baris belakang dan sayap samping dari `0.55` menjadi `0.08` (sejajar celah antar kamar normal) dan menyesuaikan `courtyardW = Math.max(backCount * stepX + 0.08, 3.4)` sehingga sudut bangunan L dan U menyatu rapat tanpa gap renggang.
+- **File:** `resources/views/home.php`
+- **Verifikasi:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` **55 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 20:16 — Fix tabrakan kamar pada preset `u_shape` & `l_shape`
 - **Perubahan:** Menghitung ulang koordinat sayap kiri/kanan pada `u_shape` dan sayap kanan pada `l_shape` berdasarkan dimensi aktual setelah rotasi `±90°` (`roomD` di sumbu X, `roomW` di sumbu Z) dengan `courtyardW = Math.max(backCount * stepX + 0.2, 4.0)` serta jarak bersih `0.55` dari muka belakang — mencegah kamar saling menembus/tumpang tindih pada berapa pun jumlah kamar.
