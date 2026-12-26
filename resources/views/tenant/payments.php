@@ -176,7 +176,7 @@
                                    id="amount" 
                                    required 
                                    class="w-full rounded-xl border border-slate-300 py-2.5 pl-14 pr-3.5 text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-hidden focus:ring-3 focus:ring-blue-500/15 transition" 
-                                   placeholder="Contoh: 1500000">
+                                   placeholder="Masukkan nominal transfer">
                         </div>
                         <p class="text-[11px] text-slate-500 mt-1.5 flex items-center gap-1" id="amount-helper">
                             <i data-lucide="info" class="w-3 h-3 text-slate-400"></i>
@@ -345,18 +345,23 @@ document.addEventListener('DOMContentLoaded', function() {
     const amountInput = document.getElementById('amount');
 
     if (invoiceSelect) {
-        invoiceSelect.addEventListener('change', function() {
-            const selected = this.options[this.selectedIndex];
+        function syncSelectedInvoice() {
+            const selected = invoiceSelect.options[invoiceSelect.selectedIndex];
+            if (!selected) return;
             const balance = selected.getAttribute('data-balance');
             const formatted = selected.getAttribute('data-balance-formatted');
 
             if (balance && parseFloat(balance) > 0) {
                 invoiceCallout.classList.remove('hidden');
                 invoiceCalloutBalance.textContent = formatted;
+                amountInput.placeholder = 'Contoh: ' + Math.round(parseFloat(balance));
+                amountInput.value = balance;
             } else {
                 invoiceCallout.classList.add('hidden');
             }
-        });
+        }
+        invoiceSelect.addEventListener('change', syncSelectedInvoice);
+        syncSelectedInvoice();
 
         if (btnAutofill) {
             btnAutofill.addEventListener('click', function() {

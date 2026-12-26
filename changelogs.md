@@ -4,21 +4,28 @@
 
 ---
 
-## Status Terakhir (2026-12-26 20:43)
+## Status Terakhir (2026-12-26 20:45)
 
-- **Branch / Last Commit:** rapikan dropdown pilih tagihan `/tenant/payment` segera di-commit & push (setelah `189f414`).
+- **Branch / Last Commit:** auto-sync nominal & callout `/tenant/payment` segera di-commit & push (setelah `ba2c7d1`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
 - **Verifikasi Terakhir:** `php -l resources/views/tenant/payments.php` bersih; `php tests/test_all_routes.php` -> **57 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Cek `/tenant/payment` dengan akun penghuni (dropdown urut dari bulan paling awal belum dibayar, label bahasa Indonesia rapi tanpa kode `#INV/...` yang membingungkan).
-2. Tunggu konfirmasi eksplisit user sebelum deploy.
+1. Cek `/tenant/payment`: saat halaman dibuka atau bulan diganti, nominal & callout langsung mengikuti sisa tagihan bulan terpilih (tidak tampil `Contoh: 1500000` statis lagi).
+2. Tunggu keputusan user soal opsi **Auto-Perpanjang Bulanan (open-ended)** di `/tenant/extension`.
+3. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 20:45 — Auto-sync nominal & hapus placeholder statis `1500000` di `/tenant/payment`
+- **Perubahan:** Menghapus placeholder hardcoded `Contoh: 1500000` yang bikin bingung saat memilih tagihan `Rp 1.000.000`. Menambahkan `syncSelectedInvoice()` yang langsung berjalan saat halaman dimuat dan setiap kali dropdown bulan diubah, sehingga `#invoice-callout`, `amount.value`, dan `amount.placeholder` otomatis mengikuti sisa tagihan bulan yang dipilih.
+- **File:** `resources/views/tenant/payments.php`
+- **Verifikasi:** `php -l resources/views/tenant/payments.php` bersih; `php tests/test_all_routes.php` **57 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 20:43 — Rapikan dropdown pilih tagihan di `/tenant/payment`
 - **Perubahan:**
