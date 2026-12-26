@@ -4,21 +4,30 @@
 
 ---
 
-## Status Terakhir (2026-12-26 20:36)
+## Status Terakhir (2026-12-26 20:43)
 
-- **Branch / Last Commit:** rapikan layout `/admin/settings` segera di-commit & push (setelah `2d6b56e`).
+- **Branch / Last Commit:** rapikan dropdown pilih tagihan `/tenant/payment` segera di-commit & push (setelah `189f414`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
-- **Verifikasi Terakhir:** `php -l resources/views/admin/settings/index.php` bersih; `php tests/test_all_routes.php` -> **57 Passed, 0 Failed**.
+- **Verifikasi Terakhir:** `php -l resources/views/tenant/payments.php` bersih; `php tests/test_all_routes.php` -> **57 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Cek `/admin/settings` di setengah layar desktop & mobile (tombol header rapi, anchor chips sticky saat scroll, form 3 langkah & 6 aturan lega).
+1. Cek `/tenant/payment` dengan akun penghuni (dropdown urut dari bulan paling awal belum dibayar, label bahasa Indonesia rapi tanpa kode `#INV/...` yang membingungkan).
 2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 20:43 — Rapikan dropdown pilih tagihan di `/tenant/payment`
+- **Perubahan:**
+  - Mengurutkan tagihan belum lunas secara kronologis (`period_start` naik) dari bulan paling awal yang belum dibayar.
+  - Mengganti label `#INV/... - Periode YYYY-MM-DD - Sisa Tagihan:` dan placeholder `-- Pilih Tagihan Belum Lunas --` menjadi format ramah penghuni: `Januari 2027 (Sisa tagihan) · Rp 1.000.000` / `(Bulan ini)` / `(Belum dibayar)`.
+  - Otomatis memilih bulan paling awal yang belum dibayar (`selected` pada index 0) + keterangan singkat di bawah dropdown.
+- **File:** `resources/views/tenant/payments.php`
+- **Verifikasi:** `php -l resources/views/tenant/payments.php` bersih; `php tests/test_all_routes.php` **57 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 20:36 — Rapikan layout & navigasi `/admin/settings`
 - **Perubahan:**

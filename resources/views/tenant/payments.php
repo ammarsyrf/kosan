@@ -105,16 +105,33 @@
                             </div>
                         </div>
                     <?php else: ?>
+                        <?php
+                        $sortedInvoices = array_values($invoices);
+                        usort($sortedInvoices, fn($a, $b) => strcmp((string)$a->period_start, (string)$b->period_start));
+                        $indoMonths = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+                        $currentYm = date('Y-m');
+                        ?>
                         <div class="relative">
-                            <select name="invoice_id" id="invoice_id" required class="w-full appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 pr-10 text-sm font-medium text-slate-800 shadow-xs focus:border-blue-500 focus:outline-hidden focus:ring-3 focus:ring-blue-500/15 transition">
-                                <option value="" data-balance="" data-number="" data-period="">-- Pilih Tagihan Belum Lunas --</option>
-                                <?php foreach ($invoices as $inv): ?>
-                                    <option value="<?= (int)$inv->id ?>" 
+                            <select name="invoice_id" id="invoice_id" required class="w-full min-h-[48px] appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 pr-10 text-sm font-medium text-slate-800 shadow-xs focus:border-blue-500 focus:outline-hidden focus:ring-3 focus:ring-blue-500/15 transition">
+                                <?php foreach ($sortedInvoices as $idx => $inv):
+                                    $ts = strtotime((string)$inv->period_start);
+                                    $monthLabel = $ts ? ($indoMonths[(int)date('n', $ts)] . ' ' . date('Y', $ts)) : (string)$inv->period_start;
+                                    $invYm = $ts ? date('Y-m', $ts) : '';
+                                    if ($invYm === $currentYm) {
+                                        $tagLabel = 'Bulan ini';
+                                    } elseif (($inv->status ?? '') === 'partially_paid') {
+                                        $tagLabel = 'Sisa tagihan';
+                                    } else {
+                                        $tagLabel = 'Belum dibayar';
+                                    }
+                                ?>
+                                    <option value="<?= (int)$inv->id ?>"
+                                            <?= $idx === 0 ? 'selected' : '' ?>
                                             data-balance="<?= (float)$inv->balance ?>"
                                             data-balance-formatted="<?= $inv->formattedBalance() ?>"
                                             data-number="<?= e($inv->invoice_number) ?>"
                                             data-period="<?= e($inv->period_start) ?>">
-                                        #<?= e($inv->invoice_number) ?> - Periode <?= e($inv->period_start) ?> &bull; Sisa Tagihan: <?= $inv->formattedBalance() ?>
+                                        <?= e($monthLabel) ?> (<?= e($tagLabel) ?>) &middot; <?= $inv->formattedBalance() ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
@@ -122,6 +139,7 @@
                                 <i data-lucide="chevron-down" class="w-4 h-4"></i>
                             </div>
                         </div>
+                        <p class="mt-1.5 text-[11px] text-slate-500">Diurutkan dari bulan paling awal yang belum dibayar agar tidak salah pilih periode.</p>
 
                         <!-- Dynamic Invoice Callout on Selection -->
                         <div id="invoice-callout" class="hidden mt-3 p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/70 flex items-center justify-between gap-3 animate-in fade-in duration-200">
