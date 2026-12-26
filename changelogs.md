@@ -4,22 +4,28 @@
 
 ---
 
-## Status Terakhir (2026-12-26 21:14)
+## Status Terakhir (2026-12-26 21:16)
 
-- **Branch / Last Commit:** sidebar desktop collapsible via burger icon untuk semua role segera di-commit & push (setelah `b478434`).
+- **Branch / Last Commit:** sidebar desktop minimize diubah ke mode icon rail (`72px`) segera di-commit & push (setelah `c0f9f1b`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
 - **Verifikasi Terakhir:** `php -l resources/views/layouts/main.php` bersih; `php tests/test_all_routes.php` -> **57 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user (**PENTING saat deploy:** jalankan `database/migrations/2026_12_26_add_expires_at_to_announcements.sql` di DB produksi).
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Uji klik burger icon di desktop & mobile pada role `owner`, `admin`, dan `tenant` (status collapse tersimpan di `localStorage`).
+1. Refresh & klik burger icon di desktop pada role `owner`, `admin`, dan `tenant` untuk cek mode icon rail (`4.5rem`) + tooltip hover.
 2. Saat deploy produksi, jalankan migrasi `database/migrations/2026_12_26_add_expires_at_to_announcements.sql`.
 3. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 21:16 — Ubah sidebar minimize desktop ke mode icon-rail (`4.5rem`)
+- **Perubahan:** Mengubah perilaku `body.sidebar-collapsed` di desktop (`>= 1024px`) dari sembunyi total (`translateX(-100%)`) menjadi **icon-rail mini `4.5rem` (`72px`)** — logo inisial di tengah, label & teks menu disembunyikan, ikon menu terpusat dengan tooltip `title` otomatis saat hover, serta footer avatar + tombol logout tersusun vertikal rapi.
+- **File:** `resources/views/layouts/main.php`
+- **Verifikasi:** `php -l resources/views/layouts/main.php` bersih; `php tests/test_all_routes.php` **57 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 21:14 — Buat sidebar bisa minimize via burger icon untuk semua halaman & role
 - **Perubahan:** Tombol burger `#open-sidebar-btn` di `resources/views/layouts/main.php` kini tampil di semua ukuran layar (menghapus `lg:hidden`). Pada desktop (`>= 1024px`), klik burger men-toggle class `body.sidebar-collapsed` yang menyembunyikan `#app-sidebar` dan memperlebar `#app-shell` penuh (`padding-left: 0`), tersimpan di `localStorage` (`kz_sidebar_collapsed`). Pada mobile tetap membuka/menutup drawer overlay seperti biasa.

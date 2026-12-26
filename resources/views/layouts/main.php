@@ -128,11 +128,40 @@
             100% { background-position: 200% 0; }
         }
         @media (min-width: 1024px) {
+            #app-sidebar {
+                transition: width 200ms ease-out, transform 200ms ease-out;
+            }
             body.sidebar-collapsed #app-sidebar {
-                transform: translateX(-100%) !important;
+                width: 4.5rem !important;
+                transform: translateX(0) !important;
             }
             body.sidebar-collapsed #app-shell {
-                padding-left: 0 !important;
+                padding-left: 4.5rem !important;
+            }
+            body.sidebar-collapsed #app-sidebar .sidebar-brand-text,
+            body.sidebar-collapsed #app-sidebar nav > div > div:first-child,
+            body.sidebar-collapsed #app-sidebar nav a span,
+            body.sidebar-collapsed #app-sidebar .sidebar-user-text {
+                display: none !important;
+            }
+            body.sidebar-collapsed #app-sidebar .h-16 {
+                justify-content: center;
+                padding-left: 0;
+                padding-right: 0;
+            }
+            body.sidebar-collapsed #app-sidebar nav {
+                padding-left: 0.5rem;
+                padding-right: 0.5rem;
+            }
+            body.sidebar-collapsed #app-sidebar nav a {
+                justify-content: center;
+                padding-left: 0;
+                padding-right: 0;
+            }
+            body.sidebar-collapsed #app-sidebar .sidebar-footer-card {
+                flex-direction: column;
+                padding: 0.375rem;
+                gap: 0.25rem;
             }
         }
     </style>
@@ -186,7 +215,7 @@
                         <span class="w-9 h-9 rounded-lg bg-brand-primary text-white flex items-center justify-center font-extrabold text-sm shrink-0">
                             <?= e(strtoupper(substr(preg_replace('/[^A-Za-z]/', '', $bizName) ?: 'KZ', 0, 2))) ?>
                         </span>
-                        <span class="min-w-0">
+                        <span class="sidebar-brand-text min-w-0">
                             <span class="block font-bold text-white text-sm leading-tight truncate"><?= e($bizName) ?></span>
                             <span class="block text-[11px] font-medium text-slate-400 uppercase tracking-wide"><?= e($role) ?></span>
                         </span>
@@ -314,12 +343,12 @@
             </div>
 
             <div class="p-3 border-t border-slate-800">
-                <div class="p-2 rounded-xl bg-slate-800/80 flex items-center justify-between gap-2">
+                <div class="sidebar-footer-card p-2 rounded-xl bg-slate-800/80 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
                         <span class="w-9 h-9 rounded-lg bg-brand-primary text-white font-bold text-xs flex items-center justify-center shrink-0">
                             <?= strtoupper(substr($u['name'] ?? $u['email'] ?? 'U', 0, 1)) ?>
                         </span>
-                        <div class="min-w-0">
+                        <div class="sidebar-user-text min-w-0">
                             <div class="text-xs font-semibold text-white truncate"><?= e($u['name'] ?? $u['email']) ?></div>
                             <div class="text-[11px] text-slate-400 uppercase"><?= e($role) ?></div>
                         </div>
@@ -525,7 +554,9 @@
             if (closeBtn) closeBtn.addEventListener('click', () => toggleSidebar(false));
             if (backdrop) backdrop.addEventListener('click', () => toggleSidebar(false));
             if (sidebar) {
-                sidebar.querySelectorAll('a').forEach(link => {
+                sidebar.querySelectorAll('nav a').forEach(link => {
+                    const label = link.querySelector('span')?.textContent?.trim();
+                    if (label && !link.getAttribute('title')) link.setAttribute('title', label);
                     link.addEventListener('click', () => {
                         if (window.innerWidth < 1024) toggleSidebar(false);
                     });
