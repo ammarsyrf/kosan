@@ -163,10 +163,15 @@
                 padding: 0.375rem;
                 gap: 0.25rem;
             }
+            body.no-sidebar-transition #app-sidebar,
+            body.no-sidebar-transition #app-shell {
+                transition: none !important;
+            }
         }
     </style>
 </head>
 <body class="min-h-full flex flex-col text-slate-900 antialiased bg-slate-50 selection:bg-brand-primary selection:text-white">
+    <script>try{if(localStorage.getItem('kz_sidebar_collapsed')==='1'){document.body.classList.add('sidebar-collapsed','no-sidebar-transition');}}catch(e){}</script>
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-slate-900 focus:text-white focus:text-sm focus:font-semibold">
         Lewati ke konten utama
     </a>
@@ -518,12 +523,8 @@
             const backdrop = document.getElementById('sidebar-backdrop');
             let lastTrigger = null;
 
-            // Restore desktop sidebar collapse preference across all pages & roles
-            try {
-                if (localStorage.getItem('kz_sidebar_collapsed') === '1') {
-                    document.body.classList.add('sidebar-collapsed');
-                }
-            } catch (e) {}
+            // State was applied synchronously on <body> before paint; re-enable smooth transitions for manual toggles
+            requestAnimationFrame(() => document.body.classList.remove('no-sidebar-transition'));
 
             function syncDesktopBurgerAria() {
                 if (!openBtn || window.innerWidth < 1024) return;

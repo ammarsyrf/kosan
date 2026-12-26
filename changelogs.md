@@ -4,22 +4,28 @@
 
 ---
 
-## Status Terakhir (2026-12-26 21:16)
+## Status Terakhir (2026-12-26 21:18)
 
-- **Branch / Last Commit:** sidebar desktop minimize diubah ke mode icon rail (`72px`) segera di-commit & push (setelah `c0f9f1b`).
+- **Branch / Last Commit:** fix jump sidebar icon-rail saat pindah halaman segera di-commit & push (setelah `e4e62b2`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
 - **Verifikasi Terakhir:** `php -l resources/views/layouts/main.php` bersih; `php tests/test_all_routes.php` -> **57 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user (**PENTING saat deploy:** jalankan `database/migrations/2026_12_26_add_expires_at_to_announcements.sql` di DB produksi).
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Refresh & klik burger icon di desktop pada role `owner`, `admin`, dan `tenant` untuk cek mode icon rail (`4.5rem`) + tooltip hover.
+1. Hard refresh (`Ctrl+Shift+R`) dan klik pindah-pindah ikon di mode sidebar mini: tidak boleh ada kedip/jump lebar `256px → 72px` lagi.
 2. Saat deploy produksi, jalankan migrasi `database/migrations/2026_12_26_add_expires_at_to_announcements.sql`.
 3. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 21:18 — Hilangkan jump sidebar icon-rail saat navigasi antar halaman
+- **Perubahan:** Memindahkan pemulihan `localStorage.getItem('kz_sidebar_collapsed')` dari `DOMContentLoaded` ke script sinkron tepat setelah tag `<body>` (sebelum `#app-sidebar` dirender) dengan class `no-sidebar-transition` yang dicabut di `requestAnimationFrame`. Navigasi antar halaman langsung ter-render di lebar `72px` tanpa kedip/animasi lompat; klik burger manual tetap animasi halus.
+- **File:** `resources/views/layouts/main.php`
+- **Verifikasi:** `php -l resources/views/layouts/main.php` bersih; `php tests/test_all_routes.php` **57 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 21:16 — Ubah sidebar minimize desktop ke mode icon-rail (`4.5rem`)
 - **Perubahan:** Mengubah perilaku `body.sidebar-collapsed` di desktop (`>= 1024px`) dari sembunyi total (`translateX(-100%)`) menjadi **icon-rail mini `4.5rem` (`72px`)** — logo inisial di tengah, label & teks menu disembunyikan, ikon menu terpusat dengan tooltip `title` otomatis saat hover, serta footer avatar + tombol logout tersusun vertikal rapi.
