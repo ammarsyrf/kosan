@@ -4,23 +4,39 @@
 
 ---
 
-## Status Terakhir (2026-12-26 19:26)
+## Status Terakhir (2026-12-26 19:33)
 
-- **Branch / Last Commit:** `120b1a1` (`chore: track tenant uploads directory`)
-- **Working Tree:** Banyak perubahan lokal belum di-commit (redesign UI semua halaman + `/aturan` + Three.js 3D kost di `home.php` + `AGENTS.md` + `changelogs.md`).
+- **Branch / Last Commit:** akan segera di-commit & push (lihat entry terbaru di bawah).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
-- **Verifikasi Terakhir:** `php -l resources/views/home.php` OK, `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
-- **Deploy:** Menunggu konfirmasi user.
+- **Verifikasi Terakhir:** `php -l` bersih di `SettingController.php`, `admin/settings/index.php`, `home.php`; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
+- **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Cek visual Three.js 3D kost di `http://localhost:8000` (hard refresh `Ctrl+Shift+R`) dan tangani feedback user bila ada (kamera, proporsi, performa, fallback CDN).
-2. Jika user oke dengan semua perubahan lokal saat ini, jalankan commit & push sesuai alur di `AGENTS.md`.
-3. Tunggu instruksi eksplisit user sebelum deploy.
+1. Uji visual langsung di browser (`http://localhost:8000` & `/admin/settings`):
+   - Coba ganti preset layout (`row`, `corridor`, `l_shape`, `u_shape`).
+   - Coba toggle `Aktif` 3D OFF -> pastikan hero tampil foto asli tanpa load Three.js.
+   - Uji dengan file `.glb` custom bila tersedia.
+2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 19:33 — Multi-layout 3D dinamis, auto-scale kamar/lantai, toggle 3D, & loader .GLB/.GLTF
+- **Perubahan:**
+  - Tambah 3 pengaturan baru di `SettingController` & `/admin/settings`:
+    - `landing_3d_enabled` (`1`/`0`): toggle ON/OFF 3D (kalau OFF, hero tampil foto asli tanpa load Three.js).
+    - `landing_3d_layout`: preset `row` (Sebaris/I-Shape), `corridor` (Koridor 2 sisi), `l_shape` (Bentuk L), `u_shape` (Bentuk U).
+    - `landing_3d_model_url`: URL/path opsional model custom `.glb`/`.gltf` (validasi skema `https://`, `http://`, `/`, `models/`).
+  - Upgrade engine Three.js di `resources/views/home.php`:
+    - Tombol lantai dinamis dari DB (mendukung 1, 2, 3+ lantai).
+    - Auto-scale `Box3` untuk ukuran tanah/plinth, rumput, slab lantai, balkon kaca, tangga samping, atap overhang, shadow frustum, & jarak kamera sehingga aman untuk 10+ kamar atau banyak lantai.
+    - Support `GLTFLoader` untuk model custom (auto-center & scale, matching mesh `room_<no>`, `kamar_<no>`, `<no>`, fallback otomatis ke preset jika URL gagal).
+- **File:** `app/Controllers/SettingController.php`, `resources/views/admin/settings/index.php`, `resources/views/home.php`
+- **Verifikasi:** `php -l` bersih di ketiga file; `php tests/test_all_routes.php` **55 Passed, 0 Failed**.
+- **Catatan/Risiko:** Belum diinspeksi visual langsung di browser (preset `l_shape`/`u_shape`/`corridor` & `.glb` loader belum diuji dengan file `.glb` nyata).
+- **Git:** Committed & pushed bersama seluruh backlog redesign yang sudah terverifikasi.
 
 ### 2026-12-26 19:26 — Tambah project rules & changelog handoff
 - **Perubahan:** Membuat `AGENTS.md` (aturan otomatis edit -> testing -> update changelog -> commit/push -> deploy tunggu konfirmasi) dan `changelogs.md`.

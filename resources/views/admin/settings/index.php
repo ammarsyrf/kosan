@@ -117,6 +117,48 @@
                     placeholder="Contoh: Platform operasional kos lengkap: otomatisasi tagihan WhatsApp, pemantauan hunian terintegrasi, dan portal mandiri bagi seluruh penghuni."
                     class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none transition"><?= e($settings['landing_hero_subtitle'] ?? 'Platform operasional kos lengkap: otomatisasi tagihan WhatsApp Fonnte, pemantauan hunian terintegrasi, pembukuan arus kas bersih, serta portal mandiri bagi seluruh penghuni.') ?></textarea>
             </div>
+
+            <div class="pt-4 border-t border-slate-100 space-y-4">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">Tampilan 3D Bangunan Kost</h3>
+                        <p class="text-xs text-slate-600 mt-0.5">Jumlah kamar dan lantai otomatis mengikuti data kamar di database. Matikan jika ingin memakai foto asli.</p>
+                    </div>
+                    <label class="inline-flex items-center gap-2 shrink-0 min-h-[44px] px-3 rounded-xl bg-slate-50 border border-slate-300 cursor-pointer select-none">
+                        <input type="hidden" name="landing_3d_enabled" value="0">
+                        <input type="checkbox" name="landing_3d_enabled" value="1"
+                            <?= ($settings['landing_3d_enabled'] ?? '1') === '1' ? 'checked' : '' ?>
+                            class="w-4 h-4 rounded border-slate-300 text-brand-primary focus:ring-blue-500">
+                        <span class="text-xs font-bold text-slate-800">Aktif</span>
+                    </label>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="landing_3d_layout" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                            Preset Bentuk Bangunan
+                        </label>
+                        <?php $curLayout = $settings['landing_3d_layout'] ?? 'row'; ?>
+                        <select id="landing_3d_layout" name="landing_3d_layout"
+                            class="w-full min-h-[44px] px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <option value="row" <?= $curLayout === 'row' ? 'selected' : '' ?>>Sebaris (I-Shape)</option>
+                            <option value="corridor" <?= $curLayout === 'corridor' ? 'selected' : '' ?>>Koridor 2 Sisi (Depan & Belakang)</option>
+                            <option value="l_shape" <?= $curLayout === 'l_shape' ? 'selected' : '' ?>>Bentuk L (L-Shape)</option>
+                            <option value="u_shape" <?= $curLayout === 'u_shape' ? 'selected' : '' ?>>Bentuk U (Halaman Tengah)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="landing_3d_model_url" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                            URL Model Custom .GLB/.GLTF (Opsional)
+                        </label>
+                        <input type="text" id="landing_3d_model_url" name="landing_3d_model_url"
+                            value="<?= e($settings['landing_3d_model_url'] ?? '') ?>"
+                            placeholder="Contoh: /models/kost.glb atau https://..."
+                            class="w-full min-h-[44px] px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <p class="mt-1 text-[11px] text-slate-500">Opsional untuk klien custom: namai mesh kamar <code class="font-mono text-slate-700">room_101</code>, <code class="font-mono text-slate-700">room_102</code> dst. Kosongkan untuk auto-generate dari preset.</p>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- SECTION 3: ALUR RESERVASI (3 LANGKAH) -->

@@ -38,6 +38,9 @@ class SettingController extends Controller
             'landing_hero_badge' => ['group' => 'landing', 'desc' => 'Teks Badge Hero Beranda'],
             'landing_hero_title' => ['group' => 'landing', 'desc' => 'Judul Headline Utama Hero'],
             'landing_hero_subtitle' => ['group' => 'landing', 'desc' => 'Deskripsi / Subtitle Hero Beranda'],
+            'landing_3d_enabled' => ['group' => 'landing', 'desc' => 'Aktifkan Model 3D di Beranda (1/0)'],
+            'landing_3d_layout' => ['group' => 'landing', 'desc' => 'Preset Bentuk Bangunan 3D (row/corridor/l_shape/u_shape)'],
+            'landing_3d_model_url' => ['group' => 'landing', 'desc' => 'URL Model 3D Custom .GLB/.GLTF (Opsional)'],
 
             // Alur Reservasi (3 Langkah)
             'landing_steps_title' => ['group' => 'landing', 'desc' => 'Judul Alur Reservasi'],
@@ -93,6 +96,15 @@ class SettingController extends Controller
 
             foreach ($keys as $k => $meta) {
                 $val = trim((string)$request->post($k, ''));
+                if ($k === 'landing_3d_enabled') {
+                    $val = $val === '1' ? '1' : '0';
+                } elseif ($k === 'landing_3d_layout') {
+                    $val = in_array($val, ['row', 'corridor', 'l_shape', 'u_shape'], true) ? $val : 'row';
+                } elseif ($k === 'landing_3d_model_url' && $val !== '') {
+                    if (!preg_match('#^(https?://|/|models/)#i', $val)) {
+                        $val = '';
+                    }
+                }
                 $stmt->execute([
                     'key' => $k,
                     'value' => $val,
