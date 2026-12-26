@@ -4,21 +4,27 @@
 
 ---
 
-## Status Terakhir (2026-12-26 20:07)
+## Status Terakhir (2026-12-26 20:09)
 
-- **Branch / Last Commit:** hapus efek X-Ray zoom (kembali solid penuh) segera di-commit & push (setelah `d33c1d2`).
+- **Branch / Last Commit:** raycast line-of-sight fade khusus penghalang kamar terpilih segera di-commit & push (setelah `bdf29c3`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
 - **Verifikasi Terakhir:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000` — seluruh bangunan kembali solid penuh saat zoom, gunakan tombol **Lantai 1 / Lantai 2** untuk melihat isi tiap lantai tanpa atap/penghalang.
+1. Hard refresh (`Ctrl+Shift+R`) di `http://localhost:8000`, klik **Kamar 102** (atau kamar belakang lain) dan putar/zoom kamera: hanya kamar/atap yang **benar-benar menghalangi** garis pandang kamera → kamar terpilih yang memudar utuh (`opacity → 0.12`).
 2. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 20:09 — Raycast line-of-sight fade khusus kamar/atap penghalang
+- **Perubahan:** Menambahkan raycast `camera.position` → pusat kamar terpilih di `animate()` sehingga **hanya** kamar/atap yang secara fisik menghalangi garis pandang ke kamar yang dipilih yang memudar utuh (`opacity → 0.12`: dinding, pintu, jendela, AC ikut memudar bersama satu kesatuan, tidak ada pintu/jendela melayang). Kamar yang tidak menghalangi dan kamar yang dipilih tetap solid 100%. `statusMat` tidak di-clone agar warna highlight seleksi tetap sinkron.
+- **File:** `resources/views/home.php`
+- **Verifikasi:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` **55 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 20:07 — Hapus efek X-Ray zoom otomatis (kembali solid & rapi)
 - **Perubahan:** Menghapus efek fade X-Ray saat zoom dekat yang membuat dinding transparan sementara pintu/jendela melayang dan terlihat membingungkan. Semua dinding kamar & atap dikembalikan ke material solid/opaque penuh (`transparent: false`, `opacity: 1`). Untuk melihat ke dalam lantai tanpa penghalang, gunakan tombol cutaway **Lantai 1 / Lantai 2**.

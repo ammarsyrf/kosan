@@ -743,6 +743,9 @@ if (stage && rooms.length) {
 
             const roomEntries = [];
             const pickTargets = [];
+            const occluderTargets = [];
+            const roofFadeMats = [];
+            let roofCurOp = 1;
             const floorGroups = {};
             const roofGroup = new THREE.Group();
             const buildingRoot = new THREE.Group();
@@ -840,7 +843,24 @@ if (stage && rooms.length) {
                 g.add(labelObj.sprite);
 
                 parentGroup.add(g);
-                roomEntries.push({ rm, group: g, statusMat, hlGroup, labelObj });
+
+                // Clone shared materials once per room so the whole room fades cleanly as one unit; keep statusMat direct so refreshSelection() updates it
+                const fadeMats = [statusMat];
+                const matCache = new Map([[statusMat, statusMat]]);
+                g.traverse(obj => {
+                    if (!obj.isMesh || hlGroup.children.includes(obj)) return;
+                    if (!matCache.has(obj.material)) {
+                        const cloned = obj.material.clone();
+                        matCache.set(obj.material, cloned);
+                        fadeMats.push(cloned);
+                    }
+                    obj.material = matCache.get(obj.material);
+                });
+
+                const entry = { rm, group: g, body, statusMat, hlGroup, labelObj, fadeMats, curOp: 1 };
+                body.userData.roomEntry = entry;
+                occluderTargets.push(body);
+                roomEntries.push(entry);
             }
 
             // Compute room coordinates for any preset & room count
@@ -1046,6 +1066,20 @@ if (stage && rooms.length) {
                 roofGroup.add(box(roofW, parH, parT, mat.steel, centerX, parY, centerZ - roofD / 2 + parT / 2));
                 roofGroup.add(box(parT, parH, roofD - parT * 2, mat.steel, centerX - roofW / 2 + parT / 2, parY, centerZ));
                 roofGroup.add(box(parT, parH, roofD - parT * 2, mat.steel, centerX + roofW / 2 - parT / 2, parY, centerZ));
+
+                // Prepare roof materials for sightline fade when blocking selected room
+                const roofMatCache = new Map();
+                roofGroup.traverse(obj => {
+                    if (!obj.isMesh) return;
+                    if (!roofMatCache.has(obj.material)) {
+                        const cloned = obj.material.clone();
+                        roofMatCache.set(obj.material, cloned);
+                        roofFadeMats.push(cloned);
+                    }
+                    obj.material = roofMatCache.get(obj.material);
+                    obj.userData.isRoof = true;
+                    occluderTargets.push(obj);
+                });
 
                 // Auto-sized site plinth, grass, trees, pergola, and bollard lamps
                 const siteW = bldgW + 5.0;
@@ -1314,6 +1348,10 @@ if (stage && rooms.length) {
             renderer.render(scene, camera);
             hideLoading();
 
+            const occRay = new THREE.Raycaster();
+            const occDir = new THREE.Vector3();
+            const selCenter = new THREE.Vector3();
+
             function animate() {
                 requestAnimationFrame(animate);
                 if (desiredCamPos && desiredTarget) {
@@ -1325,6 +1363,70 @@ if (stage && rooms.length) {
                     }
                 }
                 controls.update();
+
+                // Line-of-sight fade: ONLY fade the exact room(s)/roof physically blocking the selected room
+                if (!usingCustom && activeSelectedId) {
+                    const selEntry = roomEntries.find(e => e.rm.id === activeSelectedId);
+                    const blockedRooms = new Set();
+                    let roofBlocked = false;
+
+                    if (selEntry && selEntry.body) {
+                        selEntry.body.getWorldPosition(selCenter);
+                        occDir.subVectors(selCenter, camera.position);
+                        const distToSel = occDir.length();
+                        if (distToSel > 0.5) {
+                            occDir.normalize();
+                            occRay.set(camera.position, occDir);
+                            const visibleOcc = occluderTargets.filter(obj => {
+                                let p = obj;
+                                while (p) { if (!p.visible) return false; p = p.parent; }
+                                return true;
+                            });
+                            const hits = occRay.intersectObjects(visibleOcc, false);
+                            for (const h of hits) {
+                                if (h.distance >= distToSel - 0.55) break;
+                                if (h.object.userData.isRoof) {
+                                    roofBlocked = true;
+                                } else if (h.object.userData.roomEntry && h.object.userData.roomEntry !== selEntry) {
+                                    blockedRooms.add(h.object.userData.roomEntry);
+                                }
+                            }
+                        }
+                    }
+
+                    roomEntries.forEach(entry => {
+                        const targetOp = blockedRooms.has(entry) ? 0.12 : 1;
+                        entry.curOp += (targetOp - entry.curOp) * 0.16;
+                        if (Math.abs(targetOp - entry.curOp) < 0.01) entry.curOp = targetOp;
+                        const isTrans = entry.curOp < 0.99;
+                        const dw = entry.curOp > 0.85;
+                        for (const m of entry.fadeMats) {
+                            if (m.opacity !== entry.curOp || m.transparent !== isTrans || m.depthWrite !== dw) {
+                                const needUpd = m.transparent !== isTrans;
+                                m.transparent = isTrans;
+                                m.opacity = entry.curOp;
+                                m.depthWrite = dw;
+                                if (needUpd) m.needsUpdate = true;
+                            }
+                        }
+                    });
+
+                    const targetRoofOp = roofBlocked ? 0.12 : 1;
+                    roofCurOp += (targetRoofOp - roofCurOp) * 0.16;
+                    if (Math.abs(targetRoofOp - roofCurOp) < 0.01) roofCurOp = targetRoofOp;
+                    const rTrans = roofCurOp < 0.99;
+                    const rDw = roofCurOp > 0.85;
+                    for (const m of roofFadeMats) {
+                        if (m.opacity !== roofCurOp || m.transparent !== rTrans || m.depthWrite !== rDw) {
+                            const needUpd = m.transparent !== rTrans;
+                            m.transparent = rTrans;
+                            m.opacity = roofCurOp;
+                            m.depthWrite = rDw;
+                            if (needUpd) m.needsUpdate = true;
+                        }
+                    }
+                }
+
                 renderer.render(scene, camera);
             }
             animate();
