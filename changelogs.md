@@ -4,22 +4,32 @@
 
 ---
 
-## Status Terakhir (2026-12-26 19:39)
+## Status Terakhir (2026-12-26 19:40)
 
-- **Branch / Last Commit:** penambahan FAQ segera di-commit & push (setelah `242576a`).
+- **Branch / Last Commit:** fix bug FAQ segera di-commit & push (setelah `6c3cc76`).
 - **Server Lokal:** `http://127.0.0.1:8000` (`php -S 127.0.0.1:8000 -t public public/index.php`).
 - **Verifikasi Terakhir:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` -> **55 Passed, 0 Failed**.
 - **Deploy:** Menunggu konfirmasi eksplisit user.
 
 ### Pending / Next (untuk agent berikutnya)
 
-1. Cek visual FAQ, tangga, dan atap datar parapet di `http://localhost:8000` (hard refresh `Ctrl+Shift+R`), serta coba preset layout di `/admin/settings`.
-2. Jika user butuh edit FAQ langsung dari `/admin/settings`, tambahkan key setting dinamisnya.
+1. Konfirmasi visual di `http://localhost:8000#faq` (buka/tutup item FAQ di desktop & mobile).
+2. Jika user masih menemukan bug spesifik (kirim screenshot), tangani bagian tersebut.
 3. Tunggu konfirmasi eksplisit user sebelum deploy.
 
 ---
 
 ## Riwayat Perubahan
+
+### 2026-12-26 19:40 — Fix bug layout & chevron accordion FAQ
+- **Perubahan:**
+  - Tambah `items-start` pada grid FAQ supaya membuka 1 item `<details>` tidak menarik/memanjangkan card sebelahnya.
+  - Sembunyikan marker bawaan browser (`[&::-webkit-details-marker]:hidden`).
+  - Bungkus ikon `chevron-down` di `<span>` agar animasi `group-open:rotate-180` tetap jalan setelah Lucide mengganti `<i>` jadi `<svg>`.
+  - Semua FAQ mulai dalam keadaan tertutup supaya grid 2x3 simetris saat halaman dimuat.
+- **File:** `resources/views/home.php`
+- **Verifikasi:** `php -l resources/views/home.php` bersih; `php tests/test_all_routes.php` **55 Passed, 0 Failed**.
+- **Git:** Committed & pushed ke `main`.
 
 ### 2026-12-26 19:39 — Tambah section FAQ di landing page
 - **Perubahan:** Menambahkan section **Pertanyaan Umum (FAQ)** (`#faq`) di bawah `#aturan-kos` menggunakan native `<details>`/`<summary>` (tanpa JS tambahan, responsif 1 kolom mobile / 2 kolom desktop, tap target >= 52px), dengan jawaban terhubung ke pengaturan dinamis (`booking_duration_hours`, `bank_name`, `bank_account_holder`, `business_name`).
